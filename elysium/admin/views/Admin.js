@@ -1,25 +1,23 @@
 var API = "/elysium/api.php";
 
 
-function Admin(){ extend(Div,this);
+class Admin extends Div{
 	
-	var self = this;
-	self.addClass("Admin");
-	var currentView;
-	var currentURL = [];
-	var redirectedURL;
-    this.nav;
-	var pulseCount = 0;
-	var loadingModal;
-	var loading = 0;
-	
-	var loggedIn = false;
-	
-	
-	this.Admin = function(e){
-		Body.addChild(self);
+	constructor(){
+		super();
+		this.addClass("Admin");
+		this.currentView;
+		this.currentURL = [];
+		this.redirectedURL;
+	    this.nav;
+		this.pulseCount = 0;
+		this.loadingModal;
+		this.loading = 0;
+		this.loggedIn = false;
+
+		Body.addChild(this);
 		
-		var views = [
+		let views = [
 			"/elysium/admin/views/elements.js",
 			"/elysium/admin/views/DataFormat.js",
 		
@@ -30,46 +28,46 @@ function Admin(){ extend(Div,this);
 			"/elysium/admin/views/navigation/Navigation.css"
 		];
 		
-		var loader = new ScriptLoader(views);
-		loader.addListener(Event.COMPLETE,onReady);
+		let loader = new ScriptLoader(views);
+		loader.addListener(Event.COMPLETE,this.onReady,this);
 	};
 	
-	 var onReady = function(e){ 
-	 	self.nav = new Navigation();
-		self.addChild(self.nav);
-		self.nav.addListener(NavigationEvent.LOGOUT,onLogout);
+	 onReady(e){ 
+	 	this.nav = new Navigation();
+		this.addChild(this.nav);
+		this.nav.addListener(NavigationEvent.LOGOUT,this.onLogout,this);
 	   
-	   	Conductor.addListener(AjaxEvent.RETURN,onCheckLogin);
+	   	Conductor.addListener(AjaxEvent.RETURN,this.onCheckLogin,this);
 	   
 	 	var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onCheckLogin);
-		ac.addListener(AjaxEvent.COMPLETE,onBegin);				
-		ac.send({method:"User.isLoggedIn"});
+		ac.addListener(AjaxEvent.COMPLETE,this.onCheckLogin,this);
+		ac.addListener(AjaxEvent.COMPLETE,this.onBegin,this);				
+		ac.send({method:"User.isthis.loggedIn"});
 	 };
 	 
-	 var onLogout = function(e){
-		loggedIn = false;
+	 onLogout(e){
+		this.loggedIn = false;
 		Conductor.launch(["login"]);
 		var ac = new Ajax(API);
 		ac.send({method:"User.logOut"}); 
 	 };
 	 
-	 var onPulse = function(e){	
-		pulseCount ++;
-		if(pulseCount == 1500){
-			pulseCount = 0;
+	 onPulse(e){	
+		this.pulseCount ++;
+		if(this.pulseCount == 1500){
+			this.pulseCount = 0;
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onCheckLogin);
-			ac.send({method:"User.isLoggedIn"});
+			ac.addListener(AjaxEvent.COMPLETE,this.onCheckLogin,this);
+			ac.send({method:"User.isthis.loggedIn"});
 		};
 	 };
 	 
-	 var onCheckLogin = function(e){
+	 onCheckLogin(e){
 		if(e.data && e.data.config && e.data.config.loggedIn){
-			loggedIn = e.data.config.loggedIn;
+			this.loggedIn = e.data.config.loggedIn;
 		};
-		if(currentView && !loggedIn && currentURL.params[0] != "login"){
-			redirectedURL = currentURL;
+		if(this.currentView && !this.loggedIn && this.currentURL.params[0] != "login"){
+			this.redirectedURL = this.currentURL;
 			Conductor.launch(["login"]);
 			var modal = new Modal();
 			modal.text = "Oopsies, looks like your session expired, please log back in.";
@@ -77,19 +75,19 @@ function Admin(){ extend(Div,this);
 		};	
 	 };
 	 
-	 var onBegin = function(e){
-		Window.addListener(WindowEvent.PULSE,onPulse);	
-		Conductor.addListener(ConductorEvent.DEFAULT,onDefaultPage);
-		Conductor.addListener(ConductorEvent.LAUNCH,onPageChange);
-		Conductor.addListener(AjaxEvent.RETURN,onAjaxReturn);
+	 onBegin(e){
+		Window.addListener(WindowEvent.PULSE,this.onPulse,this);	
+		Conductor.addListener(ConductorEvent.DEFAULT,this.onDefaultPage,this);
+		Conductor.addListener(ConductorEvent.LAUNCH,this.onPageChange,this);
+		Conductor.addListener(AjaxEvent.RETURN,this.onAjaxReturn,this);
 		Conductor.enable();        
     };
 	
-	var onAjaxReturn = function(e){
+	onAjaxReturn(e){
 		if(e.data.errors && e.data.errors.indexOf("not_allowed") > -1){
 			e.ajax.delay();
-			while(loading > 0){
-				onRemoveLoading();	
+			while(this.loading > 0){
+				this.onRemoveLoading();	
 			};
 			var modal = new Modal();
 			modal.text = "Looks like you don't have permission to do this. Please contact your administrator.";
@@ -97,24 +95,24 @@ function Admin(){ extend(Div,this);
 		};
 	};
 	
-	 var onDefaultPage = function(e){
-		 if(!loggedIn){
+	 onDefaultPage(e){
+		 if(!this.loggedIn){
        	 	Conductor.launch(["login"]);					
 		 }else{
 			Conductor.launch(["home"]); 
 		 };
     };
 	
-	 var onPageChange = function(e){
-		 if(!loggedIn && e.params[0] != "login"){
+	 onPageChange(e){
+		 if(!this.loggedIn && e.params[0] != "login"){
 			Conductor.launch(["login"]);
 			return;  
 		 };
-        if(currentView && currentView.shutDown){
-			currentView.shutDown();
-			currentView = null;
+        if(this.currentView && this.currentView.shutDown){
+			this.currentView.shutDown();
+			this.currentView = null;
 		};
-	 	currentURL = e;
+	 	this.currentURL = e;
 	 
 		if(e.params[0]== "login"){           
 			  loadView(["/elysium/admin/views/login/Login.js","/elysium/admin/views/login/Login.css"]);
@@ -122,125 +120,125 @@ function Admin(){ extend(Div,this);
 		
 		if(e.params[0]== "home"){           
 			  loadView(["/elysium/admin/views/home/Home.js","/elysium/admin/views/home/Home.css"]);
-			  self.nav.active = "home";
+			  this.nav.active = "home";
 		};		
 		
 		if(e.params[0]== "password"){           
 			  loadView(["/elysium/admin/views/changePassword/ChangePassword.js","/elysium/admin/views/changePassword/ChangePassword.css"]);
-			  self.nav.active = "password";
+			  this.nav.active = "password";
 		};		
 		
 		if(e.params[0]== "settings"){           
 			  loadView(["/elysium/admin/views/settings/Settings.js","/elysium/admin/views/settings/Settings.css"]);
-			  self.nav.active = "settings";
+			  this.nav.active = "settings";
 		};		
 		
 		if(e.params[0]== "users"){           
 			  loadView(["/elysium/admin/views/users/Users.js","/elysium/admin/views/users/Users.css"]);
-			  self.nav.active = "users";
+			  this.nav.active = "users";
 		};	
 		
 		if(e.params[0]== "editUser"){           
 			  loadView(["/elysium/admin/views/editUser/EditUser.js","/elysium/admin/views/editUser/EditUser.css"]);
-			  self.nav.active = "users";
+			  this.nav.active = "users";
 		};
 		
 		if(e.params[0]== "editPage"){           
 			  loadView(["/elysium/admin/views/editPage/EditPage.js","/elysium/admin/views/editPage/EditPage.css","/elysium/admin/views/contentListing/ContentListing.js","/elysium/admin/views/contentListing/ContentListing.css"]);
-			  self.nav.active = "content";
+			  this.nav.active = "content";
 		};	
 		
 		if(e.params[0]== "content"){           
 			  loadView(["/elysium/admin/views/content/Content.js","/elysium/admin/views/content/Content.css"]);
-			  self.nav.active = "content";
+			  this.nav.active = "content";
 		};	
 		
 		if(e.params[0]== "apps"){           
 			  loadView(["/elysium/admin/views/apps/Apps.js","/elysium/admin/views/apps/Apps.css"]);
-			  self.nav.active = "apps";
+			  this.nav.active = "apps";
 		};	
 		
 		if(e.params[0]== "editApp"){           
 			  loadView(["/elysium/admin/views/editApp/EditApp.js","/elysium/admin/views/editApp/EditApp.css"]);
-			  self.nav.active = "apps";
+			  this.nav.active = "apps";
 		};		
 		
 		if(e.params[0]== "contentListing"){           
 			  loadView(["/elysium/admin/views/contentListing/ContentListing.js","/elysium/admin/views/contentListing/ContentListing.css"]);
-			  self.nav.active = "content";
+			  this.nav.active = "content";
 		};		
 		
 
 		
     };  
 	
-	var loadView = function(target){
+	loadView(target){
 		var loader = new ScriptLoader(target);
-		loader.addListener(Event.COMPLETE,onViewLoaded);	
+		loader.addListener(Event.COMPLETE,this.onViewLoaded,this);	
 	};
 	
-	var onViewLoaded = function(e){
-		if(currentURL.params[0] == "login"){
-			currentView = new Login();
-			self.addChild(currentView);
+	onViewLoaded (e){
+		if(this.currentURL.params[0] == "login"){
+			this.currentView = new Login();
+			this.addChild(this.currentView);
 			
-			currentView.addListener(Event.COMPLETE,onLogin);
+			this.currentView.addListener(Event.COMPLETE,onLogin);
 		};
 		
-		if(currentURL.params[0] == "home"){
-			currentView = new Home();
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "home"){
+			this.currentView = new Home();
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "apps"){
-			currentView = new Apps();
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "apps"){
+			this.currentView = new Apps();
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "editApp"){
-			currentView = new EditApp(currentURL.params[1]);
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "editApp"){
+			this.currentView = new EditApp(this.currentURL.params[1]);
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "password"){
-			currentView = new ChangePassword();
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "password"){
+			this.currentView = new ChangePassword();
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "settings"){
-			currentView = new Settings();
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "settings"){
+			this.currentView = new Settings();
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "users"){
-			currentView = new Users();
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "users"){
+			this.currentView = new Users();
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "content"){
-			currentView = new Content();
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "content"){
+			this.currentView = new Content();
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "contentListing"){
-			currentView = new ContentListing(currentURL.params[1]);
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "contentListing"){
+			this.currentView = new ContentListing(this.currentURL.params[1]);
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "editPage"){
-			currentView = new EditPage(currentURL.params[1],currentURL.params[2]);
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "editPage"){
+			this.currentView = new EditPage(this.currentURL.params[1],this.currentURL.params[2]);
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "editUser"){
-			currentView = new EditUser(currentURL.params[1]);
-			self.addChild(currentView);
+		if(this.currentURL.params[0] == "editUser"){
+			this.currentView = new EditUser(this.currentURL.params[1]);
+			this.addChild(this.currentView);
 		};
 		
-		if(currentURL.params[0] == "login"){
-			self.nav.loggedOut();	
+		if(this.currentURL.params[0] == "login"){
+			this.nav.loggedOut();	
 		}else{
-			self.nav.loggedIn();
+			this.nav.this.loggedIn();
 		};
 				
 		
@@ -248,49 +246,46 @@ function Admin(){ extend(Div,this);
 		window.scrollTo(0,0); 
 	};
 	
-	var onLogin = function(e){	
-		loggedIn = true;	
-		if(redirectedURL){
-			Conductor.launch(redirectedURL.params);
+	onLogin(e){	
+		this.loggedIn = true;	
+		if(this.redirectedURL){
+			Conductor.launch(this.redirectedURL.params);
 		}else{
 			onDefaultPage();
 		};
 	};
 	
-	var loadingText = ["Tinkering...","Taking a nap...","Clearing dust bunnies...","Queueing tumbleweed...","Collecting lint...","Smelling flowers...","Stoking the fire...",'<i class="fa fa-hand-spock-o"></i>'];
+	addLoading (text){
+		let loadingText = ["Tinkering...","Taking a nap...","Clearing dust bunnies...","Queueing tumbleweed...","Collecting lint...","Smelling flowers...","Stoking the fire...",'<i class="fa fa-hand-spock-o"></i>'];
 	
-	this.addLoading = function(text){
-		loading ++;
-		if(!loadingModal){
-			loadingModal = new Modal();
+		this.loading ++;
+		if(!this.this.loadingModal){
+			this.this.loadingModal = new Modal();
 			if(text){
-				loadingModal.text = text;
+				this.this.loadingModal.text = text;
 			}else{
-				loadingModal.text = loadingText[Math.round(Math.random() * (loadingText.length-1))];
+				this.this.loadingModal.text = loadingText[Math.round(Math.random() * (loadingText.length-1))];
 			};
 		};
 	};
 	
-	this.removeLoading = function(){
-		setTimeout(onRemoveLoading,500);
+	removeLoading (){
+		setTimeout(onRemovethis.loading,500);
 	};
 	
-	var onRemoveLoading = function(){
-		loading --;
-		if(loading == 0 && loadingModal){
-			loadingModal.shutDown();
-			loadingModal = "";
+	onRemoveLoading (){
+		this.loading --;
+		if(this.loading == 0 && this.this.loadingModal){
+			this.this.loadingModal.shutDown();
+			this.this.loadingModal = "";
 		};
 	};
 	
-	self.GET_scrollY = function(){
-		if(currentView){
-			return currentView.obj.scrollTop;
+	get scrollY(){
+		if(this.currentView){
+			return this.currentView.obj.scrollTop;
 		}else{
 			return 0;	
 		};
-	};
-	
-	this.RESOLVE(Admin);
-	
+	};	
 };
