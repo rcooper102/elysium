@@ -1,0 +1,32 @@
+.Home .quote{
+	background:#FFF;
+	padding:40px;
+	display:block;
+	margin-top:40px;	
+}
+
+.Home .quote h1{
+	margin:0px;
+	font-weight:100;
+	font-size:36px;
+	line-height:48px;
+	color:#BBB;
+	font-style:italic;	
+}
+
+.Home .quote h1:before{
+	content:'“';
+}
+
+.Home .quote h1:after{
+	content:'”';
+}
+
+.Home .quote h2{
+	font-weight:100;
+	font-size:24px;
+	color:#BBB;
+	display:block;
+	margin-top:40px; 	
+	margin-bottom:0px;
+}

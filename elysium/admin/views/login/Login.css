@@ -1,0 +1,30 @@
+.Login h1{
+	display:block;
+	width:300px;
+	height:92px;
+	background-size:300px 92px;
+	background-image:url(logo.png);
+	background-repeat:no-repeat;
+	overflow:hidden;
+	text-indent:-50000px;	
+	margin:0 auto;
+	margin-top:100px;
+	margin-bottom:60px;
+	opacity:0.2;
+}
+
+.Login input{
+	width:200px;
+	margin:0 auto;
+	margin-bottom:10px;	
+	float:none;
+}
+
+.Login .Button{
+	width:200px;
+	display:block;
+	margin:0 auto;
+	text-align:left;	
+	margin-top:20px;
+}
+

@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+		<meta charset="UTF-8">
+		<title>Elysium Installer</title>	
+        
+		<script src="http://framework.terminalvelocity.ca/TerminalVelocityJS-4.1-min.js"></script>	
+       <script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.11.7/TweenMax.min.js"></script>		
+        <script src="/elysium/admin/views/elements.js"></script>
+        <script src="/elysium/admin/views/view/View.js"></script>
+        <script src="/elysium/installer/Installer.js"></script>
+        <link href='http://fonts.googleapis.com/css?family=Roboto:400,300italic,100italic,300,100,400italic,500,500italic,700,700italic' rel='stylesheet' type='text/css'>
+        <link href="http://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
+		<link rel='stylesheet' href='/elysium/admin/views/style.css' />
+        <link rel='stylesheet' href='/elysium/admin/views/view/View.css' />
+        <style>
+			.Installer .container{
+				width:225px;	
+			}
+			
+			.Installer h1{
+				overflow:hidden;
+				text-indent:-5000px;
+				display:block;
+				background:url(/elysium/admin/views/login/logo.png) no-repeat;
+				background-size:225px 69px;
+				width:225px;
+				height:69px;	
+			}
+			
+			.Installer .Button{
+				margin-top:20px;	
+				margin-bottom:40px;
+			}
+			
+			Body{
+				overflow:auto;	
+			}
+		</style> 	
+		<script>
+		
+			var check =/^https?\:\/\/[^\/]+\/?$/.test(window.location.href);
+			if(!check){
+				window.location.href = "/";	
+			};
+		
+			Window.addListener(WindowEvent.LOAD,onLoad);
+			var installer;
+			function onLoad(e){
+				installer = new Installer();
+			};
+		</script>		
+	</head>		
+	<body>	
+	</body>
+</html>

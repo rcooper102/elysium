@@ -1,0 +1,78 @@
+.EditApp .Button{
+	margin-right:20px;
+	margin-bottom:30px;
+	margin-top:20px;	
+}
+
+.EditApp input{
+	width:300px;	
+}
+
+.VariableEditor{
+	margin-top:30px;
+	display:block;	
+}
+
+.VariableEditorItem input{
+	float:left;
+	width:300px;
+	clear:left;
+	margin-bottom:0px;	
+}
+
+.VariableEditorItem .Button{
+	display:block;
+	float:left;
+	margin:0px;
+	background:#ccc;
+}
+
+.VariableEditorItem:after{
+	display:block;
+	clear:both;
+	content:"";	
+}
+
+.VariableEditorItem .StandardInput{
+	display:block;
+	float:left;	
+}
+
+.VariableEditorItem{
+	display:block;
+	clear:both;	
+	margin-bottom:10px;
+	
+}
+
+
+
+.VariableEditorItem .Button {
+	height:58px;
+}
+
+.EditApp a.appType {
+	background:#808b97;
+	clear:both;
+	float:none;
+	display:block;
+}
+
+.EditApp a.Switch{
+	width:300px;
+	
+}
+
+.EditApp .DropDownList{
+	margin-top:-30px;	
+}
+
+.VariableEditorItem .DropDownList{
+	margin:0px;	
+}
+
+.VariableEditorItem .DropDownList .Button{
+	margin:0px;
+	float:left;
+	min-width:200px;
+}

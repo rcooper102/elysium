@@ -1,0 +1,10 @@
+{
+	"NOT_LOGGED_IN":"not_logged_in",
+    "NOT_ALLOWED":"not_allowed",
+    "DUPLICATE_ENTRY":"duplicate_entry",
+	"INVALID_USERNAME":"invalid_username",
+	"INVALID_SLUG":"invalid_slug",
+	"RESERVED_SLUG":"reserved_slug",
+	"SLUG_TAKEN":"slug_taken",
+	"INVALID_TEMPLATES":"invalid_templates"
+}

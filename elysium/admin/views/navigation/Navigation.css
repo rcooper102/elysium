@@ -1,0 +1,55 @@
+.Navigation{
+	background:rgba(0,0,0,0.03);
+	display:block;
+	height:56px;
+	opacity:0;
+	visibility:hidden;	
+}
+
+.Navigation .Button{
+	display:block;
+	float:left;	
+	background:transparent;
+	color:#808b97;
+	cursor:pointer;
+}
+
+.Navigation .Button i{
+	margin-left:5px;	
+}
+
+.Navigation a.Button-active{
+	background:#808b97;	
+	color:#FFF;
+}
+
+.Navigation .logout{
+	float:right;	
+}
+
+
+.NavigationDropDown{
+	display:block;
+	position:absolute;
+	top:0px;
+	left:0px;
+	width:200px;
+	z-index:5000;
+	border-top:1px solid rgba(0,0,0,0.1);
+}
+
+.NavigationDropDown .Button{
+	display:block;
+	background:#eee;	
+	color:#808b97;
+	border:1px solid rgba(0,0,0,0.1);
+	border-top:none;
+	padding-top:10px;
+	padding-bottom:10px;
+	padding-left:10px;
+}
+
+.NavigationDropDown .Button i{
+	width:25px;
+	text-align:center;	
+}

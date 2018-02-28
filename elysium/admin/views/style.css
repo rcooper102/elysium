@@ -1,0 +1,444 @@
+/** DO NOT EDIT THIS BLOCK OF CODE, THIS IS THE DEFAULT CSS RESET THAT IS USED TO MAKE ALL BROWSERS DISPLAY AS CLOSE AS POSSIBLE BY DEFAULT **/
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent;zoom:0;}body{	line-height:1;}ul,li{list-style:none;display:inline;}.clear{clear:both;}
+
+*, *:before, *:after {
+  -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;
+ }
+
+Body{
+	background:#e6e6e6;	
+	font-family:"Roboto",Arial,sans-serif;
+	font-weight:300;
+	overflow:hidden;
+	
+}
+
+a{
+	color:#666;	
+}
+
+input,textarea{
+	display:block;
+	font-size:16px;
+	border:none;
+	padding:18px;
+	margin-bottom:10px;
+	color:#777;
+	font-family:"Roboto",Arial,sans-serif;
+	font-weight:100;
+	resize: none;
+}
+
+.error{
+	display:block;
+	color:#FFF;	
+	background:#e84242;
+	padding:5px;
+	position:absolute;
+	z-index:5;
+	font-size:12px;
+	line-height:14px;
+	float:left;
+	max-width:200px;
+	opacity:0;
+	border-radius:5px;
+}
+
+.StandardInput input{
+	float:left;	
+}
+
+.StandardInput a.Button{
+	float:left;
+	margin:0px;	
+	background:#DDD;
+}
+
+
+
+.StandardInput:after{
+	display:block;	
+	content:"";
+	clear:both;
+}
+
+label{
+	color:#777;
+	display:block;
+	margin-bottom:5px;	
+	text-transform:capitalize;
+	clear:left;
+}
+
+h1{
+	font-size:36px;
+	color:#BBB;
+	font-weight:100;	
+	margin-bottom:40px;
+	margin-top:40px;
+	clear:both;
+	text-transform:capitalize;
+}
+
+h2{
+	font-size:24px;
+	color:#BBB;
+	font-weight:100;	
+	margin-bottom:40px;
+	margin-top:40px;
+	clear:both;
+}
+
+a.Button{
+	padding:20px;
+	display:inline-block;
+	background:#e8cc42;
+	color:#FFF;
+	font-weight:400;
+	test-align:center;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	cursor:pointer;
+	transition:background 0.2s,color 0.2s;
+	text-decoration:none;
+}
+
+
+
+a.Button:hover, a.Button-active{	
+	background:#808b97;
+	color:#FFF;
+}
+
+a.Button-disabled{
+	opacity:0.5;	
+	background:#808b97;
+}
+
+a.Button-active, a.Button-disabled{
+	cursor:default;	
+}
+
+a.Switch,a.Switch:hover{
+	background:#DDD;	
+}
+
+
+
+a.Switch-active, a.Switch-active:hover{
+	background:#808b97;	
+}
+
+.container{
+	display:block;
+	max-width:768px;
+	margin:0 auto;
+}
+
+.container:after{
+	content:"";
+	display:block;
+	clear:both;	
+}
+
+.Modal{
+	position:absolute;
+	display:block;
+	background:rgba(255,255,255,0.8);
+	z-index:800;
+}
+
+.Modal .content{
+	display:block;
+	position:relative;
+	background:#FFF;
+	width:400px;
+	border:1px solid #EEE;
+}
+
+
+.HistoryListing .content{
+	width:500px;	
+}
+
+
+.Modal textarea{
+	border-top:1px solid #EEE;	
+	display:block;
+	width:100%;
+	min-height:300px;
+}
+
+.Modal .Button{
+	display:block;
+	text-align:center;
+	background:#FFF;
+	border-top:1px solid #EEE;
+	color:#808b97;
+	text-transform:capitalize;
+	font-weight:100;
+}
+
+.Modal .DropDownList .Button{
+	color:#FFF;
+}
+
+.Modal .content p{
+	display:block;
+	padding:40px;
+	text-align:center;	
+	color:#999;
+	font-size:16px;
+	line-height:20px;
+}
+
+
+
+.HistoryListing .content p{
+	padding:20px;
+	text-align:left;	
+}
+
+.HistoryListing .content p span{
+	display:block;
+	font-size:11px;
+}
+
+.cke_bottom, .cke_top{
+	background:#EEE !important;
+}
+
+.cke_bottom{
+	display:none !important;	
+}
+.cke_chrome{
+	box-shadow:none !important;	
+}
+
+.cke_source{
+	padding:20px !important;	
+	font-size:16px !important;
+}
+
+
+
+.LightBox{
+	position:absolute;
+	display:block;
+	background:rgba(255,255,255,0.8);
+	z-index:800;
+	cursor:pointer;
+}
+
+.LightBox img{
+	display:block;
+	position:relative;
+	background:#FFF;
+	border:1px solid #EEE;
+}
+
+
+.DropDownList{
+	
+}
+
+
+.DropDownList .Button{
+	background:#CCC;
+	min-width:300px;	
+	text-align:left;
+}
+
+.DropDownList .Button:after{
+	content:"";
+	display::block;
+	width: 0; 
+	height: 0; 
+	border-left: 10px solid transparent;
+	border-right: 10px solid transparent;	
+	border-top: 10px solid #fFF;
+	float:right;	
+	position:relative;
+	top:4px;
+}
+
+.DropDownListOptions{
+	display:block;
+	position:absolute;
+	background:#EEE;
+	border:1px solid #CCC;
+	border-top:none;
+	z-index:5001;	
+	overflow:auto;
+	opacity:0;
+	transition:opacity 0.3s;
+}
+
+.DropDownListOptions .Button{
+	border-top:1px solid #CCC;
+	background:#FFF;
+	color:#AAA;
+	display:block;
+	text-transform:capitalize;
+}
+
+.DropDownListBlocker{
+	display:block;
+	position:absolute;
+	background:rgba(0,0,0,0);	
+	z-index:5000;
+}
+
+.DropDownList-noButton{
+	width:200px;
+	display:block;
+	position:absolute;	
+}
+
+.CalendarPicker{
+	display:inline-block;
+}
+
+.CalendarPicker .button, .CalendarPicker .Dragger, .CalendarPicker .Button{
+	display:inline-block;
+	user-select: none;	
+}
+
+.CalendarPicker .button, .CalendarPicker .Dragger{
+	display:inline-block;
+	background:#FFF;
+	padding:20px;
+	color:#AAA;	
+	cursor:pointer;
+}
+
+.CalendarPicker .Dragger{
+	color:#666;
+	border-right:1px solid #EEE;	
+}
+
+.CalendarPicker .button i{
+	display:inline-block;
+	color:#999;	
+}
+
+.CalendarPicker .button span{
+	display:inline-block;
+	margin-left:10px;	
+}
+
+.CalendarPicker .button:hover{
+	color:#666;	
+}
+
+.CalendarPicker .button:hover i{
+	color:#666;	
+}
+
+.CalendarPickerModal{
+	
+}
+
+.CalendarPickerModal .background{
+	display:block;
+	position:absolute;
+	z-index:5000;	
+}
+
+.CalendarPickerModal .container{
+	display:block;
+	position:absolute;
+	background:#FFF;
+	z-index:5001;	
+	border:1px solid #CCC;
+	width:422px;
+	height:380px;	
+	overflow:hidden;
+}
+
+.CalendarPickerModal .container .nav{
+	display:block;
+	height:80px;
+}
+
+.CalendarPickerModal .next{
+	display:block;
+	width:80px;
+	height:80px;
+	float:left;
+	font-size:24px;
+	box-sizing:border-box;
+	padding-top:28px;
+	text-align:center;
+}	
+
+.CalendarPickerModal .next:hover{
+	background:#eee;
+	cursor:pointer;	
+}
+
+.CalendarPickerModalDay{
+	display:block;
+	height:60px;
+	width:60px;
+	float:left;
+	text-align:center;
+	box-sizing:border-box;
+	font-size:24px;
+	padding-top:16px;
+	border:1px solid transparent;
+}
+
+.CalendarPickerModal .active{
+	color:#EEE;
+	background:#666;	
+}
+
+
+.CalendarPickerModal .active:hover{
+	color:#EEE;
+	background:#111;	
+}
+
+.CalendarPickerModal .current{
+	display:block;
+	width:calc(100% - 160px);
+	float:left;	
+	text-align:center;
+}
+
+.CalendarPickerModal .today, CalendarPickerModal .today:hover{
+	border:3px solid #e8cc42;
+}
+
+.CalendarPickerModal .current .Dragger{
+	display:inline-block;
+	
+	font-size:20px;
+	height:80px;
+	box-sizing:border-box;
+	padding-top:30px;	
+	margin-right:8px;
+}
+
+.Dragger{
+	user-select: none;
+	cursor:move;
+}
+
+.DraggerBlocker{
+	display:block;
+	position:absolute;
+	background:transparent;
+	z-index:5002;	
+}
+
+
+.CalendarPickerModalDay:hover{
+	background:#EEE;
+	cursor:pointer;	
+}

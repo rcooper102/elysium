@@ -1,0 +1,22 @@
+.Settings label{
+	margin-top:40px;
+	display:block;	
+}
+
+.Settings input{
+	width:600px;	
+}
+
+.Settings textarea{
+	width:600px;
+}
+
+.Settings .Button{
+	margin-top:40px;
+	display:block;
+	float:left;	
+}
+
+.Settings p{
+	color:#BBB;	
+}

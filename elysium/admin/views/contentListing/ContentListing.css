@@ -1,0 +1,175 @@
+.ContentListing h1{
+	margin-bottom:10px;	
+
+}
+
+.ContentListing .Button{
+	display:block;	
+	
+}
+
+.ContentListing .Button i{
+	margin-right:10px;	
+}
+
+
+.ContentListing .filters:after{
+	content:"";
+	display:block;
+	clear:both;	
+}
+
+.ContentListing .filters .StandardInput{
+	display:block;
+	float:left;	
+}
+
+.ContentListing .filters .StandardInput input{
+	width:602px;
+	height:56px;
+}
+
+.ContentListing .filters .Button{
+	width:58px;
+	float:left;	
+	background:#DDD;
+	color:#666;
+}
+
+.ContentListing .filters .Button-active{
+	background:#999;
+	color:#FFF;
+}
+
+.ContentListing .filters .publishedSwitch{
+	color:#2e8125;
+	text-align:center;	
+	width:54px;
+}
+
+.ContentListing .filters .unpublishedSwitch{
+	color:#812525;
+	text-align:center;	
+	width:54px;
+}
+
+.ContentListing a.slug{
+	margin-bottom:40px;
+	display:block;
+	
+}
+
+.ContentListingItem{
+	display:block;
+	background:#DDD;;
+	color:#666;
+	font-weight:100;
+	test-align:center;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	cursor:pointer;
+	transition:background 0.2s,color 0.2s;
+	text-decoration:none;
+	margin-top:10px;
+	position:relative;
+	z-index:1;
+	overflow:hidden;
+}
+
+.ContentListingItem .status{
+	display:block;
+	padding:20px;
+	float:left;	
+	margin:0px;
+	font-size:16px;
+	color:#812525;
+	transition:color 0.2s;
+}
+
+.ContentListingItem .status:hover{
+	color:#a42f2f;
+	cursor:pointer;
+}
+
+.ContentListingItem .published{
+	color:#2e8125;	
+}
+
+.ContentListingItem .published:hover{
+	color:#3dab31;
+}
+
+
+
+
+.ContentListingItem h2{
+	display:block;
+	padding:20px;
+	float:left;	
+	margin:0px;
+	font-size:16px;
+		color:#666;
+		clear:none;
+		padding-left:0px;
+}
+
+.ContentListingItem h2.published{
+	border-left:3px solid #2e8125;	
+}
+
+.ContentListingItem h2.unpublished{
+	border-left:3px solid #812525;	
+}
+
+.ContentListingItem a{
+	float:right;
+	display:block;
+	padding:20px;
+	width:57px;
+	text-align:center;
+	font-size:16px;
+	transition:background 0.2s,color 0.2s;
+}
+
+.ContentListingItem a:hover{
+	cursor:pointer;
+	background:#666;
+	color:#BBB;	
+}
+
+.ContentListingItem a.active{
+	cursor:pointer;
+	background:#ccc;
+	color:#666;	
+}
+
+.ContentListingItem:after{
+	content:"";
+	clear:both;
+	display:block;	
+}
+
+.ContentListingItem .thumb{
+	display:block;
+	background:rgba(0,0,0,0.05);	
+	width:57px;
+	height:57px;
+	float:left;
+	margin-right:20px;
+	overflow:hidden;
+}
+
+.ContentListingItem .thumb i{
+	display:block;
+	color:rgba(0,0,0,0.2);
+	padding:22px;
+}
+
+.ContentListingItem .thumb img{
+	display:block;
+	position:relative;	
+}

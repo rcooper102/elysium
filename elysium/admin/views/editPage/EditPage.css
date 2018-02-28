@@ -1,0 +1,240 @@
+.EditPage input{
+	margin-bottom:20px;	
+	width:600px;
+}
+
+.EditPage h1{
+	margin-bottom:5px;
+}
+
+.EditPage .back{
+	display:block;
+	margin-bottom:40px;	
+	text-decoration:underline;
+	cursor:pointer;
+}
+
+.EditPage .Button{
+	margin-right:10px;
+	margin-top:20px;
+	margin-bottom:40px;	
+}
+
+.EditPage .crumbs:after{
+	display:block;
+	clear:both;
+	content:"";
+}
+
+.EditPage .crumbs{
+	margin-bottom:20px;	
+}
+
+.EditPage .crumbs li{
+	display:block;
+	float:left;
+	margin-right:10px;
+}
+
+.EditPage .crumbs li:after{
+	display:block;
+	float:left;
+	margin-right:10px;
+	content:">";
+	color:#AAA;	
+}
+
+.EditPage .crumbs li:first-child:after{
+	display:none;
+}
+
+.EditPage .CalendarPicker .Button{
+	margin:0px;	
+	height:57px;
+	position:relative;
+	top:-1px;
+}
+
+.EditPage .CalendarPicker{
+	margin-bottom:20px;
+}	
+
+
+.EditPage .SubAppField .listing{
+	display:block;
+	width:100%;
+	max-width:600px;	
+	margin-bottom:20px;
+}
+
+
+.EditPage .SubAppField .listing p{
+	font-size:16px;
+	margin-top:20px;	
+	background:rgba(0,0,0,0.2);
+	padding:20px;
+	text-align:center;
+	color:#EEE;
+}
+
+.EditPage .SubAppField .Button{
+	margin-bottom:0px;
+	width:100%;
+	max-width:600px;
+}
+.EditPage .SubAppField p{
+	width:600px;
+	font-size:12px;
+	color:#999;	
+}
+
+.EditPage textarea{
+	width:600px;
+	margin-bottom:20px;	
+}
+
+.EditPage .Switch, .EditPage .Switch:hover{
+	width:600px;	
+	background:#a42f2f;	
+	text-align:center;
+}
+
+
+.EditPage .Switch-active, .EditPage .Switch-active:hover{
+	background:#2e8125;	
+}
+
+.ImageUploader{
+	display:block;
+	overflow:hidden;	
+}
+
+.ImageUploader .input, .ImageGallery .add, .ImageGalleryItem{
+	display:block;
+	width:600px;
+	background:#FFF;
+	padding:20px;
+	margin-bottom:20px;
+	color:#CCC;
+	font-size:16px;
+	line-height:16px;
+	padding-bottom:18px;	
+	transition:background 0.2s;
+	text-align:center;
+	height:54px;
+	overflow:hidden;
+}
+
+.ImageGalleryItem{
+	padding:0px;	
+	margin-bottom:10px;
+}
+
+.ImageUploader .input-over, .ImageUploader .input:hover,.ImageGallery .add-over,.ImageGallery .add:hover{
+	background:#CCC;
+	color:#FFF;	
+	cursor:pointer;
+}
+
+.ImageUploader .bar, .ImageGalleryItem .bar{
+	display:block;
+	background:#2e8125;
+	height:54px;
+	position:relative;
+	top:-20px;
+	left:-20px;
+	opacity:0.2;
+}
+
+.ImageGalleryItem .bar{
+	top:0px;
+	left:0px;	
+}
+
+.ImageUploader:after{
+	content:"";
+	display:block;
+	clear:both;	
+}
+
+.ImageUploader img{
+	display:block;
+	margin-bottom:20px;
+	float:left;	
+	cursor:pointer;
+}
+
+.ImageUploader .Button, .ImageGalleryItem .Button{
+	display:block;
+	float:left;
+	height:54px;
+	margin:0px;
+	background:#DDD;	
+}
+
+.ImageGalleryItem .Button{
+	float:right;	
+}
+
+.ImageGalleryItem .sequence{
+	background:#FFF;
+	color:#DDD;	
+}
+
+.ImageGalleryItem .sequence:hover{
+	color:#999;
+	background:#FFF;	
+}
+
+.ImageGalleryItem .name, .ImageUploader .name{
+	display:block;
+	float:left;
+	padding:20px;
+	font-size:12px;
+	max-width:442px;
+	text-overflow: ellipsis;	
+	white-space:nowrap;
+	background:#FFF;
+	color:#CCC;
+	overflow:hidden;
+}
+
+.ImageUploader .name{
+	margin-bottom:20px;	
+}
+
+.ImageGalleryItem .image{
+	display:block;
+	float:left;
+	overflow:hidden;
+	width:54px;
+	height:54px;
+	background:rgba(0,0,0,0.05);
+	cursor:pointer;
+}
+
+.ImageUploader .imageHolder{
+	display:block;	
+	height:54px;
+	opacity:0;
+	transition:opacity 1s;
+}
+
+.ImageUploader .imageHolder:after{
+	clear:both;
+	content:"";
+	display:block;	
+}
+
+.RichText{
+	display:block;
+	margin-bottom:20px;	
+}
+
+.DropDownListField{
+	margin-bottom:20px;
+}
+
+.DropDownListField .DropDownList .Button{
+	margin:0px;	
+}

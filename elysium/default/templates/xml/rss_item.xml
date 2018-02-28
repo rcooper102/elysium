@@ -1,0 +1,7 @@
+<item>
+	 <title><![CDATA[{[title]}]]></title>
+	 <link>{[url]}</link>
+	 <description><![CDATA[{[description]}]]></description>
+	 <pubDate>{[date]}</pubDate>
+	 <guid isPermaLink="{[ispermalink]}">{[guid]}</guid>
+  </item>

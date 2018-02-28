@@ -1,0 +1,56 @@
+<?php
+
+class RSS{	
+	
+	public function RSS($data){	
+	
+		$content = "";		
+		
+		foreach($data['return'][0]['listing'] as $key => $value){	
+				
+				$vars = array();
+				$vars['title'] = $value['title'];
+				if(isset($value['data']['subtitle'])){
+					$vars['title'] .= " ".$value['data']['subtitle'];
+				}
+				
+				$vars['url'] = "http://".$_SERVER['SERVER_NAME'];
+				
+				if(isset($value['slug']) && $value['slug'] != "null"){		
+					$vars['url'] .= "/".$value['slug'];
+				}
+				
+				if($value['slug'] === "null"){
+					$vars['guid'] = $value['id'];
+					$vars['ispermalink'] = "false";
+				}else{
+					$vars['guid'] = $vars['url'];
+					$vars['ispermalink'] = "true";
+				}
+				
+				
+				if($value['data']['content']){
+					$vars['description'] = 	$value['data']['content'];
+				}else{
+					$vars['description'] = "";	
+				}
+				
+				
+				$vars['date'] = date(DATE_RSS,intval($value['publish_date']));
+				
+				$temp = new Template("templates/xml/rss_item.xml",$vars);
+				$content .= $temp->getString();
+			
+		};
+		if($content != ""){
+			$vars = array("content"=>$content);
+			$vars['url'] = "http://".$_SERVER['SERVER_NAME'];
+			$vars['title'] = Brain::getConfig("site_title");
+			$vars['description'] = Brain::getConfig("site_description");
+			$content = new Template("templates/xml/rss.xml",$vars);
+			echo $content->getString();	
+		}
+	}
+}
+
+?>

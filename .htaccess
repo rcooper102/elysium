@@ -1,0 +1,33 @@
+Options +FollowSymLinks  
+RewriteEngine On  
+
+RewriteBase /
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+RewriteRule ^(.*)\/(\?.*)?$ $1$2 [R=301,L]
+
+RewriteCond %{REQUEST_URI} !^/elysium [NC]
+RewriteCond %{REQUEST_URI} !^/templates [NC]
+RewriteCond %{REQUEST_URI} !^/downloads [NC]
+RewriteCond %{REQUEST_URI} !^/images [NC]
+RewriteCond %{REQUEST_URI} !^/robots.txt [NC]
+RewriteCond %{THE_REQUEST} \ /+([^\ \?]*)
+RewriteRule (.*)$ ./elysium/index.php?url=%1 [L,B,QSA]
+
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).jpg elysium/image.php?width=%1&height=%2&target=$1.jpg [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).png elysium//image.php?width=%1&height=%2&target=$1.png [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).gif elysium/image.php?width=%1&height=%2&target=$1.gif [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).jpeg elysium/image.php?width=%1&height=%2&target=$1.jpeg [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).JPG elysium/image.php?width=%1&height=%2&target=$1.JPG [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).PNG elysium//image.php?width=%1&height=%2&target=$1.PNG [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).GIF elysium/image.php?width=%1&height=%2&target=$1.GIF [L]
+RewriteCond %{query_string} ^width=([^&]+)&height=([^&]+) [NC] 
+RewriteRule ^(.*).JPEG elysium/image.php?width=%1&height=%2&target=$1.JPEG [L]

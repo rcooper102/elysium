@@ -1,0 +1,49 @@
+.AppsItem{
+	padding:20px;
+	display:block;
+	background:#DDD;;
+	color:#666;
+	font-weight:100;
+	test-align:center;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	cursor:pointer;
+	transition:background 0.2s,color 0.2s;
+	text-decoration:none;
+	margin-top:10px;
+	text-transform:capitalize;
+}
+
+.AppsItem:hover{
+	background:#CCC;	
+}
+
+.AppsItem h2{
+	font-size:16px;
+	line-height:16px;
+	font-weight:400;
+	display:block;
+	color:#666;
+	margin:0;
+}
+
+
+.Apps .Button{
+	display:block;	
+}
+
+.AppsItem-sub{
+	padding-left:40px;	
+}
+
+.AppsItem-sub i{
+	transform: scaleX(-1);
+	opacity:0.5; 
+}
+.Apps .Button i{
+	margin-right:10px;	
+}

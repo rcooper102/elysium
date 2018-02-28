@@ -1,0 +1,22 @@
+<?php
+	error_reporting(0);
+	ob_start("ob_gzhandler");	
+	require_once("lib/Utils.php");
+	Utils::import("elysium.lib.Config");
+	Utils::import("elysium.lib.Database");
+	Utils::import("elysium.version.Version");
+	
+	if(!file_exists("../config.json")){
+		Utils::import("elysium.lib.Installer");
+		new Installer();		
+		exit;
+	}	
+	
+	$config = new Config();
+	Database::connect();
+	Version::check();
+	
+	Utils::import("elysium.lib.Core");
+	
+	new Core();
+?>

@@ -1,0 +1,170 @@
+<?php
+
+class Brain{
+
+	public static function loadApplication($slug,$id=false,$presetResult=false){
+		if($id){
+			$result = Database::query("SELECT * FROM applications WHERE id = '".Database::encode($id)."'");
+		}else{
+			$result = Database::query("SELECT * FROM applications WHERE slug = '".Database::encode($slug)."'");
+		}
+		$application = Database::compileArray($result);
+		
+		if(sizeof($application) > 0){			
+			$return = array();			
+			$return['id'] = $application[0]['id'];
+			$return['slug'] = $application[0]['slug'];
+			$return['config'] = json_decode($application[0]['config'],true);
+			$return['fields'] = json_decode($application[0]['fields'],true);
+			$return['templates'] = $application[0]['templates'];
+			$return['title'] = $application[0]['title'];
+			$return['name'] = $application[0]['name'];
+			
+			if($application[0]['parent_app'] != 0){
+				$parent = Database::query("SELECT * FROM applications WHERE id = '".$application[0]['parent_app']."'");
+				$parent = Database::compileArray($parent);	
+				
+				$return['config'] = json_decode($parent[0]['config'],true);
+				$return['fields'] = json_decode($parent[0]['fields'],true);
+				$return['templates'] = $parent[0]['templates'];			
+			}			
+				
+			if($id == false || $presetResult != false){
+					
+				if(isset($return['config']['merge'])){					
+					$ids = $return['config']['merge'];
+				}else{
+					$ids = array($return['id']);
+				}				
+				$blurb = 10000000;
+				if(isset($return['config']['blurb_size'])){
+					$blurb = $return['config']['blurb_size'];	
+				}
+						
+				$return['listing'] = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence']);	
+			}
+			if(isset($_GET['query'])){
+				$return['query'] = $_GET['query'];	
+			}
+			return $return;			
+		}else{
+			return false;	
+		}
+	}
+	
+	public static function loadPages($slug,$applications=false,$fields=false,$blurb=150,$presetResult=false,$defaultSequence=1){
+		if(!$presetResult){
+			if($applications){
+				$query = "";
+				if(isset($_GET['query'])){
+					$query = "AND MATCH (title,slug,data,keywords) AGAINST ('".mysql_escape_string($_GET['query'])."' in boolean mode)";
+				}
+				
+				$apps = "";
+				foreach($applications as $key => $value){
+					if($apps != ""){
+						$apps .= " OR ";	
+					}
+					$apps .= "application = ".Database::encode($value);
+				}
+				
+				$seq = "DESC";			
+				if($defaultSequence == 0){
+					$seq = "ASC";	
+				}
+				
+				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY SEQUENCE ASC, ID ".$seq);
+			}else{		
+				$result = Database::query("SELECT * FROM pages WHERE slug = '".Database::encode($slug)."' LIMIT 1");
+			}
+			$return = array();
+			$data = Database::compileArray($result);
+		}else{
+			$data = $presetResult;		
+		}
+		
+		$summary = new SummaryHelper();
+		
+		for($i = 0;$i<sizeof($data);$i++){
+			$temp = array();
+			$temp['id'] = $data[$i]['id'];
+			$temp['slug'] = $data[$i]['slug'];
+			$temp['data'] = json_decode($data[$i]['data'],true);
+					
+			foreach($temp['data'] as $key => $value){
+				if($fields[$key] == "StaticText" || $fields[$key] == "RichText" || $fields[$key] == "SimpleText"){
+					$words = array();
+					if(isset($_GET['query'])){
+						$words = explode(" ",$_GET['query']);
+					}	
+					
+					$temp['data'][$key] = $summary->excerpt(strip_tags($temp['data'][$key]),$words,$blurb);
+					
+					if(isset($_GET['query'])){
+					
+						for($j=0;$j<sizeof($words);$j++){							
+							$temp['data'][$key] = str_replace($words[$j],"<strong>".$words[$j]."</strong>",$temp['data'][$key]);
+						}
+					}
+				}
+			}
+			
+			$temp['title'] = $data[$i]['title'];
+			$temp['publish_date'] = $data[$i]['publish_date'];
+			$temp['last_update'] = $data[$i]['last_update'];
+			$temp['published'] = $data[$i]['published'];
+			$temp['keywords'] = json_decode($data[$i]['keywords'],true);
+			$temp['application'] = $data[$i]['application'];
+			if(!$applications){
+				$temp['application'] = Brain::loadApplication($slug,$data[$i]['application']);
+			}
+			
+			
+			$return[] = $temp;
+		}
+		return $return;
+	}
+	
+	public static function compileURLList(){
+		$list = array();
+		$result = Database::query("SELECT * FROM applications");		
+		$application = Database::compileArray($result);
+		
+		foreach($application as $key => $value){
+			$list[] = array(
+				"slug" => $value['slug'],
+				"title" => $value['title'],
+				"freq" => "daily"				
+			);	
+		}
+		
+		$result = Database::query("SELECT * FROM pages WHERE published = 1");		
+		$application = Database::compileArray($result);
+		
+		foreach($application as $key => $value){
+			$list[] = array(
+				"slug" => $value['slug'],
+				"title" => $value['title'],
+				"freq" => "monthly"				
+			);	
+		}		
+		
+		return $list;
+	}	
+	
+	public static function getSubAppPages($app,$parent){
+		$result = Database::query("SELECT * FROM pages WHERE published = 1 AND application = '".$app."' AND parent = '".$parent."' ORDER BY SEQUENCE ASC, ID DESC");
+		$data = array();		
+		$data['return'] = array(Brain::loadApplication("",$app,Database::compileArray($result)));	
+		return $data;		
+	}
+	
+	public static function getConfig($target){
+		$result = Database::query("SELECT * FROM config WHERE setting = '".$target."' LIMIT 1");		
+		$application = Database::compileArray($result);		
+		return $application[0]['value'];
+	}	
+}
+
+
+?>

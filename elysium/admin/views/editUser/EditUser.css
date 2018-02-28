@@ -1,0 +1,44 @@
+.EditUser a.Button{
+	display:block;
+	float:left;
+	margin-top:30px;
+	margin-right:10px;	
+}
+
+.EditUser a.Switch{
+	margin:0px;
+	display:block;
+	margin-bottom:30px;	
+}
+
+.EditUserPermission a.Button{
+	background:#DDD;	
+	margin-top:0px;
+	float:none;
+	display:inline-block;
+	margin-right:0px;
+}
+
+.EditUserPermission a.Button-active{
+	background:#808b97;
+}
+
+.EditUserPermission{
+	display:block;
+	margin-bottom:20px;	
+}
+
+.EditUser label{
+	margin-top:20px;	
+}
+
+.EditUser .appsHolder{
+	display:block;
+	overflow:hidden;
+	height:0px;	
+	clear:both;
+}
+
+.EditUser .appsHolder h2{
+	margin-top:0px;	
+}
