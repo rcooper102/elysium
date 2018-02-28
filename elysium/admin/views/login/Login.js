@@ -1,74 +1,69 @@
-
-function Login (){ extend(View,this);
+class Login extends View{
 	
-	var self = this;
-	self.addClass("Login");
+	constructor(){
+		super();
 	
-	var username;
-	var password;
-	var btn;
+		this.addClass("Login");
+		
+		this.username;
+		this.password;
+		this.btn;
 	
-	
-	this.Login = function(){
-		View.prototype.View.call(self);
 		var logo = new Header(1);
-		self.addChild(logo);
+		this.addChild(logo);
 		logo.text = "Elysium";
 		
-	
-			
-		username = new StandardInput();
-		self.addChild(username);
+		this.username = new StandardInput();
+		this.addChild(this.username);
 		
-		password = new StandardInput(true);
-		self.addChild(password);		
+		this.password = new StandardInput(true);
+		this.addChild(this.password);		
 		
-		btn = new Button();
-		self.addChild(btn);
-		btn.text = "Login";
+		this.btn = new Button();
+		this.addChild(this.btn);
+		this.btn.text = "Login";
 		
-		setTimeout(onLoad,1);
+		//TODO Refactor
+		setTimeout(this.onLoad.bind(this),1);
 		
-		btn.addListener(MouseEvent.CLICK,onSubmit);
-		Window.addListener(KeyboardEvent.UP,onKey);
+		this.btn.addListener(MouseEvent.CLICK,this.onSubmit,this);
+		Window.addListener(KeyboardEvent.UP,this.onKey,this);
 	};
 	
-	var onSubmit = function(){
-		login();
+	onSubmit(){
+		this.login();
 	};
 	
-	var onKey = function(e){
+	onKey(e){
 		if(e.code == 13){
-			login();
+			this.login();
 		};
 	};
 	
-	var onLoad = function(e){
-		username.focus();
+	onLoad(e){
+		this.username.focus();
 	};
 	
-	var login = function(){
-		Window.removeListener(KeyboardEvent.UP,onKey);	
+	login(){
+		Window.removeListener(KeyboardEvent.UP,this.onKey);	
 		
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLogin);
-		ac.send({method:"User.login",username:username.value.toLowerCase(),password:password.value});
+		ac.addListener(AjaxEvent.COMPLETE,this.onLogin,this);
+		ac.send({method:"User.login",username:this.username.value.toLowerCase(),password:this.password.value});
 		
 		admin.addLoading();
 	};
 	
-	var onLogin = function(e){
+	onLogin(e){
 		admin.removeLoading();
 		if(e.data.data.success){
-			self.dispatch(new Event(Event.COMPLETE,username.value));
+			this.dispatch(new Event(Event.COMPLETE,this.username.value));
 		}else{
-			Window.addListener(KeyboardEvent.UP,onKey);
-			username.error = "Oops, try again!";
-			username.focus();
-			username.select();
+			Window.addListener(KeyboardEvent.UP,this.onKey,this);
+			this.username.error = "Oops, try again!";
+			this.username.focus();
+			this.username.select();
 		};
 	};
-	
-	this.RESOLVE(Login);
 };
 

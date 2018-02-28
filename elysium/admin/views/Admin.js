@@ -115,56 +115,56 @@ class Admin extends Div{
 	 	this.currentURL = e;
 	 
 		if(e.params[0]== "login"){           
-			  loadView(["/elysium/admin/views/login/Login.js","/elysium/admin/views/login/Login.css"]);
+			  this.loadView(["/elysium/admin/views/login/Login.js","/elysium/admin/views/login/Login.css"]);
 		};	
 		
 		if(e.params[0]== "home"){           
-			  loadView(["/elysium/admin/views/home/Home.js","/elysium/admin/views/home/Home.css"]);
+			  this.loadView(["/elysium/admin/views/home/Home.js","/elysium/admin/views/home/Home.css"]);
 			  this.nav.active = "home";
 		};		
 		
 		if(e.params[0]== "password"){           
-			  loadView(["/elysium/admin/views/changePassword/ChangePassword.js","/elysium/admin/views/changePassword/ChangePassword.css"]);
+			  this.loadView(["/elysium/admin/views/changePassword/ChangePassword.js","/elysium/admin/views/changePassword/ChangePassword.css"]);
 			  this.nav.active = "password";
 		};		
 		
 		if(e.params[0]== "settings"){           
-			  loadView(["/elysium/admin/views/settings/Settings.js","/elysium/admin/views/settings/Settings.css"]);
+			  this.loadView(["/elysium/admin/views/settings/Settings.js","/elysium/admin/views/settings/Settings.css"]);
 			  this.nav.active = "settings";
 		};		
 		
 		if(e.params[0]== "users"){           
-			  loadView(["/elysium/admin/views/users/Users.js","/elysium/admin/views/users/Users.css"]);
+			  this.loadView(["/elysium/admin/views/users/Users.js","/elysium/admin/views/users/Users.css"]);
 			  this.nav.active = "users";
 		};	
 		
 		if(e.params[0]== "editUser"){           
-			  loadView(["/elysium/admin/views/editUser/EditUser.js","/elysium/admin/views/editUser/EditUser.css"]);
+			  this.loadView(["/elysium/admin/views/editUser/EditUser.js","/elysium/admin/views/editUser/EditUser.css"]);
 			  this.nav.active = "users";
 		};
 		
 		if(e.params[0]== "editPage"){           
-			  loadView(["/elysium/admin/views/editPage/EditPage.js","/elysium/admin/views/editPage/EditPage.css","/elysium/admin/views/contentListing/ContentListing.js","/elysium/admin/views/contentListing/ContentListing.css"]);
+			  this.loadView(["/elysium/admin/views/editPage/EditPage.js","/elysium/admin/views/editPage/EditPage.css","/elysium/admin/views/contentListing/ContentListing.js","/elysium/admin/views/contentListing/ContentListing.css"]);
 			  this.nav.active = "content";
 		};	
 		
 		if(e.params[0]== "content"){           
-			  loadView(["/elysium/admin/views/content/Content.js","/elysium/admin/views/content/Content.css"]);
+			  this.loadView(["/elysium/admin/views/content/Content.js","/elysium/admin/views/content/Content.css"]);
 			  this.nav.active = "content";
 		};	
 		
 		if(e.params[0]== "apps"){           
-			  loadView(["/elysium/admin/views/apps/Apps.js","/elysium/admin/views/apps/Apps.css"]);
+			  this.loadView(["/elysium/admin/views/apps/Apps.js","/elysium/admin/views/apps/Apps.css"]);
 			  this.nav.active = "apps";
 		};	
 		
 		if(e.params[0]== "editApp"){           
-			  loadView(["/elysium/admin/views/editApp/EditApp.js","/elysium/admin/views/editApp/EditApp.css"]);
+			  this.loadView(["/elysium/admin/views/editApp/EditApp.js","/elysium/admin/views/editApp/EditApp.css"]);
 			  this.nav.active = "apps";
 		};		
 		
 		if(e.params[0]== "contentListing"){           
-			  loadView(["/elysium/admin/views/contentListing/ContentListing.js","/elysium/admin/views/contentListing/ContentListing.css"]);
+			  this.loadView(["/elysium/admin/views/contentListing/ContentListing.js","/elysium/admin/views/contentListing/ContentListing.css"]);
 			  this.nav.active = "content";
 		};		
 		

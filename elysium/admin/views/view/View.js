@@ -1,55 +1,56 @@
 
-function View(){ extend(Section,this);
+class View extends Section{
 	
-	var self = this;
-	self.addClass("View");
+	constructor(){
+		super();
+		this.addClass("View");
 	
-	var container;
+		this.container;
 	
-	this.View = function(){
-		self.opacity = 0;
-		TweenLite.to(self.obj,0.2,{opacity:1});
+		this.opacity = 0;
+		TweenLite.to(this.obj,0.2,{opacity:1});
 		if(admin.nav){
-			self.y = admin.nav.height;
+			this.y = admin.nav.height;
 		};
-		setTimeout(onResize,1);
-		Window.addListener(WindowEvent.RESIZE,onResize);
+
+		//TODO refactor
+		setTimeout(this.onResize.bind(this),1);
+
+		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
 	};
 	
-	var onResize = function(e){
+	onResize (e){
 		if(admin.nav){
-			self.height = Window.height - admin.nav.height;
+			this.height = Window.height - admin.nav.height;
 		}else{
-			self.height = Window.height;
+			this.height = Window.height;
 		};
 	};
 	
-	self.GET_scrollY = function(){
-		return self.obj.scrollTop;
+	get scrollY (){
+		return this.obj.scrollTop;
 	};
 	
-	this.add = function(target){
-		if(!container){
-			container = new Div();
-			container.addClass("container");
-			self.addChild(container);
+	add (target){
+		if(!this.container){
+			this.container = new Div();
+			this.container.addClass("this.container");
+			this.addChild(this.container);
 		};
-		container.addChild(target);
+		this.container.addChild(target);
 	};
 	
-	this.remove = function(target){
-		container.removeChild(target);
+	remove (target){
+		this.container.removeChild(target);
 	};
 	
-	this.shutDown = function(e){
-		TweenLite.to(self.obj,0.2,{opacity:0,onComplete:onShutDown});
+	shutDown (e){
+		TweenLite.to(this.obj,0.2,{opacity:0,onComplete:this.onShutDown.bind(this)});
 	};
 	
-	var onShutDown = function(e){
-		if(self.obj.parentNode){
-			self.obj.parentNode.removeChild(self.obj);
+	onShutDown (e){
+		if(this.obj.parentNode){
+			this.obj.parentNode.removeChild(this.obj);
 		};
 	};
-	
-	this.RESOLVE(View);
 };
