@@ -1,74 +1,72 @@
 
-function Navigation(){ extend(Div,this);
+class Navigation extends Div{
 	
-	var self = this;
-	self.addClass("Navigation");
-	
-	var container;
-	var buttons = {};
-	var _active = "";
-	
-	this.Navigation = function(){
-		self.opacity = 0;
+	constructor(){
+		super();
+		this.addClass("Navigation");
+		this.container;
+		this.buttons = {};
+		this._active = "";
+		this.opacity = 0;
 	};
 	
-	var onLoad = function(e){
-		self.text = "";
-		buttons = [];
+	onLoad(e){
+		this.text = "";
+		this.buttons = [];
 		
 		var isAdmin = e.data.data;
 		
-		container = new Div();
-		container.addClass("container");
-		self.addChild(container);
+		this.container = new Div();
+		this.container.addClass("container");
+		this.addChild(this.container);
 		
 		var logout = createButton("Logout","logout");
-		logout.addListener(MouseEvent.CLICK,onLogout);
+		logout.addListener(MouseEvent.CLICK,this.onLogout,this);
 		
-		buttons['content'] = createButton("Content",null,"#!/content");
+		this.buttons['content'] = this.createButton("Content",null,"#!/content");
 		
-		buttons['user'] = new NavigationDropDownButton();
-		buttons['user'].text = "User";
-		buttons['user'].buttons = [];
-		buttons['user'].buttons.push({name:'<i class="fa fa-lock" aria-hidden="true"></i> Change Password',url:"#!/password"});
-		if(isAdmin){buttons['user'].buttons.push({name:'<i class="fa fa-users" aria-hidden="true"></i> Users',url:"#!/users"});};		
-		container.addChild(buttons['user']);
+		this.buttons['user'] = new NavigationDropDownButton();
+		this.buttons['user'].text = "User";
+		this.buttons['user'].this.buttons = [];
+		this.buttons['user'].this.buttons.push({name:'<i class="fa fa-lock" aria-hidden="true"></i> Change Password',url:"#!/password"});
+		if(isAdmin){this.buttons['user'].buttons.push({name:'<i class="fa fa-users" aria-hidden="true"></i> Users',url:"#!/users"});};		
+		this.container.addChild(this.buttons['user']);
 		
 		if(isAdmin){
-			buttons['config'] = new NavigationDropDownButton();
-			buttons['config'].text = "Config";
-			buttons['config'].buttons = [];
-			buttons['config'].buttons=[
+			this.buttons['config'] = new NavigationDropDownButton();
+			this.buttons['config'].text = "Config";
+			this.buttons['config'].buttons = [];
+			this.buttons['config'].buttons=[
 				{name:'<i class="fa fa-cog" aria-hidden="true"></i> Settings',url:"#!/settings"},
 				{name:'<i class="fa fa-cubes" aria-hidden="true"></i> Applications',url:"#!/apps"}
 			];	
-			container.addChild(buttons['config']);
+			this.container.addChild(this.buttons['config']);
 		};
 		
 		
-		self.active = _active;
+		this.active = this._active;
 	};
 	
-	this.SET_active = function(target){
-		_active = target;
-		for(var i in buttons){						
-			if(i == _active){
-				buttons[i].active = true;
+	set active(target){
+		this._active = target;
+		for(let i in this.buttons){						
+			if(i == this._active){
+				this.buttons[i].active = true;
 			}else{
-				buttons[i].active = false;
+				this.buttons[i].active = false;
 			};
 		};
 	};
 	
-	this.GET_active = function(){
-		return _active;
+	get active(){
+		return this._active;
 	};
 	
-	var onLogout = function(e){
-		self.dispatch(new NavigationEvent(NavigationEvent.LOGOUT));
+	onLogout(e){
+		this.dispatch(new NavigationEvent(NavigationEvent.LOGOUT));
 	};
 	
-	var createButton = function(name,className,url){
+	createButton(name,className,url){
 		var btn = new Button();
 		btn.text = name
 		if(className){
@@ -77,28 +75,25 @@ function Navigation(){ extend(Div,this);
 		if(url){
 			btn.href = url;
 		};
-		container.addChild(btn);
+		this.container.addChild(btn);
 		return btn;	
 	}
 	
-	this.loggedOut = function(){
-		TweenLite.to(self.obj,0.5,{opacity:0,onComplete:onLoggedOut});
+	loggedOut(){
+		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onLoggedOut.bind(this)});
 	};
 	
-	var onLoggedOut = function(){
-		self.style.visibility = "hidden";
+	onLoggedOut(){
+		this.style.visibility = "hidden";
 	};
 	
-	this.loggedIn = function(){
-		self.obj.style.visibility = "visible";		
-		TweenLite.to(self.obj,0.5,{opacity:1});
+	loggedIn(){
+		this.obj.style.visibility = "visible";		
+		TweenLite.to(this.obj,0.5,{opacity:1});
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLoad);
+		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"User.isAdmin"});
 	};
-	
-	this.RESOLVE(Navigation);
-	
 };
 
 NavigationEvent.LOGOUT = "NavigationEvent.LOGOUT";
@@ -107,62 +102,59 @@ function NavigationEvent(type){
 	this.type = type;
 };
 
-function NavigationDropDownButton(){ extend(Button,this);
-	var self = this;
-	
-	var _buttons;
-	
-	var container;
-	
-	this.NavigationDropDownButton = function(){
-		this.addListener(MouseEvent.OVER,onOver);
-		this.addListener(MouseEvent.CLICK,onOver);
+class NavigationDropDownButton extends Button{
+	constructor(){
+		super();
+		this._buttons;
+		this.container;
+		this.addListener(MouseEvent.OVER,this.onOver,this);
+		this.addListener(MouseEvent.CLICK,this.onOver,this);
 	};
 	
-	this.GET_buttons = function(){ return _buttons; };
-	this.SET_buttons = function(target){
-		_buttons = target;	
+	get buttons(){ return this._buttons; };
+	set buttons(target){
+		this._buttons = target;	
 	};
 	
-	var onOver = function(e){
-		if(!container){
-			container = new Div();
-			container.addClass("NavigationDropDown");
-			self.addClass("Button-active");
-			Body.addChild(container);
-			Window.addListener(WindowEvent.RESIZE,onResize);
-			Window.addListener(MouseEvent.MOVE,onMove);
-			if(self.buttons){
-				for(var i = 0;i<self.buttons.length;i++){
+	onOver(e){
+		if(!this.container){
+			this.container = new Div();
+			this.container.addClass("NavigationDropDown");
+			this.addClass("Button-active");
+			Body.addChild(this.container);
+			Window.addListener(WindowEvent.RESIZE,this.onResize,this);
+			Window.addListener(MouseEvent.MOVE,this.onMove,this);
+			if(this.buttons){
+				for(var i = 0;i<this.this.buttons.length;i++){
 					var btn = new Button();
-					btn.text = self.buttons[i].name;
-					btn.href = self.buttons[i].url;
-					container.addChild(btn);
-					btn.addListener(MouseEvent.CLICK,onClose);
+					btn.text = this.this.buttons[i].name;
+					btn.href = this.this.buttons[i].url;
+					this.container.addChild(btn);
+					btn.addListener(MouseEvent.CLICK,this.onClose,this);
 				};
 			};
-			onResize(null);
+			this.onResize(null);
 		};
 	};
 	
-	var onMove = function(e){
+	onMove(e){
 		var point = new Point(Window.mouseX,Window.mouseY);
-		if(container){
-			if(!isWithin(point,self.coordinates) && !isWithin(point,container.coordinates)){
-				onClose(null);
+		if(this.container){
+			if(!this.isWithin(point,this.coordinates) && !this.isWithin(point,this.container.coordinates)){
+				this.onClose(null);
 			};
 		};
 	};
 	
-	var onClose = function(e){
-		Window.removeListener(WindowEvent.RESIZE,onResize);
-		Window.removeListener(MouseEvent.MOVE,onMove);
-		Body.removeChild(container);				
-		self.removeClass("Button-active");
-		container = null;
+	onClose(e){
+		Window.removeListener(WindowEvent.RESIZE,this.onResize);
+		Window.removeListener(MouseEvent.MOVE,this.onMove);
+		Body.removeChild(this.container);				
+		this.removeClass("Button-active");
+		this.container = null;
 	};
 	
-	var isWithin = function(point,rectangle){
+	isWithin(point,rectangle){
 		if(point.x > rectangle.x && point.x < rectangle.x +rectangle.width && point.y > 0.9*rectangle.y && point.y < 1.1*rectangle.y + rectangle.height){
 			return true;
 		}else{
@@ -170,14 +162,12 @@ function NavigationDropDownButton(){ extend(Button,this);
 		};
 	};
 	
-	var onResize = function(e){
-		container.x = self.coordinates.x;
-		container.y = self.coordinates.y + Window.scrollY + self.coordinates.height;	
+	onResize(e){
+		this.container.x = this.coordinates.x;
+		this.container.y = this.coordinates.y + Window.scrollY + this.coordinates.height;	
 	};
 	
-	this.SET_text = function(target){
-		Button.prototype.SET_text.call(this,target+' <i class="fa fa-caret-down" aria-hidden="true"></i>');
+	set text(target){
+		super.text = target +' <i class="fa fa-caret-down" aria-hidden="true"></i>';
 	};
-	
-	this.RESOLVE(NavigationDropDownButton);
 };
