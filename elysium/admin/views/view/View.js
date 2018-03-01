@@ -34,7 +34,7 @@ class View extends Section{
 	add (target){
 		if(!this.container){
 			this.container = new Div();
-			this.container.addClass("this.container");
+			this.container.addClass("container");
 			this.addChild(this.container);
 		};
 		this.container.addChild(target);
