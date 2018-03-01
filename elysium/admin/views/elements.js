@@ -704,8 +704,8 @@ class StandardInput extends Div{
 	
 	onChange (e){
 		this.dispatch(new InputEvent(InputEvent.CHANGE,e.target));
-		if(this.error && this.this.error != ""){
-			this.this.error = "";
+		if(this.error && this.error != ""){
+			this.error = "";
 		};
 	};
 	
