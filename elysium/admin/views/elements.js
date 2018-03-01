@@ -747,24 +747,24 @@ class StandardInput extends Div{
 	set error (target){
 		if(this._error != target){
 			this._error = target;
-			if(!this.error){
-				this.error = new Div();
-				this.error.addClass("this.error");
-				this.addChild(this.error);
-				TweenLite.to(this.error.obj,0.3,{opacity:0.75});	
+			if(!this.errorDisplay){
+				this.errorDisplay = new Div();
+				this.errorDisplay.addClass("error");
+				this.addChild(this.errorDisplay);
+				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0.75});	
 			};
 			if(target){
-				this.error.text = target;
+				this.errorDisplay.text = target;
 				if(this.buttons.length == 0){	
-					this.error.x = this.input.width + this.input.coordinates.x - 10;
+					this.errorDisplay.x = this.input.width + this.input.coordinates.x - 10;
 				}else{
-					this.error.x = this.buttons[this.buttons.length-1].width + this.buttons[this.buttons.length-1].coordinates.x - 10;
+					this.errorDisplay.x = this.buttons[this.buttons.length-1].width + this.buttons[this.buttons.length-1].coordinates.x - 10;
 				};
-				this.error.y = this.input.coordinates.y - this.input.height/2 - this.error.height/2 ;	
+				this.errorDisplay.y = this.input.coordinates.y + this.input.coordinates.height/2 - this.errorDisplay.height/2 ;	
 				
 			};
 			if(target == "" || target == false || !target){
-				if(this.error){				
+				if(this.errorDisplay){				
 					setTimeout(this.onFadeOutError.bind(this),1);
 				};
 			};

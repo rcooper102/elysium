@@ -270,7 +270,7 @@ class Admin extends Div{
 	};
 	
 	removeLoading (){
-		setTimeout(this.onRemoveLoading,500);
+		setTimeout(this.onRemoveLoading.bind(this),500);
 	};
 	
 	onRemoveLoading (){
