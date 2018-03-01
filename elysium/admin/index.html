@@ -14,7 +14,7 @@
 		<link rel='stylesheet' href='/elysium/admin/views/style.css' /> 	
 		
 		<script>
-			Window.addListener(WindowEvent.LOAD,onLoad);
+			Window.addListener(WindowEvent.LOAD,onLoad, this);
 			var admin;
 			function onLoad(e){
 				admin = new Admin();
