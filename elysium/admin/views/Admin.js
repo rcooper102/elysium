@@ -238,7 +238,7 @@ class Admin extends Div{
 		if(this.currentURL.params[0] == "login"){
 			this.nav.loggedOut();	
 		}else{
-			this.nav.this.loggedIn();
+			this.nav.loggedIn();
 		};
 				
 		

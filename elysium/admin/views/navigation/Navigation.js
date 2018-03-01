@@ -20,15 +20,15 @@ class Navigation extends Div{
 		this.container.addClass("container");
 		this.addChild(this.container);
 		
-		var logout = createButton("Logout","logout");
+		var logout = this.createButton("Logout","logout");
 		logout.addListener(MouseEvent.CLICK,this.onLogout,this);
 		
 		this.buttons['content'] = this.createButton("Content",null,"#!/content");
 		
 		this.buttons['user'] = new NavigationDropDownButton();
 		this.buttons['user'].text = "User";
-		this.buttons['user'].this.buttons = [];
-		this.buttons['user'].this.buttons.push({name:'<i class="fa fa-lock" aria-hidden="true"></i> Change Password',url:"#!/password"});
+		this.buttons['user'].buttons = [];
+		this.buttons['user'].buttons.push({name:'<i class="fa fa-lock" aria-hidden="true"></i> Change Password',url:"#!/password"});
 		if(isAdmin){this.buttons['user'].buttons.push({name:'<i class="fa fa-users" aria-hidden="true"></i> Users',url:"#!/users"});};		
 		this.container.addChild(this.buttons['user']);
 		
@@ -125,10 +125,10 @@ class NavigationDropDownButton extends Button{
 			Window.addListener(WindowEvent.RESIZE,this.onResize,this);
 			Window.addListener(MouseEvent.MOVE,this.onMove,this);
 			if(this.buttons){
-				for(var i = 0;i<this.this.buttons.length;i++){
+				for(var i = 0;i<this.buttons.length;i++){
 					var btn = new Button();
-					btn.text = this.this.buttons[i].name;
-					btn.href = this.this.buttons[i].url;
+					btn.text = this.buttons[i].name;
+					btn.href = this.buttons[i].url;
 					this.container.addChild(btn);
 					btn.addListener(MouseEvent.CLICK,this.onClose,this);
 				};
