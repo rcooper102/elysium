@@ -703,7 +703,6 @@ class StandardInput extends Div{
 	};
 	
 	onChange (e){
-		console.log("ding");
 		this.dispatch(new InputEvent(InputEvent.CHANGE,e.target));
 		if(this.error && this.this.error != ""){
 			this.this.error = "";
