@@ -182,7 +182,7 @@ class Admin extends Div{
 			this.currentView = new Login();
 			this.addChild(this.currentView);
 			
-			this.currentView.addListener(Event.COMPLETE,onLogin);
+			this.currentView.addListener(Event.COMPLETE,this.onLogin,this);
 		};
 		
 		if(this.currentURL.params[0] == "home"){
