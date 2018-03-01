@@ -1,40 +1,39 @@
 
-function ContentListing(target){ extend(View,this);
+class ContentListing extends View{ 
 	
-	var self = this;
-	this.addClass("ContentListing");
-	
-	var id = target;
-	var items = [];
-	var container;
-	var publish;
-	
-	var searchField;
-	var bothSwitch;
-	var publishedSwitch;
-	var unpublishedSwitch;
-	var switches = [];
-	
-	this.ContentListing = function(){
-		View.prototype.View.call(self);
+	constructor(target){
+		super();
+		this.addClass("ContentListing");
+		
+		this.id = target;
+		this.items = [];
+		this.itemContainer;
+		this.publish;
+		
+		this.searchField;
+		this.bothSwitch;
+		this.publishedSwitch;
+		this.unpublishedSwitch;
+		this.switches = [];
+
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLoad);
-		ac.send({method:"Application.getListing",target:id});
+		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
+		ac.send({method:"Application.getListing",target:this.id});
 		admin.addLoading();
 	};
 	
-	var onLoad = function(e){
+	onLoad(e){
 		admin.removeLoading();
-		publish = e.data.data.publish;
+		this.publish = e.data.data.publish;
 		
 		var header = new Header(1);
 		header.text = e.data.data.app.name;
-		self.add(header);
+		this.add(header);
 		
 		
 		var a = new Anchor();
 		a.addClass("slug");
-		self.add(a);
+		this.add(a);
 		if(e.data.data.app.slug != "null"){
 			a.href = a.text = "/"+e.data.data.app.slug;
 			a.target = "_blank";
@@ -42,193 +41,192 @@ function ContentListing(target){ extend(View,this);
 		
 		var filterContainer = new Div();
 		filterContainer.addClass("filters");
-		self.add(filterContainer);
+		this.add(filterContainer);
 		
-		searchField = new StandardInput();
-		filterContainer.addChild(searchField);
-		searchField.addListener(InputEvent.CHANGE,onSearch);
+		this.searchField = new StandardInput();
+		filterContainer.addChild(this.searchField);
+		this.searchField.addListener(InputEvent.CHANGE,this.onSearch,this);
 		
-		bothSwitch = new Button();
-		bothSwitch.text = "All";
-		filterContainer.addChild(bothSwitch);
-		bothSwitch.addListener(MouseEvent.CLICK,onSetBoth);
+		this.bothSwitch = new Button();
+		this.bothSwitch.text = "All";
+		filterContainer.addChild(this.bothSwitch);
+		this.bothSwitch.addListener(MouseEvent.CLICK,this.onSetBoth,this);
 		
-		publishedSwitch = new Button();
-		publishedSwitch.addClass("publishedSwitch");
-		publishedSwitch.text = '<i class="fa fa-circle"></i>';
-		filterContainer.addChild(publishedSwitch);
-		publishedSwitch.addListener(MouseEvent.CLICK,onSetPublished);
+		this.publishedSwitch = new Button();
+		this.publishedSwitch.addClass("publishedSwitch");
+		this.publishedSwitch.text = '<i class="fa fa-circle"></i>';
+		filterContainer.addChild(this.publishedSwitch);
+		this.publishedSwitch.addListener(MouseEvent.CLICK,this.onSetPublished,this);
 		
-		unpublishedSwitch = new Button();
-		unpublishedSwitch.addClass("unpublishedSwitch");
-		unpublishedSwitch.text = '<i class="fa fa-circle"></i>';
-		filterContainer.addChild(unpublishedSwitch);
-		unpublishedSwitch.addListener(MouseEvent.CLICK,onSetUnpublished);
+		this.unpublishedSwitch = new Button();
+		this.unpublishedSwitch.addClass("unpublishedSwitch");
+		this.unpublishedSwitch.text = '<i class="fa fa-circle"></i>';
+		filterContainer.addChild(this.unpublishedSwitch);
+		this.unpublishedSwitch.addListener(MouseEvent.CLICK,this.onSetUnpublished,this);
 		
-		switches = [bothSwitch,publishedSwitch,unpublishedSwitch];
-		setSwitches(bothSwitch);
+		this.switches = [this.bothSwitch,this.publishedSwitch,this.unpublishedSwitch];
+		this.setSwitches(this.bothSwitch);
 		
 		var add = new Button();
-		add.text = '<i class="fa fa-file" aria-hidden="true"></i> Create New';
-		self.add(add);
-		add.addListener(MouseEvent.CLICK,onAdd);
+		add.text = '<i class="fa fa-file" aria-hthis.idden="true"></i> Create New';
+		this.add(add);
+		add.addListener(MouseEvent.CLICK,this.onAdd,this);
 		
 		
-		container = new Div();
-		self.add(container);
+		this.itemContainer = new Div();
+		this.add(this.itemContainer);
 		
 		for(var i in e.data.data.listing){
-			var temp = new ContentListingItem(e.data.data.listing[i],id,publish,e.data.data.move_destinations);
-			container.addChild(temp);
-			items.push(temp);
-			temp.addListener(Event.CHANGE,onSequenceChange);
-			temp.addListener(Event.COMPLETE,onSequenceComplete);
-			temp.addListener(Event.CLEAR,onClear);
+			var temp = new ContentListingItem(e.data.data.listing[i],this.id,this.publish,e.data.data.move_destinations);
+			this.itemContainer.addChild(temp);
+			this.items.push(temp);
+			temp.addListener(Event.CHANGE,this.onSequenceChange,this);
+			temp.addListener(Event.COMPLETE,this.onSequenceComplete,this);
+			temp.addListener(Event.CLEAR,this.onClear,this);
 		};		
 	};
 	
-	var onClear = function(e){
-		for(var i = 0;i<items.length;i++){
-			if(e.target == items[i]){
-				container.removeChild(items[i]);
-				items[i].clearListeners();
-				items.splice(i,1);	
+	onClear(e){
+		for(var i = 0;i<this.items.length;i++){
+			if(e.target == this.items[i]){
+				this.itemContainer.rethis.moveChild(this.items[i]);
+				this.items[i].clearListeners();
+				this.items.splice(i,1);	
 			};
 		};
 	};
 	
-	var onSetUnpublished = function(e){
-		setSwitches(unpublishedSwitch);
+	onSetUnpublished(e){
+		this.setSwitches(this.unpublishedSwitch);
 	};
 	
-	var onSetPublished = function(e){
-		setSwitches(publishedSwitch);
+	onSetPublished(e){
+		this.setSwitches(this.publishedSwitch);
 	};
 	
-	var onSetBoth = function(e){
-		setSwitches(bothSwitch);
+	onSetBoth(e){
+		this.setSwitches(this.bothSwitch);
 	};
 	
-	var setSwitches = function(target){		
-		for(var i = 0;i<switches.length;i++){
-			switches[i].active = false;			
-			if(switches[i] == target){
-				switches[i].active = true;	
+	setSwitches(target){		
+		for(var i = 0;i<this.switches.length;i++){
+			this.switches[i].active = false;			
+			if(this.switches[i] == target){
+				this.switches[i].active = true;	
 			};
 		};
-		applyFilters();
+		this.applyFilters();
 	};
 	
-	var applyFilters = function(){
+	applyFilters(){
 		
-		for(var i = 0;i<items.length;i++){
+		for(var i = 0;i<this.items.length;i++){
 			var pubCheck = false;
-			if(bothSwitch.active == true){
+			if(this.bothSwitch.active == true){
 				pubCheck = true;
-			}else if(items[i].published && publishedSwitch.active == true){
+			}else if(this.items[i].published && this.publishedSwitch.active == true){
 				pubCheck = true;
-			}else if(!items[i].published && unpublishedSwitch.active == true){
+			}else if(!this.items[i].published && this.unpublishedSwitch.active == true){
 				pubCheck = true;
 			};			
 			
-			if((searchField.value == "" || items[i].data.title.toLowerCase().indexOf(searchField.value.toLowerCase()) > -1) && pubCheck){
-				items[i].style.display = "block";	
+			if((this.searchField.value == "" || this.items[i].data.title.toLowerCase().indexOf(this.searchField.value.toLowerCase()) > -1) && pubCheck){
+				this.items[i].style.display = "block";	
 			}else{
-				items[i].style.display = "none";
+				this.items[i].style.display = "none";
 			};
 		};
 	};
 	
-	var onSearch = function(e){
-		applyFilters();	
+	onSearch(e){
+		this.applyFilters();	
 	};
 	
-	var onAdd = function(e){
-		Conductor.launch(["editPage",id]);
+	onAdd(e){
+		Conductor.launch(["editPage",this.id]);
 	};
 	
-	var onSequenceComplete = function(e){
+	onSequenceComplete(e){
 		var d = [];
-		for(var i = 0;i<items.length;i++){
-			d.push(items[i].data.id);
+		for(var i = 0;i<this.items.length;i++){
+			d.push(this.items[i].data.id);
 		};
 		var ac = new Ajax(API);
-		ac.send({method:"Application.setSequence",pages:d,app:id});
+		ac.send({method:"Application.setSequence",pages:d,app:this.id});
 	};
 	
-	var onSequenceChange = function(e){
+	onSequenceChange(e){
 		var newList = [];
 		var added = false;
-		for(var i = 0;i<items.length;i++){
-			if(Window.mouseY < (items[i].coordinates.y-self.scrollY)){
+		for(var i = 0;i<this.items.length;i++){
+			if(Window.mouseY < (this.items[i].coordinates.y-this.scrollY)){
 				if(!added){
 					newList.push(e.target);
 					added = true;
 				};
 			};
-			if(items[i] != e.target){
-				newList.push(items[i]);				
+			if(this.items[i] != e.target){
+				newList.push(this.items[i]);				
 			};
 		};
 		if(!added){
 			newList.push(e.target);
 		};
 		for(i = 0;i<newList.length;i++){
-			container.addChild(newList[i]);
+			this.itemContainer.addChild(newList[i]);
 			newList[i].sequence = i;
 		};
-		items = newList;
+		this.items = newList;
 	};
-	
-	this.RESOLVE(ContentListing);
-	
 };
 
 
 
-function ContentListingItem(data,app,canPublish,destinations){ extend(Div,this);
+class ContentListingItem extends Div{
 	
-	var self = this;
-	this.addClass("ContentListingItem");
-	
-	var _data = data;
-	var _seuqence = data.sequence;
-	this.app = app;
-	var publish = canPublish;
-	var published;
-	var destinations = destinations;
-	
-	var _published;
-	
-	var image;
-	var thumb;
-	var move;
-	
-	this.ContentListingItem = function(){
+	constructor(data,app,canPublish,destinations){
+		super();
 		
-		published = new Div();
-		published.addClass("status");
-		if(self.data.publish_date > 0){			
-			self.published = true;
+		this.addClass("ContentListingItem");
+		
+		this._data = data;
+		this._sequence = data.sequence;
+		this.app = app;
+		this.publish = canPublish;
+
+		this.destinations = destinations;
+		
+		this._published;
+		
+		this.image;
+		this.thumb;
+		this.move;
+	
+
+		
+		this.publishControl = new Div();
+		this.publishControl.addClass("status");
+		if(this.data.publish_date > 0){			
+			this.published = true;
 		}else{
-			self.published = false;			
+			this.published = false;			
 		};
-			published.text = '<i class="fa fa-circle"></i>';
-			self.addChild(published);
-		if(publish){
-				published.addListener(MouseEvent.CLICK,onPublish);
+			this.publishControl.text = '<i class="fa fa-circle"></i>';
+			this.addChild(this.publishControl);
+		if(this.publish){
+				this.publishControl.addListener(MouseEvent.CLICK,this.onPublish,this);
 		};
-		thumb = new Div();
-		thumb.addClass("thumb");
-		self.addChild(thumb);
-		thumb.addListener(MouseEvent.CLICK,onHeader);
+		this.thumb = new Div();
+		this.thumb.addClass("thumb");
+		this.addChild(this.thumb);
+		this.thumb.addListener(MouseEvent.CLICK,this.onHeader,this);
 		
 		if(data.thumb != ""){
-			image = new Image();
-			image.onload = onThumb;
-			image.src = data.thumb+"?width=300&height=300";
+			this.image = new Image();
+			this.image.onload = onThumb;
+			this.image.src = data.thumb+"?width=300&height=300";
 		}else{
-			thumb.text = '<i class="fa fa-file" aria-hidden="true"></i>';	
+			this.thumb.text = '<i class="fa fa-file" aria-hthis.idden="true"></i>';	
 		};
 		
 	
@@ -236,147 +234,147 @@ function ContentListingItem(data,app,canPublish,destinations){ extend(Div,this);
 		
 		var header = new Header(2);
 		header.text = Strings.limit(data.title,35);
-		self.addChild(header);
-		header.addListener(MouseEvent.CLICK,onHeader);
+		this.addChild(header);
+		header.addListener(MouseEvent.CLICK,this.onHeade,this);
 		
 		
 		
-		if(publish){
+		if(this.publish){
 			var sequence = new Anchor();
 			sequence.text = '<i class="fa fa-bars"></i>';
-			self.addChild(sequence);
+			this.addChild(sequence);
 			sequence.obj.draggable = false;
 			sequence.enableDrag();
-			sequence.drag = self;
-			sequence.addListener(MouseEvent.DRAG_START,onDrag);
-			sequence.addListener(MouseEvent.DRAG_END,onDragEnd);
-			sequence.addListener(MouseEvent.DRAG_MOVE,onDragMove);	
+			sequence.drag = this;
+			sequence.addListener(MouseEvent.DRAG_START,this.onDrag,this);
+			sequence.addListener(MouseEvent.DRAG_END,this.onDragEnd,this);
+			sequence.addListener(MouseEvent.DRAG_MOVE,this.onDragMove,this);	
 		};
 		
-		if(self.data.slug){
+		if(this.data.slug){
 			var a = new Anchor();
-			a.obj.title = a.href = "/" + self.data.slug;
+			a.obj.title = a.href = "/" + this.data.slug;
 			a.text = '<i class="fa fa-link"></i>';
 			a.target = "_blank";
-			self.addChild(a);	
+			this.addChild(a);	
 		};
 		
-		if(publish || !self.data.publish_date > 0){	
+		if(this.publish || !this.data.publish_date > 0){	
 			var edit = new Anchor();
 			edit.text = '<i class="fa fa-pencil"></i>';
-			edit.href = "#!/editPage/"+self.app+"/"+self.data.id;
-			self.addChild(edit);
+			edit.href = "#!/editPage/"+this.app+"/"+this.data.id;
+			this.addChild(edit);
 		};
 		
 		
-		if(publish && destinations.length > 0){
-			move = new Anchor();
-			move.text = '<i class="fa fa-folder-open-o"></i>';			
-			self.addChild(move);	
-			move.addListener(MouseEvent.CLICK,onMove);
+		if(this.publish && this.destinations.length > 0){
+			this.move = new Anchor();
+			this.move.text = '<i class="fa fa-folder-open-o"></i>';			
+			this.addChild(this.move);	
+			this.move.addListener(MouseEvent.CLICK,this.onMove,this);
 		};	
 		
-		if(publish){
+		if(this.publish){
 			var remove = new Anchor();
 			remove.text = '<i class="fa fa-times"></i>';			
-			self.addChild(remove);	
-			remove.addListener(MouseEvent.CLICK,onRemove);
+			this.addChild(remove);	
+			remove.addListener(MouseEvent.CLICK,this.onRemove,this);
 		};	
 	};
 	
-	var onMove = function(e){
+	onMove(e){
 		var list = new DropDownList(true);
 		var options = {};
-		for(var i = 0;i<destinations.length;i++){
-			options[	destinations[i]['id']] = destinations[i]['name'];
+		for(var i = 0;i<this.destinations.length;i++){
+			options[	this.destinations[i]['this.id']] = this.destinations[i]['name'];
 		};
 		list.options = options;
 		
 		Body.addChild(list);
 		list.style.position = "absolute";
-		list.x = move.coordinates.x;
-		list.y = move.coordinates.y;
-		list.height = move.coordinates.height;
+		list.x = this.move.coordinates.x;
+		list.y = this.move.coordinates.y;
+		list.height = this.move.coordinates.height;
 		list.width = 200;
 		
-		list.addListener(Event.CHANGE,onMoveSelect);
-		list.addListener(Event.CLEAR,onMoveCancel);
+		list.addListener(Event.CHANGE,this.onMoveSelect,this);
+		list.addListener(Event.CLEAR,this.onMoveCancel,this);
 		
-		move.addClass("active");
+		this.move.addClass("active");
 	};
 	
-	var onMoveSelect = function(e){
-		move.removeClass("active");
+	onMoveSelect(e){
+		this.move.rethis.moveClass("active");
 		var ac = new Ajax(API);
-		ac.send({method:"Application.movePage",id:self.data.id,destination:Number(e.target.value)});
-		self.dispatch(new Event(Event.CLEAR,self));
+		ac.send({method:"Application.this.movePage",id:this.data.this.id,destination:Number(e.target.value)});
+		this.dispatch(new Event(Event.CLEAR,this));
 	};
 	
-	var onMoveCancel = function(e){
-		move.removeClass("active");
+	onMoveCancel(e){
+		this.move.removeClass("active");
 	};
 	
 	
 	
-	var onThumb = function(e){
+	onThumb(e){
 		var img = new Img();
-		thumb.addChild(img);
-		img.src = image.src;
+		this.thumb.addChild(img);
+		img.src = this.image.src;
 		
 		var scale = 1;
 		
-		scale = thumb.width/image.width;	
-		if(image.height * scale < thumb.height){
-			scale = thumb.height/image.height;
+		scale = this.thumb.width/this.image.width;	
+		if(this.image.height * scale < this.thumb.height){
+			scale = this.thumb.height/this.image.height;
 		};
 		
-		img.width = image.width * scale;
-		img.height = image.height * scale;
+		img.width = this.image.width * scale;
+		img.height = this.image.height * scale;
 		
-		img.x = thumb.width/2 - img.width/2;
-		img.y= thumb.height/2 - img.height/2;
+		img.x = this.thumb.width/2 - img.width/2;
+		img.y= this.thumb.height/2 - img.height/2;
 		
 		img.opacity = 0;
 		TweenLite.to(img.obj,0.5,{opacity:1});
 	};
 	
-	var onHeader = function(e){
-		Conductor.launch(["editPage",self.app,self.data.id]);
+	onHeader(e){
+		Conductor.launch(["editPage",this.app,this.data.id]);
 	};
 	
-	this.SET_published = function(target){		
-		if(_published !=target){			
-			_published = target;
-			if(_published){
-				published.addClass("published");
-				published.removeClass("unpublished");
+	set published(target){		
+		if(this._published !=target){			
+			this._published = target;
+			if(this._published){
+				this.publishControl.addClass("published");
+				this.publishControl.removeClass("unpublished");
 			}else{
-				published.addClass("unpublished");
-				published.removeClass("published");
+				this.publishControl.addClass("unpublished");
+				this.publishControl.removeClass("published");
 			};
 		};
 	};
 	
-	this.GET_published = function(){
-		return _published;
+	get published(){
+		return this._published;
 	};
 	
-	var onPublish = function(e){
+	onPublish(e){
 		var modal = new Modal();
-		if(self.published){
-			modal.text = "Are you sure you wish to unpublish this page?";
+		if(this.published){
+			modal.text = "Are you sure you wish to unthis.publish this page?";
 		}else{
-			modal.text = "Are you sure you wish to publish this page?";
+			modal.text = "Are you sure you wish to this.publish this page?";
 		};
 		var btn = modal.addButton("Ok");
-		btn.addListener(MouseEvent.CLICK,onPublishConfirm);
+		btn.addListener(MouseEvent.CLICK,this.onPublishConfirm,this);
 		modal.addButton("Cancel");
 	};
 	
-	var onPublishConfirm = function(e){
+	onPublishConfirm(e){
 		var ac = new Ajax(API);
 		
-		var app = self.app.split("-");
+		var app = this.app.split("-");
 		
 		
 		var parent = null;
@@ -385,65 +383,62 @@ function ContentListingItem(data,app,canPublish,destinations){ extend(Div,this);
 		};		
 		app = app[0];
 		
-		if(self.published){
-			ac.addListener(AjaxEvent.COMPLETE,onUnpublishComplete);
-			ac.send({method:"Application.setPublished",page:self.data.id,app:app,target:0,parent:parent});
+		if(this.published){
+			ac.addListener(AjaxEvent.COMPLETE,this.onUnpublishComplete,this);
+			ac.send({method:"Application.setPublished",page:this.data.id,app:app,target:0,parent:parent});
 		}else{
-			ac.addListener(AjaxEvent.COMPLETE,onPublishComplete);
-			ac.send({method:"Application.setPublished",page:self.data.id,app:app,target:1,parent:parent});
+			ac.addListener(AjaxEvent.COMPLETE,this.onPublishComplete,this);
+			ac.send({method:"Application.setPublished",page:this.data.id,app:app,target:1,parent:parent});
 		};
 	};
 	
-	var onUnpublishComplete = function(e){
-		self.published = false;
+	onUnpublishComplete(e){
+		this.published = false;
 	};
 	
-	var onPublishComplete = function(e){
-		self.published = true;
+	onPublishComplete(e){
+		this.published = true;
 	};
 	
-	var onRemove = function(e){
+	onRemove(e){
 		var modal = new Modal();
 		modal.text = "Are you sure you wish to delete this page?";
 		
 		var btn = modal.addButton("Ok");
-		btn.addListener(MouseEvent.CLICK,onRemoveConfirm);
+		btn.addListener(MouseEvent.CLICK,this.onRemoveConfirm,this);
 		modal.addButton("Cancel");
 	};
 	
-	var onRemoveConfirm = function(e){
+	onRemoveConfirm(e){
 		var ac = new Ajax(API);
-		ac.send({method:"Application.deletePage",app:self.app,page:data.id});
-		self.dispatch(new Event(Event.CLEAR,self));
+		ac.send({method:"Application.deletePage",app:this.app,page:data.this.id});
+		this.dispatch(new Event(Event.CLEAR,this));
 	};
 	
-	var onDragMove = function(e){
-		self.dispatch(new Event(Event.CHANGE,self));
+	onDragMove(e){
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	var onDrag = function(e){
-		self.opacity = 0.2;
+	onDrag(e){
+		this.opacity = 0.2;
 		e.delta.style.zIndex = 500;
-		e.delta.style.border = "1px solid #EEE";
+		e.delta.style.border = "1px solthis.id #EEE";
 	};
 	
-	var onDragEnd = function(e){
-		self.opacity = 1;
-		self.dispatch(new Event(Event.COMPLETE,self));
+	onDragEnd(e){
+		this.opacity = 1;
+		this.dispatch(new Event(Event.COMPLETE,this));
 	};
 	
-	this.GET_data = function(){
-		return _data;
+	get data(){
+		return this._data;
 	};
 	
-	this.GET_sequence = function(){
-		return _sequence;
+	get sequence(){
+		return this._sequence;
 	};
 	
-	this.SET_sequence = function(target){
-		_sequence =  target;
+	set sequence(target){
+		this._sequence =  target;
 	};
-	
-	this.RESOLVE(ContentListingItem);
-	
 };
