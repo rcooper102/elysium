@@ -1,73 +1,68 @@
-CalendarPicker.months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-CalendarPicker.days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-function CalendarPicker() {extend(Div,this);
+class CalendarPicker extends Div{
 
-	var self = this;
-	this.addClass("CalendarPicker");
-		
-	var _value;
+	static get months(){ return ["January","February","March","April","May","June","July","August","September","October","November","December"]; };
+	static get days(){ return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]; };
+
+	constructor(){
+		super();
+		this.addClass("CalendarPicker");
+		this._value;
+		this.snapshot;
+		this.daySnapshot;
 	
-	var button;
-	var dragger;
-	var clear;
-	
-	var snapshot;
-	var daySnapshot;
+		this.dragger = new this.dragger();
+		this.addChild(this.dragger);
+		this.dragger.text = '<i class="fa fa-arrows" aria-hidden="true"></i>';
+		this.dragger.addListener(Event.CHANGE,this.onDrag,this);
+		this.dragger.addListener(MouseEvent.DOWN,this.onSnapshot,this);
 		
-	this.CalendarPicker = function(){		
-		dragger = new Dragger();
-		this.addChild(dragger);
-		dragger.text = '<i class="fa fa-arrows" aria-hidden="true"></i>';
-		dragger.addListener(Event.CHANGE,onDrag);
-		dragger.addListener(MouseEvent.DOWN,onSnapshot);
+		this.button = new Div();
+		this.button.addClass("this.button");
+		this.addChild(this.button);
 		
-		button = new Div();
-		button.addClass("button");
-		this.addChild(button);
-		
-		clear = new Button();
-		this.addChild(clear);
-		clear.text = "X";
-		clear.addListener(MouseEvent.CLICK,onClear);
+		this.clear = new this.button();
+		this.addChild(this.clear);
+		this.clear.text = "X";
+		this.clear.addListener(MouseEvent.CLICK,this.onClear,this);
 		
 		this.value = null;
-		button.addListener(MouseEvent.CLICK,onClick);		
+		this.button.addListener(MouseEvent.CLICK,this.onClick,this);		
 	};
 	
-	this.GET_value = function(){ if(_value){ return _value.getTime(); }else{ return null; }; };
-	this.SET_value = function(target){
+	get value (){ if(this._value){ return this._value.getTime(); }else{ return null; }; };
+	set value (target){
 		if(target){
-			_value = new Date(target);
-			_value.setMilliseconds(0);
-			_value.setSeconds(0);
-			_value.setMinutes(0);
-			_value.setHours(0);		
-			button.text = '<i class="fa fa-calendar" aria-hidden="true"></i><span>' + CalendarPicker.months[_value.getMonth()] + " " + _value.getDate() + ", " + _value.getFullYear() + "</span>";
+			this._value = new Date(target);
+			this._value.setMilliseconds(0);
+			this._value.setSeconds(0);
+			this._value.setMinutes(0);
+			this._value.setHours(0);		
+			this.button.text = '<i class="fa fa-calendar" aria-hidden="true"></i><span>' + CalendarPicker.months[this._value.getMonth()] + " " + this._value.getDate() + ", " + this._value.getFullYear() + "</span>";
 		}else{
-			button.text = '<i class="fa fa-calendar" aria-hidden="true"></i>';
-			_value = null;		
+			this.button.text = '<i class="fa fa-calendar" aria-hidden="true"></i>';
+			this._value = null;		
 		};
 	};
 	
-	var onSnapshot = function(e){
-		if(!_value){
-			self.today();
+	onSnapshot (e){
+		if(!this._value){
+			this.today();
 		};
-		snapshot = new Date(_value.getTime());
-		daySnapshot = _value.getDate();
+		this.snapshot = new Date(this._value.getTime());
+		this.daySnapshot = this._value.getDate();
 	};
 	
-	this.today = function(e){
-		self.value = new Date().getTime();	
+	today (e){
+		this.value = new Date().getTime();	
 	};
 	
-	var onDrag = function(e){
-		var d = new Date(snapshot.getTime());		
+	onDrag (e){
+		var d = new Date(this.snapshot.getTime());		
 		d.setMonth(d.getMonth() + Math.round(e.target.y*0.1));		
 		
 		var maxDays = new Date(d.getFullYear(),d.getMonth()+1,0).getDate();	
 		
-		var s = daySnapshot + Math.round(e.target.x*0.6);	
+		var s = this.daySnapshot + Math.round(e.target.x*0.6);	
 		
 		if(s > maxDays){
 			s = s-(Math.floor((s-1)/maxDays)*maxDays);
@@ -76,365 +71,339 @@ function CalendarPicker() {extend(Div,this);
 		};
 		
 		d.setDate(s);	
-		self.value = d.getTime();
-		self.dispatch(new Event(Event.CHANGE,self));
+		this.value = d.getTime();
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	var onClear = function(e){
-		self.value = null;	
+	onClear (e){
+		this.value = null;	
 	};
 	
-	var onClick = function(e){
-		var picker = new CalendarPickerModal(self);
-		picker.value = self.value;
-		picker.addListener(Event.CHANGE,onChange);	
+	onClick (e){
+		var picker = new CalendarPickerModal(this);
+		picker.value = this.value;
+		picker.addListener(Event.CHANGE,this.onChange,this);	
 	};
 	
-	var onChange = function(e){
-		self.value = e.target.value;	
-		self.dispatch(new Event(Event.CHANGE,self));
+	onChange (e){
+		this.value = e.target.value;	
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
-	
-	this.RESOLVE(CalendarPicker);
-
 };
 
-function CalendarPickerModal(parent){ extend(Div,this);
+class CalendarPickerModal extends Div{
 
-	var self = this;
-	this.addClass("CalendarPickerModal");
-	
-	var parent = parent;
-	var bg;
-	var container;
-	var _value;
-	var currentMonth;
-	var selectedDate;
-	
-	var nav;
-	var days = [];
-	
-	var month;
-	var year;
-	var nextMonth;
-	var prevMonth;
-	
-	var today = new Date();
-	
-	this.CalendarPickerModal = function(){
+	constructor(parent){
+		super();
+		this.addClass("CalendarPickerModal");
+		
+		this.parent = parent;
+		this.bg;
+		this.container;
+		this._value;
+		this.currentthis.month;
+		this.selectedDate;
+		this.nav;
+		this.days = [];
+		this.month;
+		this.year;
+		this.nextMonth;
+		this.prevMonth;
+		this.today = new Date();
+
 		Body.addChild(this);	
 		
-		bg = new Div();
-		bg.addClass("background");
-		this.addChild(bg);
-		bg.addListener(MouseEvent.CLICK,self.shutDown);
+		this.bg = new Div();
+		this.bg.addClass("background");
+		this.addChild(this.bg);
+		this.bg.addListener(MouseEvent.CLICK,this.shutDown,this);
 		
-		container = new Div();
-		container.addClass("container");
-		this.addChild(container);
+		this.container = new Div();
+		this.container.addClass("this.container");
+		this.addChild(this.container);
 		
-		nav = new Div();
-		nav.addClass("nav");
-		container.addChild(nav);
+		this.nav = new Div();
+		this.nav.addClass("nav");
+		this.container.addChild(this.nav);
 		
-		prevMonth = new Div();
-		prevMonth.addClass("next");
-		prevMonth.text = '<i class="fa fa-caret-left" aria-hidden="true"></i>';
-		nav.addChild(prevMonth);
-		prevMonth.addListener(MouseEvent.CLICK,onPrev);
+		this.prevMonth = new Div();
+		this.prevMonth.addClass("next");
+		this.prevMonth.text = '<i class="fa fa-caret-left" aria-hidden="true"></i>';
+		this.nav.addChild(this.prevMonth);
+		this.prevMonth.addListener(MouseEvent.CLICK,this.onPrev,this);
 		
-		current = new Div();
-		current.addClass("current");
-		nav.addChild(current);
+		this.current = new Div();
+		this.current.addClass("this.current");
+		this.nav.addChild(this.current);
 		
-		nextMonth = new Div();
-		nextMonth.addClass("next");
-		nextMonth.text = '<i class="fa fa-caret-right" aria-hidden="true"></i>';
-		nav.addChild(nextMonth);
-		nextMonth.addListener(MouseEvent.CLICK,onNext);
+		this.nextMonth = new Div();
+		this.nextMonth.addClass("next");
+		this.nextMonth.text = '<i class="fa fa-caret-right" aria-hidden="true"></i>';
+		this.nav.addChild(this.nextMonth);
+		this.nextMonth.addListener(MouseEvent.CLICK,this.onNext,this);
 		
-		month = new Dragger();
-		current.addChild(month);
-		month.addListener(MouseEvent.DOWN,onSnapshot);
-		month.addListener(Event.CHANGE,onMonthDrag);
+		this.month = new this.dragger();
+		this.current.addChild(this.month);
+		this.month.addListener(MouseEvent.DOWN,this.onSnapshot,this);
+		this.month.addListener(Event.CHANGE,this.onMonthDrag,this);
 		
-		year = new Dragger();
-		current.addChild(year);
-		year.addListener(MouseEvent.DOWN,onSnapshot);
-		year.addListener(Event.CHANGE,onYearDrag);
+		this.year = new this.dragger();
+		this.current.addChild(this.year);
+		this.year.addListener(MouseEvent.DOWN,this.onSnapshot,this);
+		this.year.addListener(Event.CHANGE,this.onYearDrag,this);
 		
 		for(var i = 0;i<42;i++){
 			var day = new CalendarPickerModalDay();
 			day.id = i;
 			day.date = i;
-			container.addChild(day);
-			days.push(day);
-			day.addListener(Event.ACTIVATE,onDay);
+			this.container.addChild(day);
+			this.days.push(day);
+			day.addListener(Event.ACTIVATE,this.onDay,this);
 		};
 				
-		onResize(null);
-		Window.addListener(WindowEvent.RESIZE,onResize);
+		this.onResize(null);
+		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
 	};
 	
-	var onResize = function(e){
-		bg.width = Window.width;
-		bg.height = Window.height;		
-		bg.x = 0;
-		bg.y = admin.scrollY;	
-		container.x = parent.coordinates.x;
-		container.y = parent.coordinates.y + parent.coordinates.height - admin.scrollY;	
+	onResize (e){
+		this.bg.width = Window.width;
+		this.bg.height = Window.height;		
+		this.bg.x = 0;
+		this.bg.y = admin.scrollY;	
+		this.container.x = this.parent.coordinates.x;
+		this.container.y = this.parent.coordinates.y + this.parent.coordinates.height - admin.scrollY;	
 	};
 	
 	
-	this.GET_value = function(){ return _value.getTime(); };
-	this.SET_value = function(target){
+	get value (){ return this._value.getTime(); };
+	set value (target){
 		if(!target){
 			target = new Date()	
 		};
-		if(!currentMonth){
-			currentMonth = new Date(target);	
+		if(!this.currentthis.month){
+			this.currentthis.month = new Date(target);	
 		};
-		_value = new Date(target);	
-		updateDisplay();		
+		this._value = new Date(target);	
+		this.updateDisplay();		
 	};
 	
-	var updateDisplay = function(){
-		var first = new Date(currentMonth.getTime());
+	updateDisplay (){
+		var first = new Date(this.currentMonth.getTime());
 		first.setDate(1);
-		var monthLength = new Date(first.getYear(), first.getMonth()+1, 0).getDate();
+		this.monthLength = new Date(first.getYear(), first.getMonth()+1, 0).getDate();
 		var start = first.getDay();
-		for(var i = 0;i<days.length;i++){
-			days[i].date = "";	
+		for(var i = 0;i<this.days.length;i++){
+			this.days[i].date = "";	
 		};
-		container.height = 380;
-		for(i = 0;i<monthLength;i++){
-			if(days[i+start]){
-				days[i+start].date = i + 1;	
+		this.container.height = 380;
+		for(i = 0;i<this.monthLength;i++){
+			if(this.days[i+start]){
+				this.days[i+start].date = i + 1;	
 			};
 			if(i+start > 34){
-				container.height = 440;
+				this.container.height = 440;
 			};
-			if(currentMonth.getMonth() == today.getMonth() && currentMonth.getYear() == today.getYear() && i + 1 == today.getDate()){
-				days[i+start].addClass("today");	
+			if(this.currentMonth.getMonth() == this.today.getMonth() && this.currentMonth.getYear() == this.today.getYear() && i + 1 == this.today.getDate()){
+				this.days[i+start].addClass("this.today");	
 			}else{
-				days[i+start].removeClass("today");	
+				this.days[i+start].removeClass("this.today");	
 			};			
-			if(currentMonth.getMonth() == _value.getMonth() && currentMonth.getYear() == _value.getYear() && i + 1 == _value.getDate()){
-				days[i+start].addClass("active");	
+			if(this.currentMonth.getMonth() == this._value.getMonth() && this.currentMonth.getYear() == this._value.getYear() && i + 1 == this._value.getDate()){
+				this.days[i+start].addClass("active");	
 			}else{
-				days[i+start].removeClass("active");	
+				this.days[i+start].removeClass("active");	
 			};
 		};
-		month.text = CalendarPicker.months[currentMonth.getMonth()];
-		year.text = currentMonth.getFullYear();	
+		this.month.text = CalendarPicker.this.months[this.currentMonth.getMonth()];
+		this.year.text = this.currentMonth.getFullYear();	
 	};
 	
-	var onPrev = function(e){
-		cycleMonth(-1);
+	onPrev (e){
+		this.cycleMonth(-1);
 	};	
 	
-	var onNext = function(e){
-		cycleMonth(1);
+	onNext (e){
+		this.cycleMonth(1);
 	};
 	
-	var cycleMonth = function(target){
-		var d = new Date(currentMonth.getTime());
-		d.setMonth(d.getMonth() + target);
-		currentMonth = d;
-		updateDisplay();
+	cycleMonth (target){
+		var d = new Date(this.currentMonth.getTime());
+		d.setthis.month(d.getMonth() + target);
+		this.currentMonth = d;
+		this.updateDisplay();
 	};
 	
-	var onDay = function(e){
-		var d = new Date(_value.getTime());
-		d.setMonth(currentMonth.getMonth());
+	onDay (e){
+		var d = new Date(this._value.getTime());
+		d.setthis.month(this.currentthis.month.getMonth());
 		d.setDate(e.target);
-		self.value = d.getTime();
-		self.dispatch(new Event(Event.CHANGE,self));
-		self.shutDown();
+		this.value = d.getTime();
+		this.dispatch(new Event(Event.CHANGE,this));
+		this.shutDown();
 	};
 	
-	var onSnapshot = function(e){
-		selectedDate = new Date(currentMonth.getTime());	
+	onSnapshot (e){
+		this.selectedDate = new Date(this.currentMonth.getTime());	
 	};
 	
-	var onMonthDrag = function(e){
-		var d = new Date(selectedDate.getTime());		
+	onMonthDrag (e){
+		var d = new Date(this.selectedDate.getTime());		
 		d.setMonth(d.getMonth() + Math.round(e.target.x*0.3));
-		currentMonth = d;
-		updateDisplay();
+		this.currentMonth = d;
+		this.updateDisplay();
 	};
 	
-	var onYearDrag = function(e){
-		var d = new Date(selectedDate.getTime());		
+	onYearDrag (e){
+		var d = new Date(this.selectedDate.getTime());		
 		d.setYear(d.getFullYear() + Math.round(e.target.x*0.3));
-		currentMonth = d;
-		updateDisplay();
+		this.currentMonth = d;
+		this.updateDisplay();
 	};
 	
-	this.shutDown = function(e){
-		Body.removeChild(self);	
+	shutDown (e){
+		Body.removeChild(this);	
 	};
-	
-	this.RESOLVE(CalendarPickerModal);
-	
 };
 
-function CalendarPickerModalDay(){ extend(Div,this);
+class CalendarPickerModalDay extends Div{
 
-	var self = this;
-	this.addClass("CalendarPickerModalDay");
+	constructor(){
+		super();
+		this.addClass("CalendarPickerModalDay");
 	
-	var _id;
-	var _date;
+		this._id;
+		this._date;
 	
-	this.CalendarPickerModalDay = function(){
-		this.addListener(MouseEvent.CLICK,onClick);
+		this.addListener(MouseEvent.CLICK,this.onClick,this);
 	};
 	
-	var onClick = function(e){
-		if(_date != ""){
-			self.dispatch(new Event(Event.ACTIVATE,_date));	
+	onClick (e){
+		if(this._date != ""){
+			this.dispatch(new Event(Event.ACTIVATE,this._date));	
 		};
 	};
 	
-	this.GET_id = function(){ return _id; };
-	this.SET_id = function(target){ _id = target; };
+	get id (){ return this._id; };
+	set id (target){ this._id = target; };
 	
-	this.GET_date = function(){ return _date; };
-	this.SET_date = function(target){
-		_date = target;
+	get date (){ return this._date; };
+	set date (target){
+		this._date = target;
 		this.text = target;	
 	};
-	
-	this.RESOLVE(CalendarPickerModalDay);
 };
 
-function Dragger() { extend(Div,this);
+class Dragger extends Div{
 
-	var self = this;
-	this.addClass("Dragger");
+	constructor(){
+		super();
+		this.addClass("Dragger");
 	
-	var start;
-	var blocker;
-	
-	this.Dragger = function(){
-		this.addListener(MouseEvent.DOWN,onDown);	
+		this.start;
+		this.blocker;
+		this.addListener(MouseEvent.DOWN,this.onDown,this);	
 	};
 	
-	var onDown = function(e){
-		start = new Point(Window.mouseX,Window.mouseY);
-		Body.addListener(MouseEvent.UP,onUp);
-		Window.addListener(MouseEvent.MOVE,onMove);	
+	onDown (e){
+		this.start = new Point(Window.mouseX,Window.mouseY);
+		Body.addListener(MouseEvent.UP,this.onUp,this);
+		Window.addListener(MouseEvent.MOVE,this.onMove,this);	
 		
-		blocker = new Div();
-		blocker.addClass("DraggerBlocker");
-		Body.addChild(blocker);
-		blocker.width = Window.width;
-		blocker.height = Window.height;
-		blocker.y = admin.scrollY;
+		this.blocker = new Div();
+		this.blocker.addClass("DraggerBlocker");
+		Body.addChild(this.blocker);
+		this.blocker.width = Window.width;
+		this.blocker.height = Window.height;
+		this.blocker.y = admin.scrollY;
 	};
 	
-	var onMove = function(e){
+	onMove (e){
 		window.getSelection().removeAllRanges();
-		self.dispatch(new Event(Event.CHANGE,new Point(-1*Math.round((start.x - Window.mouseX)/10),-1*Math.round((start.y - Window.mouseY)/10))));
+		this.dispatch(new Event(Event.CHANGE,new Point(-1*Math.round((start.x - Window.mouseX)/10),-1*Math.round((start.y - Window.mouseY)/10))));
 	};
 	
-	var onUp = function(e){
-		Body.removeListener(MouseEvent.UP,onUp);
-		Window.removeListener(MouseEvent.MOVE,onMove);	
-		if(start.x == Window.mouseX && start.y == Window.mouseY){
-			self.dispatch(new Event(Event.ACTIVATE,start));	
+	onUp (e){
+		Body.removeListener(MouseEvent.UP,this.onUp);
+		Window.removeListener(MouseEvent.MOVE,this.onMove);	
+		if(this.start.x == Window.mouseX && this.start.y == Window.mouseY){
+			this.dispatch(new Event(Event.ACTIVATE,this.start));	
 		};
-		Body.removeChild(blocker);
+		Body.removeChild(this.blocker);
 	};
-	
-	this.RESOLVE(Dragger);
-	
 };
 
 
-function JSONConfigModal(text){ extend(EventDispatcher,this);
-	var self = this;
+class JSONConfigModal extends EventDispatcher{
+	constructor(text){
+		super();
+		this.text = text;
+		
+		this._value = null;
 	
-	var modal;
-	var text = text;
-	var input;
-	var button;
-	
-	var _value = null;
-	
-	this.JSONConfigModal = function(){
-		modal = new Modal();	
-		modal.text = text;
+
+		this.modal = new Modal();	
+		this.modal.text = text;
 		
-		input = new TextArea();
-		modal.content.addChild(input);
-		input.addListener(InputEvent.CHANGE,onChange);
+		this.input = new TextArea();
+		this.modal.content.addChild(this.input);
+		this.input.addListener(InputEvent.CHANGE,this.onChange,this);
 		
-		button = modal.addButton("Save");
-		button.addListener(MouseEvent.CLICK,onComplete);
+		this.button = modal.addButton("Save");
+		this.button.addListener(MouseEvent.CLICK,this.onComplete,this);
 		
-		modal.addButton("Cancel");
-			
-		
+		this.modal.addButton("Cancel");	
 	};
 	
-	var onComplete = function(e){
-		self.dispatch(new Event(Event.COMPLETE,self));	
+	onComplete (e){
+		this.dispatch(new Event(Event.COMPLETE,this));	
 	};
 	
-	var onChange = function(e){
+	onChange (e){
 		try{
-			_value = JSON.parse(input.value);
-			button.style.pointerEvents = "auto";
-			button.opacity = 1;
+			_value = JSON.parse(this.input.value);
+			this.button.style.pointerEvents = "auto";
+			this.button.opacity = 1;
 		}catch(e){
-			button.style.pointerEvents = "none";
-			button.opacity = 0.5;
-			_value = null;	
+			this.button.style.pointerEvents = "none";
+			this.button.opacity = 0.5;
+			this._value = null;	
 		};		
 	};
 	
-	self.GET_value = function(){
-		return _value;
+	get value (){
+		return this._value;
 	};
 	
-	self.SET_value = function(target){
-		_value = target;
-		if(_value){
-			input.value = JSON.stringify(_value,null,4);	
+	set value (target){
+		this._value = target;
+		if(this._value){
+			this.input.value = JSON.stringify(this._value,null,4);	
 		};
 	};
-	
-	this.RESOLVE(JSONConfigModal);
 };
 
 
-function SubAppConfigModal(text,appId){ extend(EventDispatcher,this);
-	var self = this;
+class SubAppConfigModal extends EventDispatcher{
+	constructor(text,appId){
+		super();
+		this.text = text;
+		this.input;
+		this.button;
+		this.appId = appId;
+		this._value = null;	
 	
-	var modal;
-	var text = text;
-	var input;
-	var button;
-	var dropDownList;
-	var appId = appId;
-	
-	var _value = null;	
+		this.modal = new Modal();	
+		this.modal.text = text;	
 		
-	this.SubAppConfigModal = function(){
-		modal = new Modal();	
-		modal.text = text;	
-		
-		dropDownList = new DropDownList(false,Window);
+		this.dropDownList = new DropDownList(false,Window);
 		
 		
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLoad);
+		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"Application.getSubApps"});
 	};
 	
-	var onLoad = function(e){		
+	onLoad (e){		
 		var vals = {};
 		for(var i = 0;i<e.data.data.length; i++){
 			if(e.data.data[i].id != appId){
@@ -442,249 +411,237 @@ function SubAppConfigModal(text,appId){ extend(EventDispatcher,this);
 			};
 		};
 		
-		dropDownList.options = vals;
-		if(_value && _value != ""){
-			dropDownList.value = _value;
+		this.dropDownList.options = vals;
+		if(this._value && this._value != ""){
+			this.dropDownList.value = this._value;
 		}else{
 			for(var i in vals){
-				dropDownList.value = i;
+				this.dropDownList.value = i;
 				break;
 			};
 		};
 		
-		modal.content.addChild(dropDownList);
+		this.modal.content.addChild(this.dropDownList);
 		
-		button = modal.addButton("Save");
-		button.addListener(MouseEvent.CLICK,onComplete);	
+		this.button = this.modal.addButton("Save");
+		this.button.addListener(MouseEvent.CLICK,this.onComplete,this);	
 	};
 	
-	var onComplete = function(e){
-			self.dispatch(new Event(Event.COMPLETE,self));
+	onComplete (e){
+		this.dispatch(new Event(Event.COMPLETE,this));
 	};
 	
-	var onChange = function(e){
-			
+	get value (){
+		return this.dropDownList.value;
 	};
 	
-	self.GET_value = function(){
-		return dropDownList.value;
+	set value (target){
+		this._value = target;		
 	};
-	
-	self.SET_value = function(target){
-		_value = target;		
-	};
-	
-	this.RESOLVE(SubAppConfigModal);
 };
 
 
-function DropDownList(listOnly,scrollField){ extend(Div,this);
+class DropDownList extends Div{
 	
-	var self = this;
-	self.addClass("DropDownList");
+	constructor(listOnly,scrollField){
+		super();
+		this.addClass("DropDownList");
 	
-	var button;
-	var _value;
-	var _defaultText;
-	var _options;
-	
-	var list;
-	var blocker;
-	var listOnly = listOnly;
-	
-	var scrollField = scrollField;
-	if(!scrollField){
-		scrollField = admin;	
-	};
-	
-	self.DropDownList = function(){
-		if(listOnly){
-			button = self;
-			self.addClass("DropDownList-noButton");
-			setTimeout(onClick,1);
+		this.button;
+		this._value;
+		this._defaultText;
+		this._options;
+		
+		this.list;
+		this.blocker;
+		this.listOnly = listOnly;
+		
+		this.scrollField = scrollField;
+		if(!this.scrollField){
+			this.scrollField = admin;	
+		};
+
+		if(this.listOnly){
+			this.button = this;
+			this.addClass("DropDownList-noButton");
+			setTimeout(this.onClick.bind(this),1);
 		}else{
-			button = new Button();
-			self.addChild(button);
-			button.addListener(MouseEvent.CLICK,onClick);
+			this.button = new Button();
+			this.addChild(this.button);
+			this.button.addListener(MouseEvent.CLICK,this.onClick,this);
 		};
 	};
 	
-	self.GET_value = function(){ return _value; };
-	self.SET_value = function(target){
-		if(_options && _options[target]){
-			_value = target;
-			if(!listOnly){
-				button.text = _options[target]
+	get value (){ return this._value; };
+	set value (target){
+		if(this._options && this._options[target]){
+			this._value = target;
+			if(!this.listOnly){
+				this.button.text = this._options[target]
 			};
 		}else{
-			if(!listOnly){
-				button.text = self.defaultText;
+			if(!this.listOnly){
+				this.button.text = this.defaultText;
 			};
-			_value = null;	
+			this._value = null;	
 		};		
 	};
 	
-	self.GET_defaultText = function(){ return _defaultText; };
-	self.SET_defaultText = function(target){
-		_defaultText = target;
-		if(!self.value && !listOnly){
-			button.text = target;	
+	get defaultText (){ return this._defaultText; };
+	set defaultText (target){
+		this._defaultText = target;
+		if(!this.value && !this.listOnly){
+			this.button.text = target;	
 		};
 	};
 	
-	self.GET_options = function(){ return _options; };
-	self.SET_options = function(target){
-		_options = target;
+	get options (){ return this._options; };
+	set options (target){
+		this._options = target;
 	};
 	
-	var onClick = function(e){
-		if(list){
-			Body.removeChild(list);
-			Body.removeChild(blocker);
-			list = null;	
-			blocker = null;
-			Window.removeListener(WindowEvent.RESIZE,onResize);
+	onClick (e){
+		if(this.list){
+			Body.removeChild(this.list);
+			Body.removeChild(this.blocker);
+			this.list = null;	
+			this.blocker = null;
+			Window.removeListener(WindowEvent.RESIZE,this.onResize,this);
 		}else{
-			blocker = new Div();
-			blocker.addClass("DropDownListBlocker");
-			Body.addChild(blocker);
-			blocker.addListener(MouseEvent.CLICK,onBlocker);
-			list = new Div();
-			list.addClass("DropDownListOptions");
-			if(self.options){
-				for(var i in self.options){
+			this.blocker = new Div();
+			this.blocker.addClass("DropDownListBlocker");
+			Body.addChild(this.blocker);
+			this.blocker.addListener(MouseEvent.CLICK,this.onBlocker,this);
+			this.list = new Div();
+			this.list.addClass("DropDownListOptions");
+			if(this.options){
+				for(var i in this.options){
 					var temp = new Button();
-					temp.text = self.options[i];
+					temp.text = this.options[i];
 					temp.obj.setAttribute("val",i);
-					list.addChild(temp);
-					temp.addListener(MouseEvent.CLICK,onSelect);
+					this.list.addChild(temp);
+					temp.addListener(MouseEvent.CLICK,this.onSelect,this);
 				};
 			};
-			setTimeout(onShowList,1);
-			Body.addChild(list);	
-			onResize(null);
-			Window.addListener(WindowEvent.RESIZE,onResize);
+			setTimeout(this.onShowList.bind(this),1);
+			Body.addChild(this.list);	
+			this.onResize(null);
+			Window.addListener(WindowEvent.RESIZE,this.onResize,this);
 		};
 	};
 	
-	var onBlocker = function(e){
-		onClick(null);
-		self.dispatch(new Event(Event.CLEAR,self));	
+	onBlocker (e){
+		this.onClick(null);
+		this.dispatch(new Event(Event.CLEAR,this));	
 	};
 	
-	var onShowList = function(e){
-		list.opacity = 1;	
+	onShowList (e){
+		this.list.opacity = 1;	
 	};
 	
-	var onSelect = function(e){
-		self.value = e.target.getAttribute("val");
-		onClick(null);
-		self.dispatch(new Event(Event.CHANGE,self));	
-		if(listOnly && self.obj.parentNode){
-			self.obj.parentNode.removeChild(self.obj);
-			self.clearListeners();
+	onSelect (e){
+		this.value = e.target.getAttribute("val");
+		this.onClick(null);
+		this.dispatch(new Event(Event.CHANGE,this));	
+		if(this.listOnly && this.obj.parentNode){
+			this.obj.parentNode.removeChild(this.obj);
+			this.clearListeners();
 		};
 	};
 	
-	var onResize = function(e){
-		blocker.x = blocker.y = 0;	
-		blocker.width = Window.width;
-		blocker.height = Window.height;
-		list.x = button.coordinates.x;
+	onResize (e){
+		this.blocker.x = this.blocker.y = 0;	
+		this.blocker.width = Window.width;
+		this.blocker.height = Window.height;
+		this.list.x = this.button.coordinates.x;
 				
-		list.y = button.coordinates.y + button.coordinates.height - scrollField.scrollY;
-		list.width = button.coordinates.width;
-		list.style.height = "auto";		
-		if(list.y + list.coordinates.height > Window.height){
-			if(button.coordinates.y - scrollField.scrollY > Window.height/2){				
-				if(list.coordinates.height > button.coordinates.y - scrollField.scrollY - 25){
-					list.height = button.coordinates.y - scrollField.scrollY - 25;
+		this.list.y = this.button.coordinates.y + this.button.coordinates.height - this.scrollField.scrollY;
+		this.list.width = this.button.coordinates.width;
+		this.list.style.height = "auto";		
+		if(this.list.y + this.list.coordinates.height > Window.height){
+			if(this.button.coordinates.y - this.scrollField.scrollY > Window.height/2){				
+				if(this.list.coordinates.height > this.button.coordinates.y - this.scrollField.scrollY - 25){
+					this.list.height = this.button.coordinates.y - this.scrollField.scrollY - 25;
 				};
-				list.y = button.coordinates.y - list.coordinates.height - scrollField.scrollY +1;
+				this.list.y = this.button.coordinates.y - this.list.coordinates.height - this.scrollField.scrollY +1;
 			}else{
-				list.height = Window.height - button.coordinates.y - button.coordinates.height+scrollField.scrollY - 25 + 1;
+				this.list.height = Window.height - this.button.coordinates.y - this.button.coordinates.height+this.scrollField.scrollY - 25 + 1;
 			};
 		};		
 	};
-
-	self.RESOLVE(DropDownList);
 };
 
-function Button(){ extend(Anchor,this);
+class Button extends Anchor{
 	
-	var self = this;
-	self.addClass("Button");
+	constructor(){
+		super();
+		this.addClass("Button");
 	
-	var _active = false;
-	var _enabled = true;
-	
-	this.Button = function(){
-		this.addListener(MouseEvent.CLICK,onClick);
+		this._active = false;
+		this._enabled = true;
+		this.addListener(MouseEvent.CLICK,this.onClick,this);
 	};
 	
-	var onClick = function(e){
-		if(self.active == true || self.enabled == false){
+	onClick (e){
+		if(this.active == true || this.enabled == false){
 			return false;
 		};
 	};
 	
-	this.SET_enabled = function(target){
-		_enabled = target;
+	set enabled (target){
+		this._enabled = target;
 		if(_active){
-			self.addClass("Button-disabled");
+			this.addClass("Button-disabled");
 		}else{
-			self.removeClass("Button-disabled");
+			this.removeClass("Button-disabled");
 		};
 	};
 	
-	this.GET_enabled = function(){
-		return _enabled;
+	get enabled (){
+		return this._enabled;
 	};
 		
-	this.SET_active = function(target){
-		_active = target;
-		if(_active){
-			self.addClass("Button-active");
+	set active (target){
+		this._active = target;
+		if(this._active){
+			this.addClass("Button-active");
 		}else{
-			self.removeClass("Button-active");
+			this.removeClass("Button-active");
 		};
 	};
 	
-	this.GET_active = function(){
-		return _active;
+	get active (){
+		return this._active;
 	};
-	
-	this.RESOLVE(Button);
 };
 
 
 
-function Switch(){ extend(Button,this);
+class Switch extends Button{
 	
-	var self = this;
-	self.addClass("Switch");
+	constructor(){
+		super();
+		this.addClass("Switch");
 	
-	var _value = false;
-	var _enabled = true;
+		this._value = false;
+		this._enabled = true;
 	
-	this.Switch = function(){
-		Button.prototype.Button.call(self);
-		self.addListener(MouseEvent.CLICK,onClick);
+		this.addListener(MouseEvent.CLICK,this.onClick,this);
 	};
 	
-	var onClick = function(e){
-		if(self.enabled){
-			if(_value){
-				self.value = false;
+	onClick (e){
+		if(this.enabled){
+			if(this._value){
+				this.value = false;
 			}else{
-				self.value = true;
+				this.value = true;
 			};
 		};
 	};
 	
-	this.GET_enabled = function(){ return _enabled; };
-	this.SET_enabled = function(target){
-		_enabled = target;
+	get enabled (){ return this._enabled; };
+	set enabled (target){
+		this._enabled = target;
 		if(target){	
 			this.opacity = 1;	
 		}else{
@@ -692,424 +649,399 @@ function Switch(){ extend(Button,this);
 		};
 	};
 	
-	this.SET_value = function(target){
-		if(target != _value){
-			_value = target;
-			self.dispatch(new Event(Event.CHANGE,self));
+	set value (target){
+		if(target != this._value){
+			this._value = target;
+			this.dispatch(new Event(Event.CHANGE,this));
 			if(_value){
-				self.addClass("Switch-active");
+				this.addClass("Switch-active");
 			}else{
-				self.removeClass("Switch-active");
+				this.removeClass("Switch-active");
 			};
 		};
 	};
 	
-	this.GET_value = function(){
-		return _value;
+	get value (){
+		return this._value;
 	};
-	
-	this.RESOLVE(Switch);	
-	
 };
 
-function StandardInput(password){ extend(Div,this);
+class StandardInput extends Div{
 	
-	var self = this;
-	this.addClass("StandardInput");
+	constructor(password){
+		super();
+		this.addClass("StandardInput");
+
+		this.label;
+		this.input;
+		this.isPassword = password;
+		this._enabled = true;
+		
+		this._error;
+		this.error;
+		this.oldError;
+		
+		this.buttons = [];
 	
-	
-	var label;
-	var input;
-	var isPassword = password;
-	var _enabled = true;
-	
-	var _error;
-	var error;
-	var oldError;
-	
-	var buttons = [];
-	
-	this.StandardInput = function(){	
-		if(isPassword){
-			input = new Password();
+		if(this.isPassword){
+			this.input = new Password();
 		}else{
-			input = new Input();
+			this.input = new Input();
 		};
-		input.addListener(InputEvent.CHANGE,onChange);
-		self.addChild(input);
+		this.input.addListener(InputEvent.CHANGE,this.onChange,this);
+		this.addChild(this.input);
 	};
 	
-	this.addButton = function(target){
+	addButton (target){
 		var btn = new Button();
 		btn.text = target;
-		self.addChild(btn);
-		buttons.push(btn);
-		input.width = input.width - btn.width;	
+		this.addChild(btn);
+		this.buttons.push(btn);
+		this.input.width = this.input.width - btn.width;	
 		
 		return btn;
 	};
 	
-	var onChange = function(e){
-		self.dispatch(new InputEvent(InputEvent.CHANGE,e.target));
-		if(error && self.error != ""){
-			self.error = "";
+	onChange (e){
+		console.log("ding");
+		this.dispatch(new InputEvent(InputEvent.CHANGE,e.target));
+		if(this.error && this.this.error != ""){
+			this.this.error = "";
 		};
 	};
 	
-	this.SET_enabled = function(target){
-		_enabled = target;
-		if(!_enabled){
-			input.obj.disabled = "true";
+	set enabled (target){
+		this._enabled = target;
+		if(!this._enabled){
+			this.input.obj.disabled = "true";
 		}else{
-			input.obj.disabled = "false";
+			this.input.obj.disabled = "false";
 		};
 	};
 	
-	this.GET_enabled = function(){
-		return _enabled;
+	get enabled (){
+		return this._enabled;
 	};
 	
-	this.GET_value = function(){
-		return input.value;
+	get value (){
+		return this.input.value;
 	};
 	
-	this.SET_value = function(target){
-		input.value = target;
+	set value (target){
+		this.input.value = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
 	
-	this.SET_text = function(target){
-		if(!label){
-			label = new Label();
-			self.addChild(label);
-			self.addChild(input);
+	set text (target){
+		if(!this.label){
+			this.label = new Label();
+			this.addChild(this.label);
+			this.addChild(this.input);
 		};
 		
-		label.text = target;
+		this.label.text = target;
 	};
 	
-	this.SET_error = function(target){
-		if(_error != target){
-			_error = target;
-			if(!error){
-				error = new Div();
-				error.addClass("error");
-				self.addChild(error);
-				TweenLite.to(error.obj,0.3,{opacity:0.75});	
+	set error (target){
+		if(this._error != target){
+			this._error = target;
+			if(!this.error){
+				this.error = new Div();
+				this.error.addClass("this.error");
+				this.addChild(this.error);
+				TweenLite.to(this.error.obj,0.3,{opacity:0.75});	
 			};
 			if(target){
-				error.text = target;
-				if(buttons.length == 0){	
-					error.x = input.width + input.coordinates.x - 10;
+				this.error.text = target;
+				if(this.buttons.length == 0){	
+					this.error.x = this.input.width + this.input.coordinates.x - 10;
 				}else{
-					error.x = buttons[buttons.length-1].width + buttons[buttons.length-1].coordinates.x - 10;
+					this.error.x = this.buttons[this.buttons.length-1].width + this.buttons[this.buttons.length-1].coordinates.x - 10;
 				};
-				error.y = input.coordinates.y - input.height/2 - error.height/2 ;	
+				this.error.y = this.input.coordinates.y - this.input.height/2 - this.error.height/2 ;	
 				
 			};
 			if(target == "" || target == false || !target){
-				if(error){				
-					setTimeout(onFadeOutError,1);
+				if(this.error){				
+					setTimeout(this.onFadeOutError.bind(this),1);
 				};
 			};
 		};
 	};
+
+	get error (){
+		return this._error;
+	};
 	
-	var onFadeOutError = function(e){
-		if(_error == "" || _error == false || !_error){
-			oldError = error;
-			error = null;
-			TweenLite.to(oldError.obj,0.3,{opacity:0,onComplete:onErrorGone});	
+	onFadeOutError (e){
+		if(this._error == "" || this._error == false || !this._error){
+			this.oldError = this.error;
+			this.error = null;
+			TweenLite.to(this.oldError.obj,0.3,{opacity:0,onComplete:this.onErrorGone.bind(this)});	
 		};
 	};
 	
-	var onErrorGone = function(e){
-		if(oldError && oldError.text != ""){
-			self.removeChild(oldError);
-			oldError.text = "";
-			oldError = null;
+	onErrorGone (e){
+		if(this.oldError && this.oldError.text != ""){
+			this.removeChild(this.oldError);
+			this.oldError.text = "";
+			this.oldError = null;
 		};
 	};
 	
-	this.GET_error = function(){
-		return _error;
+	select (){
+		this.input.obj.select();
 	};
 	
-	this.select = function(){
-		input.obj.select();
+	focus (){
+		this.input.obj.focus();
 	};
 	
-	this.focus = function(){
-		input.obj.focus();
-	};
-	
-	this.blur = function(){
-		input.obj.blur();
-	};
-	
-	this.RESOLVE(StandardInput);
-	
+	blur (){
+		this.input.obj.blur();
+	};	
 };
 
 
-function Modal(){ extend(Div,this);
+class Modal extends Div{
 	
-	var self = this;
-	self.addClass("Modal");
+	constructor(){
+		super();
+		this.addClass("Modal");
+		this.top = false;
 	
-	
-	var content;
-	var p;
-	this.top = false;
-	
-	this.Modal = function(){
-		Body.addChild(self);
+		Body.addChild(this);
 		
-		self.opacity = 0;
-		TweenLite.to(self.obj,0.5,{opacity:1});
+		this.opacity = 0;
+		TweenLite.to(this.obj,0.5,{opacity:1});
 		
-		content = new Div();
-		content.addClass("content");
-		self.addChild(content);
+		this._content = new Div();
+		this._content.addClass("content");
+		this.addChild(this._content);
 		
-		p = new Paragraph();
-		content.addChild(p);
+		this.p = new Paragraph();
+		content.addChild(this.p);
 		
-		onResize(null);
-		Window.addListener(WindowEvent.RESIZE,onResize);
-		Window.addListener(DOMEvent.SCROLL,onResize);
+		this.onResize(null);
+		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
+		Window.addListener(DOMEvent.SCROLL,this.onResize,this);
 	};
 	
-	this.GET_content = function(){
-		return content;	
+	get content (){
+		return this._content;	
 	};
 	
-	this.addButton = function(text){
+	addButton (text){
 		var btn = new Button();
 		btn.text = text;
-		content.addChild(btn);
-		btn.addListener(MouseEvent.CLICK,self.shutDown);
-		onResize(null);
+		this.content.addChild(btn);
+		btn.addListener(MouseEvent.CLICK,this.shutDown,this);
+		this.onResize(null);
 		return btn;
 	};
 	
-	var onResize = function(e){
-		self.width = Window.width;
-		self.height = Window.height;
-		self.x = 0;
-		self.y = Window.scrollY;
-		content.x = self.width/2 - content.width/2;
+	onResize (e){
+		this.width = Window.width;
+		this.height = Window.height;
+		this.x = 0;
+		this.y = Window.scrollY;
+		this.content.x = this.width/2 - this.content.width/2;
 		if(!this.top){
-			content.y = self.height/2 - content.obj.offsetHeight/2;
+			this.content.y = this.height/2 - this.content.obj.offsetHeight/2;
 		}else{
-			content.y = 40;
+			this.content.y = 40;
 		};
 	};
 	
-	this.GET_text = function(){
-		return p.text;
+	get text (){
+		return this.p.text;
 	};
 	
-	this.SET_text = function(target){
-		p.text = target;
+	set text (target){
+		this.p.text = target;
 	};
 	
-	this.shutDown = function(e){
-		TweenLite.to(self.obj,0.5,{opacity:0,onComplete:onShutDown});
+	shutDown (e){
+		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onShutDown.bind(this)});
 	};
 	
-	var onShutDown = function(e){
-		if(self.obj.parentNode){
-			self.obj.parentNode.removeChild(self.obj);
+	onShutDown (e){
+		if(this.obj.parentNode){
+			this.obj.parentNode.removeChild(this.obj);
 		};
 	};
-	
-	this.RESOLVE(Modal);
-	
 };
 
 
-function SlugEditor(app,page){ extend(Div,this);
+class SlugEditor extends Div{
 	
-	var self = this;
-	this.addClass("SlugEditor");
+	constructor(app,page){
+		super();
+		this.addClass("SlugEditor");
+
+		this._valid = true;
+		this.appId = app;
+		this.pageId = page;
+		this.count = 0;
+		this.launch;
 	
-	var input;
-	var _valid = true;
-	
-	var appId = app;
-	var pageId = page;
-	
-	var count = 0;
-	
-	var launch;
-	
-	this.SlugEditor = function(){
-		input = new StandardInput();
-		input.text = "Slug";	self.addChild(input);
+		this.input = new StandardInput();
+		this.input.text = "Slug";	this.addChild(this.input);
 		
+		setTimeout(this.onDisplay.bind(this),1);
 		
-		setTimeout(onDisplay,1);
-		
-		input.addListener(InputEvent.CHANGE,onChange);
-		onChange(null);
+		this.input.addListener(InputEvent.CHANGE,this.onChange,this);
+		this.onChange(null);
 	};
 	
-	var onDisplay = function(e){
-		launch = input.addButton('<i class="fa fa-link"></i>');
-		launch.addListener(MouseEvent.CLICK,onLaunch);
+	onDisplay (e){
+		this.launch = this.input.addButton('<i class="fa fa-link"></i>');
+		this.launch.addListener(MouseEvent.CLICK,this.onLaunch,this);
 	};
 	
-	var onLaunch = function(e){
-		window.open("/"+self.value,"_blank");
+	onLaunch (e){
+		window.open("/"+this.value,"_blank");
 	};
 	
-	this.SET_enabled = function(target){
-		input.enabled = target;
+	set enabled (target){
+		this.input.enabled = target;
 	};
 	
-	this.GET_enabled = function(){
-		return input.enabled;
+	get enabled (){
+		return this.input.enabled;
 	};
 	
-	var onChange = function(e){
-		if(!count){
-			Window.addListener(WindowEvent.PULSE,onPulse);
+	onChange (e){
+		if(!this.count){
+			Window.addListener(WindowEvent.PULSE,this,onPuls,this);
 		};
-		count = 100;
-		_valid = false;		
+		this.count = 100;
+		this._valid = false;		
 		if(e){
-			self.dispatch(new Event(Event.CHANGE,self));
+			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};
 	
-	var onPulse = function(e){
-		count --;
-		if(count == 0){
-			Window.removeListener(WindowEvent.PULSE,onPulse);
-			validate();
+	onPulse (e){
+		this.count --;
+		if(this.count == 0){
+			Window.removeListener(WindowEvent.PULSE,this.onPulse);
+			this.validate();
 		};
 	};
 	
-	var validate = function(){
-		input.error = "checking...";
+	validate (){
+		this.input.error = "checking...";
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onValidate);
+		ac.addListener(AjaxEvent.COMPLETE,this.onValidate,this);
 		
-		var c = {method:"Application.validateSlug",slug:input.value};
-		if(appId && !pageId){
-			c.app = appId;
+		var c = {method:"Application.validateSlug",slug:this.input.value};
+		if(this.appId && !this.pageId){
+			c.app = this.appId;
 		};
-		if(pageId){
-			c.page = pageId;
+		if(this.pageId){
+			c.page = this.pageId;
 		};
 		
 		ac.send(c);
 	};
 	
-	var onValidate = function(e){
+	onValidate (e){
 		if(e.data.data){
-			_valid = true;
-			input.error = "";
+			this._valid = true;
+			this.input.error = "";
 		}else{
 			if(e.data.errors[0] == "slug_taken"){
-				input.error = "You already are using this slug.";
+				this.input.error = "You already are using this slug.";
 			}else if(e.data.errors[0] == "invalid_slug"){
-				input.error = "Sorry, this slug is invalid";
+				this.input.error = "Sorry, this slug is invalid";
 			}else if(e.data.errors[0] == "reserved_slug"){
-				input.error = "This slug is reserved by the system.";
+				this.input.error = "This slug is reserved by the system.";
 			};
 		};
 	};
 	
-	this.GET_value = function(){
-		return input.value;
+	get value (){
+		return this.input.value;
 	};
 	
-	this.SET_value = function(target){
-		if(input.value != target){
+	set value (target){
+		if(this.input.value != target){
 			onChange(null);
-			input.value = target;
+			this.input.value = target;
 		};
 	};
 	
-	this.GET_valid = function(){		
-		return _valid;
+	get valid (){		
+		return this._valid;
 	};
-	
-	this.RESOLVE(SlugEditor);
-	
 };
 
 
 
 
-function LightBox(url){ extend(Div,this);
+class LightBox extends Div{
 	
-	var self = this;
-	self.addClass("LightBox");
+	constructor(url){
+		super();
+		this.addClass("LightBox");
 	
-	var src = url;
-	var image;
-	var img;
-	
-	this.LightBox = function(){
-		Body.addChild(self);
+		this.src = url;
+		this.img;
+		Body.addChild(this);
 		
-		self.opacity = 0;
-		TweenLite.to(self.obj,0.5,{opacity:1});		
+		this.opacity = 0;
+		TweenLite.to(this.obj,0.5,{opacity:1});		
 		
-		onResize(null);
-		Window.addListener(WindowEvent.RESIZE,onResize);
-		Window.addListener(DOMEvent.SCROLL,onResize);
+		this.onResize(null);
+		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
+		Window.addListener(DOMEvent.SCROLL,this.onResize,this);
 		
-		image = new Image();
-		image.onload = onLoad;
-		image.src = src;
-		self.addListener(MouseEvent.CLICK,self.shutDown);
+		this.image = new Image();
+		this.image.onload = this.onLoad.bind(this);
+		this.image.src = this.src;
+		this.addListener(MouseEvent.CLICK,this.shutDown,this);
 	};
 	
-	var onLoad = function(e){
-		img = new Img();
-		img.src = image.src;
-		self.addChild(img);
-		onResize(null);
+	onLoad (e){
+		this.img = new Img();
+		this.img.src = this.image.src;
+		this.addChild(this.img);
+		this.onResize(null);
 	};
 	
-	var onResize = function(e){
-		self.width = Window.width;
-		self.height = Window.height;
-		self.x = 0;
-		self.y = Window.scrollY;
-		if(img){
+	onResize (e){
+		this.width = Window.width;
+		this.height = Window.height;
+		this.x = 0;
+		this.y = Window.scrollY;
+		if(this.img){
 			var scale = 1;
-			if(image.width > (Window.width - 100)){
-				scale = (Window.width - 100)/image.width; 
+			if(this.image.width > (Window.width - 100)){
+				scale = (Window.width - 100)/this.image.width; 
 			};
 			if(image.height*scale > (Window.height - 100)){
-				scale = (Window.height - 100)/image.height; 
+				scale = (Window.height - 100)/this.image.height; 
 			};
-			img.width = image.width * scale;
-			img.height = image.height *scale;			
+			this.img.width = this.image.width * scale;
+			this.img.height = this.image.height *scale;			
 			
-			img.x = self.width/2 - img.width/2;
-			img.y = self.height/2 - img.height/2;
+			this.img.x = this.width/2 - this.img.width/2;
+			this.img.y = this.height/2 - this.img.height/2;
 		};
 	};
 	
-	this.shutDown = function(e){
-		TweenLite.to(self.obj,0.5,{opacity:0,onComplete:onShutDown});
+	shutDown (e){
+		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onShutDown.bind(this)});
 	};
 	
-	var onShutDown = function(e){
-		if(self.obj.parentNode){
-			self.obj.parentNode.removeChild(self.obj);
+	onShutDown (e){
+		if(this.obj.parentNode){
+			this.obj.parentNode.removeChild(this.obj);
 		};
 	};
-	
-	this.RESOLVE(LightBox);
 };
 
