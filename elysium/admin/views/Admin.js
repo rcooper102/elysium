@@ -251,7 +251,7 @@ class Admin extends Div{
 		if(this.redirectedURL){
 			Conductor.launch(this.redirectedURL.params);
 		}else{
-			onDefaultPage();
+			this.onDefaultPage();
 		};
 	};
 	
@@ -259,25 +259,25 @@ class Admin extends Div{
 		let loadingText = ["Tinkering...","Taking a nap...","Clearing dust bunnies...","Queueing tumbleweed...","Collecting lint...","Smelling flowers...","Stoking the fire...",'<i class="fa fa-hand-spock-o"></i>'];
 	
 		this.loading ++;
-		if(!this.this.loadingModal){
-			this.this.loadingModal = new Modal();
+		if(!this.loadingModal){
+			this.loadingModal = new Modal();
 			if(text){
-				this.this.loadingModal.text = text;
+				this.loadingModal.text = text;
 			}else{
-				this.this.loadingModal.text = loadingText[Math.round(Math.random() * (loadingText.length-1))];
+				this.loadingModal.text = loadingText[Math.round(Math.random() * (loadingText.length-1))];
 			};
 		};
 	};
 	
 	removeLoading (){
-		setTimeout(onRemovethis.loading,500);
+		setTimeout(this.onRemoveLoading,500);
 	};
 	
 	onRemoveLoading (){
 		this.loading --;
-		if(this.loading == 0 && this.this.loadingModal){
-			this.this.loadingModal.shutDown();
-			this.this.loadingModal = "";
+		if(this.loading == 0 && this.loadingModal){
+			this.loadingModal.shutDown();
+			this.loadingModal = "";
 		};
 	};
 	

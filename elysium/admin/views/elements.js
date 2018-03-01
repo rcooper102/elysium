@@ -822,7 +822,7 @@ class Modal extends Div{
 		this.addChild(this._content);
 		
 		this.p = new Paragraph();
-		content.addChild(this.p);
+		this._content.addChild(this.p);
 		
 		this.onResize(null);
 		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
