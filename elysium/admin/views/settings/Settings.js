@@ -1,72 +1,68 @@
-function Settings(){ extend(View,this);
+class Settings extends View{
 	
-	var self = this;
-	this.addClass("Settings");
+	constructor(){
+		super();
+		this.addClass("Settings");
 	
-	var error;
-	var siteDescription;
-	var siteTitle;
+		this.error;
+		this.siteDescription;
+		this.siteTitle;
 	
-	this.Settings = function(){
-		View.prototype.View.call(self);
 		var header = new Header(1);
 		header.text = "Settings";
-		self.add(header);
+		this.add(header);
 		
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLoad);
+		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"System.getSettings"});
 		admin.addLoading();
 	};
 	
-	var onLoad = function(e){
+	onLoad (e){
 		admin.removeLoading();
 		var dbVersionLabel = new Label();
 		dbVersionLabel.text = "Version";
-		self.add(dbVersionLabel);
+		this.add(dbVersionLabel);
 		
 		var dbVersion = new Paragraph();
 		dbVersion.text = e.data.data.version;
-		self.add(dbVersion);
+		this.add(dbVersion);
 		
 		
-		siteTitle = new StandardInput();
-		siteTitle.text = "Site Title";
-		siteTitle.value = e.data.data.site_title;
-		self.add(siteTitle);
+		this.siteTitle = new StandardInput();
+		this.siteTitle.text = "Site Title";
+		this.siteTitle.value = e.data.data.site_title;
+		this.add(this.siteTitle);
 		
-		var siteDescriptionLabel = new Label();
-		siteDescriptionLabel.text = "Site Description";
-		self.add(siteDescriptionLabel);
+		this.siteDescriptionLabel = new Label();
+		this.siteDescriptionLabel.text = "Site Description";
+		this.add(this.siteDescriptionLabel);
 		
-		siteDescription = new TextArea();
-		siteDescription.value = e.data.data.site_description;
-		self.add(siteDescription);
-		onDescriptionChange(null);
+		this.siteDescription = new TextArea();
+		this.siteDescription.value = e.data.data.site_description;
+		this.add(this.siteDescription);
+		this.onDescriptionChange(null);
 		
-		siteDescription.addListener(InputEvent.CHANGE,onDescriptionChange);
+		this.siteDescription.addListener(InputEvent.CHANGE,this.onDescriptionChange,this);
 		
 		var btn = new Button();
 		btn.text = "Save";
-		self.add(btn);
-		btn.addListener(MouseEvent.CLICK,onSave);	
+		this.add(btn);
+		btn.addListener(MouseEvent.CLICK,this.onSave,this);	
 	};
 	
-	var onSave = function(e){
+	onSave (e){
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onSaveComplete);
-		ac.send({method:"System.saveSettings",site_title:siteTitle.value,site_description:siteDescription.value});
+		ac.addListener(AjaxEvent.COMPLETE,this.onSaveComplete,this);
+		ac.send({method:"System.saveSettings",site_title:this.siteTitle.value,site_description:this.siteDescription.value});
 		admin.addLoading("saving..");
 	};
 	
-	var onSaveComplete = function(e){		
+	onSaveComplete (e){		
 		admin.removeLoading();
 	};
 	
-	var onDescriptionChange = function(e){
-		siteDescription.autoSize(9,700);
+	onDescriptionChange (e){
+		this.siteDescription.autoSize(9,700);
 	};
-	
-	this.RESOLVE(Settings);
-	
 };
