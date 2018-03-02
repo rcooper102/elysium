@@ -777,7 +777,7 @@ class StandardInput extends Div{
 	
 	onFadeOutError (e){
 		if(this._error == "" || this._error == false || !this._error){
-			this.oldError = this.error;
+			this.oldError = this.errorDisplay;
 			this.error = null;
 			TweenLite.to(this.oldError.obj,0.3,{opacity:0,onComplete:this.onErrorGone.bind(this)});	
 		};

@@ -1,89 +1,78 @@
 
-function ChangePassword(){ extend(View,this);
+class ChangePassword extends View{
 	
-	var self = this;
-	this.addClass("ChangePassword");
-	
-	var oldPass;
-	var newPass;
-	var newPassConfirm;
-	
-	this.ChangePassword = function(){
-		View.prototype.View.call(self);
+	constructor(){
+		super();
+		this.addClass("ChangePassword");
+
 		var header = new Header(1);
 		header.text = "Change Password";
-		self.add(header);
+		this.add(header);
 		
-	
-		oldPass = new StandardInput(true);
-		oldPass.text = "Current Password";
-		self.add(oldPass);	
+		this.oldPass = new StandardInput(true);
+		this.oldPass.text = "Current Password";
+		this.add(this.oldPass);	
 		
-		newPass = new StandardInput(true);
-		newPass.text = "New Password";
-		self.add(newPass);
+		this.newPass = new StandardInput(true);
+		this.newPass.text = "New Password";
+		this.add(this.newPass);
 		
-	
-		
-		newPassConfirm = new StandardInput(true);
-		newPassConfirm.text = "Confirm Password";
-		self.add(newPassConfirm);
+		this.newPassConfirm = new StandardInput(true);
+		this.newPassConfirm.text = "Confirm Password";
+		this.add(this.newPassConfirm);
 		
 		var btn = new Button();
 		btn.text = "Save";
-		self.add(btn);
-		btn.addListener(MouseEvent.CLICK,onSubmit);
-		Window.addListener(KeyboardEvent.UP,onKey);
-		oldPass.focus(); 
+		this.add(btn);
+		btn.addListener(MouseEvent.CLICK,this.onSubmit,this);
+		Window.addListener(KeyboardEvent.UP,this.onKey,this);
+		this.oldPass.focus(); 
 	};
 	
-	var onSubmit = function(){
-		save();
+	onSubmit(){
+		this.save();
 	};
 	
-	var onKey = function(e){
-		if(!self.obj.parentNode){
+	onKey(e){
+		if(!this.obj.parentNode){
 			Window.removeListener(KeyboardEvent.UP,onKey);
 		}else{
 			if(e.code == 13){
-				save();
+				this.save();
 			};
 		};
 	};
 	
-	var save = function(e){		
-		if(newPass.value != newPassConfirm.value){
-			newPass.error = "Eek! Your new passwords do not match.";
-			newPass.focus();
-			newPass.select();
-		}else if(newPass.value == ""){
-			newPass.error = "You can't have an empty password!";
-			newPass.focus();
-			newPass.select();
+	save(e){		
+		if(this.newPass.value != this.newPassConfirm.value){
+			this.newPass.error = "Eek! Your new passwords do not match.";
+			this.newPass.focus();
+			this.newPass.select();
+		}else if(this.newPass.value == ""){
+			this.newPass.error = "You can't have an empty password!";
+			this.newPass.focus();
+			this.newPass.select();
 		}else{
-			Window.removeListener(KeyboardEvent.UP,onKey);
+			Window.removeListener(KeyboardEvent.UP,this.onKey);
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onSave);
-			ac.send({method:"User.changePassword",old_password:oldPass.value,password:newPass.value});
+			ac.addListener(AjaxEvent.COMPLETE,this.onSave,this);
+			ac.send({method:"User.changePassword",old_password:this.oldPass.value,password:this.newPass.value});
 			admin.addLoading();
 		};
 	};
 	
-	var onSave = function(e){
+	onSave(e){
 		admin.removeLoading();
 		if(e.data && e.data.data){
 			Conductor.launch(["home"]);
-			modal = new Modal();
+			let modal = new Modal();
 			modal.text = "Your password has been successfully changed";
 			modal.addButton("Ok");
 		}else{
-			Window.addListener(KeyboardEvent.UP,onKey);
-			oldPass.error = "Hmm, looks like the current password you entered is wrong.";			
-			oldPass.focus();
-			oldPass.select();
+			Window.addListener(KeyboardEvent.UP,this.onKey,this);
+			this.oldPass.error = "Hmm, looks like the current password you entered is wrong.";			
+			this.oldPass.focus();
+			this.oldPass.select();
 		};
 	};	
-	
-	this.RESOLVE(ChangePassword);
-	
 };
