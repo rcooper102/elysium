@@ -625,8 +625,6 @@ class Switch extends Button{
 	
 		this._value = false;
 		this._enabled = true;
-	
-		this.addListener(MouseEvent.CLICK,this.onClick,this);
 	};
 	
 	onClick (e){
@@ -653,7 +651,7 @@ class Switch extends Button{
 		if(target != this._value){
 			this._value = target;
 			this.dispatch(new Event(Event.CHANGE,this));
-			if(_value){
+			if(this._value){
 				this.addClass("Switch-active");
 			}else{
 				this.removeClass("Switch-active");

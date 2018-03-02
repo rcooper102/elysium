@@ -1,245 +1,226 @@
-function EditUser(target){ extend(View,this);
+class EditUser extends View{
 	
-		var self = this;
-		self.addClass("EditUser");
+		constructor(target){
+			super();
+			this.addClass("EditUser");
+			
+			this.id = target;
+			this.username;
+			this.password;
+			this.adminBtn;
+			this.apps = [];
+			this.btn;
+			this.appsHolder;
+			this.del;
 		
-		var id = target;
-		
-		var username;
-		var password;
-		var adminBtn;
-		var apps = [];
-		var btn;
-		var appsHolder;
-		
-		var del;
-		
-		this.EditUser = function(){
-			View.prototype.View.call(self);
 			var header = new Header(1);
 			header.text = "Edit User";
-			self.add(header);
-			
-		
+			this.add(header);
 			
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onLoad);
+			ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 			ac.send({method:"Application.getApps"});
 			admin.addLoading();
 		};
 			
-		var onLoad = function(e){
+		onLoad (e){
 			admin.removeLoading();
 			
-			username = new StandardInput();
-			username.text = "Username";
-			self.add(username);		
+			this.username = new StandardInput();
+			this.username.text = "username";
+			this.add(this.username);		
 			
 			
-			password = new StandardInput();
-			password.text = "Password";
-			self.add(password);
+			this.password = new StandardInput();
+			this.password.text = "password";
+			this.add(this.password);
 			
 			var ad = new Header(2);
 			ad.text = "Administrator";
-			self.add(ad);
+			this.add(ad);
 			
-			adminBtn = new Switch();
-			adminBtn.text = "Admin";
-			self.add(adminBtn);
-			adminBtn.addListener(Event.CHANGE,onAdminChange);
+			this.adminBtn = new Switch();
+			this.adminBtn.text = "Admin";
+			this.add(this.adminBtn);
+			this.adminBtn.addListener(Event.CHANGE,this.onAdminChange,this);
 			
-			appsHolder = new Div();
-			appsHolder.addClass("appsHolder");
-			self.add(appsHolder);
+			this.appsHolder = new Div();
+			this.appsHolder.addClass("appsHolder");
+			this.add(this.appsHolder);
 			
-			var appsHeader = new Header(2);
-			appsHeader.text = "Application Permissions";
-			appsHolder.addChild(appsHeader);
-			
+			this.appsHeader = new Header(2);
+			this.appsHeader.text = "Application Permissions";
+			this.appsHolder.addChild(this.appsHeader);
+
 			for(var i = 0;i<e.data.data.length;i++){
 				if(e.data.data[i].sub != "1"){
-					apps[e.data.data[i].id] = new EditUserPermission(e.data.data[i]);
-					appsHolder.addChild(apps[e.data.data[i].id]);
+					this.apps[e.data.data[i].id] = new EditUserPermission(e.data.data[i]);
+					this.appsHolder.addChild(this.apps[e.data.data[i].id]);
 				};
 			};		
 			
-			btn  = new Button();
-			btn.text = "Save";
-			self.add(btn);	
-			btn.addListener(MouseEvent.CLICK,onSave);
-			
-			
-				del = new Button();
-				del.text = "Delete";
-				del.addListener(MouseEvent.CLICK,onDel);
-			if(id){
-				self.add(del);			
+			this.btn  = new Button();
+			this.btn.text = "Save";
+			this.add(this.btn);	
+			this.btn.addListener(MouseEvent.CLICK,this.onSave,this);
+		
+			this.del = new Button();
+			this.del.text = "delete";
+			this.del.addListener(MouseEvent.CLICK,this.onDel,this);
+
+			if(this.id){
+				this.add(this.del);			
 			};
 			
-			if(id){
+			if(this.id){
 				var ac = new Ajax(API);
-				ac.addListener(AjaxEvent.COMPLETE,onLoadUser);
-				ac.send({method:"User.getFullUser",target:id});
+				ac.addListener(AjaxEvent.COMPLETE,this.onLoadUser,this);
+				ac.send({method:"User.getFullUser",target:this.id});
 				admin.addLoading();
 			}else{
-				onAdminChange(null);
+				this.onAdminChange(null);
 			};
 			
 		};
 		
-		var onDel = function(e){
+		onDel (e){
 			var modal = new Modal();
-			modal.text = "Are you sure you want to delete this chap?";
+			modal.text = "Are you sure you want to this.delete this chap?";
 			var btn = modal.addButton("Yes");
 			modal.addButton("No");
-			btn.addListener(MouseEvent.CLICK,onDelConfirm);
+			btn.addListener(MouseEvent.CLICK,this.onDelConfirm,this);
 		};
 		
-		var onDelConfirm = function(e){
+		onDelConfirm (e){
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onDeleteComplete);
-			ac.send({method:"User.deleteUser",target:id});
-			admin.addLoading("deleting...");
+			ac.addListener(AjaxEvent.COMPLETE,this.onDeleteComplete,this);
+			ac.send({method:"User.this.deleteUser",target:this.id});
+			admin.addLoading("this.deleting...");
 		};
 		
-		var onDeleteComplete = function(e){
+		onDeleteComplete (e){
 			admin.removeLoading();
 			Conductor.launch(["users"]);
 		};
 		
-		var onSave = function(e){
+		onSave (e){
 			var errors = false;
-			if(username.value == ""){
-				username.error = "You must select a username.";
-				username.obj.focus();
+			if(this.username.value == ""){
+				this.username.error = "You must select a this.username.";
+				this.username.obj.focus();
 				errors = true;
 			};
-			if(!id && password.value == ""){
-				password.error = "You must set a password.";
-				password.obj.focus();
+			if(!this.id && this.password.value == ""){
+				this.password.error = "You must set a this.password.";
+				this.password.obj.focus();
 				errors = true;
 			};
 			
 			if(!errors){		
 				var d = {
-					"username":username.value.toLowerCase(),
-					"password":password.value,
+					"username":this.username.value.toLowerCase(),
+					"password":this.password.value,
 					"permissions":{
-						"admin":adminBtn.value,
+						"admin":this.adminBtn.value,
 						"applications":{}
 					}				
 				}
-				for(var i in apps){
-					d.permissions.applications[i] = apps[i].value;
+				for(var i in this.apps){
+					d.permissions.applications[i] = this.apps[i].value;
 				};
-				if(!id){
-					id = "";
+				if(!this.id){
+					this.id = "";
 				};
 				var ac = new Ajax(API);
-				ac.addListener(AjaxEvent.COMPLETE,onSaveComplete);
-				ac.send({method:"User.editUser",id:id,data:d});
+				ac.addListener(AjaxEvent.COMPLETE,this.onSaveComplete,this);
+				ac.send({method:"User.editUser",id:this.id,data:d});
 				admin.addLoading("saving...");
 			};
 		};
 		
-		var onSaveComplete = function(e){
-			
+		onSaveComplete (e){
 			if(e.data.data == false){				
 				if(e.data.errors[0] == "DUPLICATE_ENTRY"){
-					username.error = "Username has already been taken.";
+					this.username.error = "this.username has already been taken.";
 				}else if(e.data.errors[0] == "INVALID_USERNAME"){
-					username.error = "Usernames can only contain letters and numbers.";
+					this.username.error = "usernames can only contain letters and numbers.";
 				};
-				username.focus();
-				username.select();
+				this.username.focus();
+				this.username.select();
 			}else{			
-				id = e.data.data;
-				self.add(del);					
+				this.id = e.data.data;
+				this.add(this.del);					
 			};
 			admin.removeLoading();
 		};
 		
-		var onAdminChange = function(e){
-			if(!adminBtn.value){
-				appsHolder.style.height = "auto";
+		onAdminChange (e){
+			if(!this.adminBtn.value){
+				this.appsHolder.style.height = "auto";
 			}else{
-				appsHolder.style.height = "0px";
+				this.appsHolder.style.height = "0px";
 			};
 		};
 		
-		var onLoadUser = function(e){
+		onLoadUser (e){
 			admin.removeLoading();
-			username.value = e.data.data.username;
-			adminBtn.value = e.data.data.permissions.admin;
+			this.username.value = e.data.data.username;
+			this.adminBtn.value = e.data.data.permissions.admin;
 			
 			for(var i in e.data.data.permissions.applications){	
-				if(apps[i]){		
-					apps[i].value = e.data.data.permissions.applications[i];
+				if(this.apps[i]){		
+					this.apps[i].value = e.data.data.permissions.applications[i];
 				};
 			};		
-			onAdminChange(null);	
+			this.onAdminChange(null);	
 		};
-		
-		
-		
-		
-		this.RESOLVE(EditUser);
-	
 };
 
 
-function EditUserPermission(data){ extend(Div,this);
+class EditUserPermission extends Div{
 	
-	var self = this;
-	this.addClass("EditUserPermission");
-	
-	this.data = data;
-	
-	var buttons = [];
-	
-	var options = ["none","edit","publish"];
-	
-	var _value;
+	constructor(data){
+		super();
+		this.addClass("EditUserPermission");
+		
+		this.data = data;
+		this.buttons = [];
+		this.options = ["none","edit","publish"];
+		this._value;
 
-	
-	this.EditUserPermission = function(){
 		var label = new Label();
 		label.text = this.data.name;
-		self.addChild(label);
+		this.addChild(label);
 		
-		for(var i in options){
-			buttons[options[i]] = new Button();
-			buttons[options[i]].text = options[i];
-			self.addChild(buttons[options[i]]);	
-			buttons[options[i]].addListener(MouseEvent.CLICK,onClick);	
+		for(var i in this.options){
+			this.buttons[this.options[i]] = new Button();
+			this.buttons[this.options[i]].text = this.options[i];
+			this.addChild(this.buttons[this.options[i]]);	
+			this.buttons[this.options[i]].addListener(MouseEvent.CLICK,this.onClick,this);	
 		};
 		
-		self.value = "none";
+		this.value = "none";
 	};
 	
-	var onClick = function(e){
-		self.value = e.target.innerHTML;
-		self.dispatch(new Event(Event.CHANGE,self));
+	onClick (e){
+		this.value = e.target.text;
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	this.SET_value = function(target){
-		if(_value != target){
-			_value = target;
-			for(var i in buttons){
+	set value (target){
+		if(this._value != target){
+			this._value = target;
+			for(var i in this.buttons){
 				if(i == target){
-					buttons[i].active = true;
+					this.buttons[i].active = true;
 				}else{
-					buttons[i].active = false;
+					this.buttons[i].active = false;
 				};
 			};
 		};
 	};
 	
-	this.GET_value = function(){
-		return _value;
+	get value (){
+		return this._value;
 	};
-	
-	this.RESOLVE(EditUserPermission);
-	
 };
