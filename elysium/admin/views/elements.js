@@ -348,7 +348,7 @@ class JSONConfigModal extends EventDispatcher{
 		this.modal.content.addChild(this.input);
 		this.input.addListener(InputEvent.CHANGE,this.onChange,this);
 		
-		this.button = modal.addButton("Save");
+		this.button = this.modal.addButton("Save");
 		this.button.addListener(MouseEvent.CLICK,this.onComplete,this);
 		
 		this.modal.addButton("Cancel");	
@@ -406,7 +406,7 @@ class SubAppConfigModal extends EventDispatcher{
 	onLoad (e){		
 		var vals = {};
 		for(var i = 0;i<e.data.data.length; i++){
-			if(e.data.data[i].id != appId){
+			if(e.data.data[i].id != this.appId){
 				vals[e.data.data[i].id] = e.data.data[i].name;
 			};
 		};
@@ -540,7 +540,7 @@ class DropDownList extends Div{
 	};
 	
 	onSelect (e){
-		this.value = e.target.getAttribute("val");
+		this.value = e.target.obj.getAttribute("val");
 		this.onClick(null);
 		this.dispatch(new Event(Event.CHANGE,this));	
 		if(this.listOnly && this.obj.parentNode){
@@ -913,7 +913,7 @@ class SlugEditor extends Div{
 	
 	onChange (e){
 		if(!this.count){
-			Window.addListener(WindowEvent.PULSE,this,onPuls,this);
+			Window.addListener(WindowEvent.PULSE,this.onPulse,this);
 		};
 		this.count = 100;
 		this._valid = false;		
@@ -967,7 +967,7 @@ class SlugEditor extends Div{
 	
 	set value (target){
 		if(this.input.value != target){
-			onChange(null);
+			this.onChange(null);
 			this.input.value = target;
 		};
 	};
