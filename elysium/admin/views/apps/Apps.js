@@ -1,26 +1,25 @@
-function Apps(){ extend(View,this);
+class Apps extends View{
 	
-	var self = this;
-	self.addClass("Apps");
-	
-	this.Apps = function(){
-		View.prototype.View.call(self);
+	constructor(){
+		super()
+		this.addClass("Apps");
+
 		var header = new Header(1);
 		header.text = "Applications";
-		self.add(header);
+		this.add(header);
 		
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLoad);
+		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"Application.getApps"});
 		admin.addLoading();
 	};
 	
-	var onLoad = function(e){
+	onLoad(e){
 		admin.removeLoading();
 		var add = new Button();
 		add.text = '<i class="fa fa-cubes" aria-hidden="true"></i> New Application';
-		self.add(add);
-		add.addListener(MouseEvent.CLICK,onAdd);
+		this.add(add);
+		add.addListener(MouseEvent.CLICK,this.onAdd,this);
 		
 		var parents = [];
 		var subs = {};
@@ -38,40 +37,36 @@ function Apps(){ extend(View,this);
 		
 		for(var i = 0 ;i < parents.length;i++){
 			var temp = new AppsItem(parents[i]);
-			self.add(temp);
+			this.add(temp);
 			if(subs[parents[i].id]){
 				for(var j in	subs[parents[i].id]){
 					temp = new AppsItem(subs[parents[i].id][j],true);
-					self.add(temp);	
+					this.add(temp);	
 				};
 			};
 		};
 		
 	};
 	
-	var onAdd = function(e){
+	onAdd(e){
 		Conductor.launch(["editApp"]);
 	};
-	
-	this.RESOLVE(Apps);
-	
 };
 
 
-function AppsItem(data,subApp){ extend(Anchor,this);
+class AppsItem extends Anchor{
 	
-	var self = this;
-	this.addClass("AppsItem");
-	
-	this.data = data;
-	var subApp = subApp;
-	
-	if(subApp){
-		this.addClass("AppsItem-sub");
-	};
-	
-	
-	this.AppsItem = function(){
+	constructor(data,subApp){
+		super();
+		this.addClass("AppsItem");
+		
+		this.data = data;
+		this.subApp = subApp;
+		
+		if(this.subApp){
+			this.addClass("AppsItem-sub");
+		};
+		
 		var header = new Header(2);
 		header.text = this.data.name;
 		if(subApp){
@@ -82,9 +77,7 @@ function AppsItem(data,subApp){ extend(Anchor,this);
 		}else{
 			header.text = header.text;		
 		};
-		self.addChild(header);	
+		this.addChild(header);	
 		this.href = "#!/editApp/"+this.data.id;
 	};
-	
-	this.RESOLVE(AppsItem);
 };
