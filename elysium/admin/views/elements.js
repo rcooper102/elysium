@@ -363,7 +363,7 @@ class JSONConfigModal extends EventDispatcher{
 	
 	onChange (e){
 		try{
-			_value = JSON.parse(this.input.value);
+			this._value = JSON.parse(this.input.value);
 			this.button.style.pointerEvents = "auto";
 			this.button.opacity = 1;
 		}catch(e){
