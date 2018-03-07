@@ -878,7 +878,7 @@ class ImageUploader extends Div{
 	};
 	
 	onBrowseSelect (e){
-		onSelect(e.target);
+		this.onSelect(e.target);
 	};
 	
 	onSelect (fileList){
