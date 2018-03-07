@@ -979,7 +979,7 @@ class ImageUploader extends Div{
 					
 				if(this.imageMode){		
 					var loader = new Image();
-					loader.onload = onImageLoad;
+					loader.onload = this.onImageLoad.bind(this);
 					loader.src = target + "?width=950&height=54";
 					
 								
