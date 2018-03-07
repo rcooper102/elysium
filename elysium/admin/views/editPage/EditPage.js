@@ -1,315 +1,314 @@
 
-function EditPage(targetApp,target){ extend(View,this);
+class EditPage extends View{
 	
-	var self = this;
-	self.addClass("EditPage");
+	constructor(targetApp,target){
+		super();
+		this.addClass("EditPage");
 	
-	var id = target;
-	if(!target){
-		id = "";
-	};
-	var data;
-	var app;
-	var appId = targetApp.split("-");
-	var restore;
-	
-	var title;
-	var slug;
-	var published;
-	var fields = [];
-	var del;
-	var saveAndClose = false;
-	var saveAndCreate = false;
-	
-	var autoSlug = true;
-	var slugPreset;
-	var crumbs;
-	var changeCount = -1;
-	
-	var autoSaveEnabled = true;
-	
-	this.EditPage = function(){
-		View.prototype.View.call(self);
+		this._id = target;
+		if(!target){
+			this._id = "";
+		};
+		this.data;
+		this._app;
+		this.appId = targetApp.split("-");
+		this.restore;
+		
+		this.title;
+		this.slug;
+		this.published;
+		this.fields = [];
+		this.del;
+		this.saveAndClose = false;
+		this.saveAndCreate = false;
+		
+		this.autoSlug = true;
+		this.slugPreset;
+		this.crumbs;
+		this.changeCount = -1;
+		
+		this.autoSaveEnabled = true;
+
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onAppLoad);
-		ac.send({method:"Application.getApp",target:appId[0]});
+		ac.addListener(AjaxEvent.COMPLETE,this.onAppLoad,this);
+		ac.send({method:"Application.getApp",target:this.appId[0]});
 		admin.addLoading();
 		
-		self.addListener(FileEvent.DROP,function(e){});
+		this.addListener(FileEvent.DROP,function(e){},this);
 	};
 	
-	self.GET_id = function(){
-		return id;	
+	get id (){
+		return this._id;	
 	};
 	
-	self.GET_app = function(){
-		return app;	
+	get app (){
+		return this._app;	
 	};
 	
-	var onAppLoad = function(e){
+	onAppLoad (e){
 		admin.removeLoading();
-		app = e.data.data;
+		this._app = e.data.data;
 		
 		var header = new Header(1);
-		header.text = app.title + " Editor";
-		self.add(header);
+		header.text = this.app.title + " Editor";
+		this.add(header);
 		
-		crumbs = new OrderedList();
-		crumbs.addClass("crumbs");
-		self.add(crumbs);
+		this.crumbs = new OrderedList();
+		this.crumbs.addClass("crumbs");
+		this.add(this.crumbs);
 		
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onCrumbsLoad);
-		ac.send({method:"Application.makeSubCrumbs",target:appId.join("-")});
+		ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
+		ac.send({method:"Application.makeSubCrumbs",target:this.appId.join("-")});
 		admin.addLoading();
 		
 		
-		if(app.publish){
-			published = new Switch();
-			published.text = "Published";
-			self.add(published);
+		if(this.app.publish){
+			this.published = new Switch();
+			this.published.text = "Published";
+			this.add(this.published);
 		};
 		
 		
-		title = new StandardInput();
-		title.text = "Title";
-		title.addListener(InputEvent.CHANGE,onTitleChange);
-		self.add(title);
-		title.addListener(InputEvent.CHANGE,onFieldChange);	
+		this.titleInput = new StandardInput();
+		this.titleInput.text = "Title";
+		this.titleInput.addListener(InputEvent.CHANGE,this.onTitleChange,this);
+		this.add(this.titleInput);
+		this.titleInput.addListener(InputEvent.CHANGE,this.onFieldChange,this);	
 	
 	
-		if(app.page_slugs){
-			slug = new SlugEditor(appId[0],id);
-			slug.addListener(Event.CHANGE,onSlugChange);
-			slug.addListener(Event.CHANGE,onFieldChange);	
-			self.add(slug);
+		if(this.app.page_slugs){
+			this.slug = new SlugEditor(this.appId[0],this._id);
+			this.slug.addListener(Event.CHANGE,this.onSlugChange,this);
+			this.slug.addListener(Event.CHANGE,this.onFieldChange,this);	
+			this.add(this.slug);
 		};
 		
 		
 		for(var i in e.data.data.fields){
 			if(e.data.data.fields[i].type == "StaticText"){
-				fields[i] = new StaticText();
-				fields[i].text = i;
+				this.fields[i] = new StaticText();
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "SingleInput"){
-				fields[i] = new SingleInput();
-				fields[i].text = i;
+				this.fields[i] = new SingleInput();
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "ImageUploader"){
-				fields[i] = new ImageUploader(e.data.data.fields[i].settings);
-				fields[i].text = i;
+				this.fields[i] = new ImageUploader(e.data.data.fields[i].settings);
+				this.fields[i].text = i;
 			}; 
 			
 			
 			if(e.data.data.fields[i].type == "DocumentUploader"){
-				fields[i] = new DocumentUploader(e.data.data.fields[i].settings);
-				fields[i].text = i;
+				this.fields[i] = new DocumentUploader(e.data.data.fields[i].settings);
+				this.fields[i].text = i;
 			}; 
 			
 			if(e.data.data.fields[i].type == "RichText"){
-				fields[i] = new RichText();
-				fields[i].text = i;
+				this.fields[i] = new RichText();
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "SimpleText"){
-				fields[i] = new RichText(true);
-				fields[i].text = i;
+				this.fields[i] = new RichText(true);
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "ImageGallery"){
-				fields[i] = new ImageGallery(self,e.data.data.fields[i].settings);
-				fields[i].text = i;
+				this.fields[i] = new ImageGallery(this,e.data.data.fields[i].settings);
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "CalendarPicker"){
-				fields[i] = new CalendarPickerField(self);
-				fields[i].text = i;
+				this.fields[i] = new CalendarPickerField(this);
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "DropDownList"){
-				fields[i] = new DropDownListField(e.data.data.fields[i].settings);
-				fields[i].text = i;
+				this.fields[i] = new DropDownListField(e.data.data.fields[i].settings);
+				this.fields[i].text = i;
 			};
 			
 			if(e.data.data.fields[i].type == "SubApp"){
-				fields[i] = new SubAppField(e.data.data.fields[i].settings,appId,self);
-				fields[i].text = i;
+				this.fields[i] = new SubAppField(e.data.data.fields[i].settings,this.appId,this);
+				this.fields[i].text = i;
 			};
 			
-			if(fields[i]){	
-				self.add(fields[i]);	
-				fields[i].addListener(Event.CHANGE,onFieldChange);	
+			if(this.fields[i]){	
+				this.add(this.fields[i]);	
+				this.fields[i].addListener(Event.CHANGE,this.onFieldChange,this);	
 			};
 		};		
 		
 		var save = new Button();
 		save.text = "Save";
-		self.add(save);
-		save.addListener(MouseEvent.CLICK,onSaveAndKeepOpen);
+		this.add(save);
+		save.addListener(MouseEvent.CLICK,this.onSaveAndKeepOpen,this);
 		
-		var saveAndClose = new Button();
-		saveAndClose.text = "Save & Close";
-		self.add(saveAndClose);
-		saveAndClose.addListener(MouseEvent.CLICK,onSaveAndClose);
+		this.saveAndClose = new Button();
+		this.saveAndClose.text = "Save & Close";
+		this.add(this.saveAndClose);
+		this.saveAndClose.addListener(MouseEvent.CLICK,this.onSaveAndClose,this);
 		
-		var saveAndCreate = new Button();
-		saveAndCreate.text = "Save & Create";
-		self.add(saveAndCreate);
-		saveAndCreate.addListener(MouseEvent.CLICK,onSaveAndCreate);
+		this.saveAndCreate = new Button();
+		this.saveAndCreate.text = "Save & Create";
+		this.add(this.saveAndCreate);
+		this.saveAndCreate.addListener(MouseEvent.CLICK,this.onSaveAndCreate,this);
 		
-		restore = new Button();
-		restore.text = '<i class="fa fa-history" aria-hidden="true"></i>';
+		this.restore = new Button();
+		this.restore.text = '<i class="fa fa-history" aria-hthis._idden="true"></i>';
 		
-		restore.addListener(MouseEvent.CLICK,onRestore);
+		this.restore.addListener(MouseEvent.CLICK,this.onRestore,this);
 		
-		del = new Button();
-		del.text = "Delete";
-		del.addListener(MouseEvent.CLICK,onDelete);
+		this.del = new Button();
+		this.del.text = "Delete";
+		this.del.addListener(MouseEvent.CLICK,this.onDelete,this);
 		
-		if(id != ""){
+		if(this._id != ""){
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onPageLoad);
-			ac.send({method:"Application.getPage",target:id});
-			autoSlug = false;
-			self.add(del);
-			self.add(restore);
+			ac.addListener(AjaxEvent.COMPLETE,this.onPageLoad,this);
+			ac.send({method:"Application.getPage",target:this._id});
+			this.autoSlug = false;
+			this.add(this.del);
+			this.add(this.restore);
 			admin.addLoading();
 		};
 		
-		if(appId.length > 1){
+		if(this.appId.length > 1){
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onSlugPresetLoad);
-			ac.send({method:"Application.getPage",target:appId[appId.length-1]});
+			ac.addListener(AjaxEvent.COMPLETE,this.onSlugPresetLoad,this);
+			ac.send({method:"Application.getPage",target:this.appId[this.appId.length-1]});
 			admin.addLoading();
 		};		
 	};
 	
-	var onRestore = function(e){
-		new HistoryListing(id,appId);	
+	onRestore (e){
+		new HistoryListing(this._id,this.appId);	
 	};
 	
-	var onFieldChange = function(e){
-		if(id && autoSaveEnabled){
-			if(changeCount === -1){
-				Window.addListener(WindowEvent.PULSE,onChangeTimer);
+	onFieldChange (e){
+		if(this._id && this.autoSaveEnabled){
+			if(this.changeCount === -1){
+				Window.addListener(WindowEvent.PULSE,this.onChangeTimer,this);
 			};
-			changeCount = 0;
+			this.changeCount = 0;
 		};
 	};
 	
-	var onChangeTimer = function(e){
-		changeCount ++;
-		if(changeCount > 50){
-			changeCount = -1;
-			Window.removeListener(WindowEvent.PULSE,onChangeTimer);	
-			onSave(null,true,true);
-			autoSaveEnabled = false;
-			setTimeout(onAutoSaveEnable,15000);
+	onChangeTimer (e){
+		this.changeCount ++;
+		if(this.changeCount > 50){
+			this.changeCount = -1;
+			Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
+			this.onSave(null,true,true);
+			this.autoSaveEnabled = false;
+			setTimeout(this.onAutoSaveEnable.bind(this),15000);
 		};
 	};
 	
-	var onAutoSaveEnable = function(e){
-		autoSaveEnabled = true;	
+	onAutoSaveEnable (e){
+		this.autoSaveEnabled = true;	
 	};
 	
-	var onCrumbsLoad = function(e){
-		crumbs.text = e.data.data.join("");
+	onCrumbsLoad (e){
+		this.crumbs.text = e.data.data.join("");
 		admin.removeLoading();	
 	};
 	
-	onSlugPresetLoad = function(e){
-		slugPreset = e.data.data.slug;	
+	onSlugPresetLoad (e){
+		this.slugPreset = e.data.data.slug;	
 		admin.removeLoading();
 	};
 	
-	this.constructAppId = function(){
+	constructAppId (){
 		var target = "";
-		for(var i = 1;i<appId.length-1;i++){
+		for(var i = 1;i<this.appId.length-1;i++){
 			if(target != ""){
 				target += "-";	
 			};
-			target += appId[i];
+			target += this.appId[i];
 		};
 		return target;	
 	};
 	
-	var onSaveAndClose = function(e){
-		saveAndClose = true;
-		saveAndCreate = false;
-		onSave(null);
+	onSaveAndClose (e){
+		this.saveAndClose = true;
+		this.saveAndCreate = false;
+		this.onSave(null);
 	};
 	
-	var onSaveAndKeepOpen = function(e){
-		saveAndClose = false;
-		saveAndCreate = false;
-		onSave(null);
+	onSaveAndKeepOpen (e){
+		this.saveAndClose = false;
+		this.saveAndCreate = false;
+		this.onSave(null);
 	};
 	
-	var onSaveAndCreate = function(e){
-		saveAndClose = false;
-		saveAndCreate = true;
-		onSave(null);
+	onSaveAndCreate (e){
+		this.saveAndClose = false;
+		this.saveAndCreate = true;
+		this.onSave(null);
 	};
 	
 	//Autosave triggers history save instead of normal save. Auto defines it as having been done automatically or in response to a normal save completion
-	var onSave = function(e,autosave,auto){		
+	onSave (e,autosave,auto){		
 		var errors = false;
 		if(!autosave){
-			title.error = "";
-			if(title.value == ""){
+			this.titleInput.error = "";
+			if(this.title.value == ""){
 				errors = true;
-				title.error = "A page must have a title";
+				this.titleInput.error = "A page must have a this.title";
 			};
 			
-			if(app.page_slugs){
-				if(!slug.valid){
+			if(this.app.page_slugs){
+				if(!this.slug.valid){
 					errors = true;
 				};
 			};
 		};
 		
 		if(!errors){			
-			var d = {title:title.value,app:appId[0],id:id,method:"Application.savePage",autosave:autosave,auto:auto};
-			if(app.page_slugs){
-				d.slug = slug.value	
+			var d = {title:this.titleInput.value,app:this.appId[0],id:this._id,method:"Application.savePage",autosave:autosave,auto:auto};
+			if(this.app.page_slugs){
+				d.slug = this.slug.value	
 			};
 			var f = {}
-			if(published){
-				if(published.value){
+			if(this.published){
+				if(this.published.value){
 					d.published = 1;
 				}else{
 					d.published = 0;
 				};
 			};
-			for(var i in fields){
-				f[i] = fields[i].value;
+			for(var i in this.fields){
+				f[i] = this.fields[i].value;
 			};
 			d.fields = f;
-			if(appId.length > 1){
-				d.parent = appId[appId.length-1];	
+			if(this.appId.length > 1){
+				d.parent = this.appId[this.appId.length-1];	
 			};
 			var ac = new Ajax(API);			
 			if(!autosave){
-				ac.addListener(AjaxEvent.COMPLETE,onSaveComplete);
+				ac.addListener(AjaxEvent.COMPLETE,this.onSaveComplete,this);
 				admin.addLoading("saving..");
 			};
 			ac.send(d);
 		};
 	};
 	
-	var onSaveComplete = function(e){
+	onSaveComplete (e){
 		admin.removeLoading();
-		onSave(null,true,false);
+		this.onSave(null,true,false);
 		
-		changeCount = -1;
-		Window.removeListener(WindowEvent.PULSE,onChangeTimer);	
-		if(saveAndClose){
-			returnToListing();
+		this.changeCount = -1;
+		Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
+		if(this.saveAndClose){
+			this.returnToListing();
 			return;
 		};
-		if(saveAndCreate){
+		if(this.saveAndCreate){
 			var c = window.location.href.split("#!")[1].split("/");
 			c.shift();
 			if(c.length > 2){
@@ -318,419 +317,399 @@ function EditPage(targetApp,target){ extend(View,this);
 			Conductor.launch(c);
 			return;	
 		};
-		if(id == ""){
-			Conductor.launch(["editPage",appId.join("-"),e.data.data]);	
+		if(this._id == ""){
+			Conductor.launch(["editPage",this.appId.join("-"),e.data.data]);	
 		}else{
-			id = e.data.data;
-			self.add(del);
-			self.add(restore);
+			this._id = e.data.data;
+			this.add(this.del);
+			this.add(this.restore);
 		};
 		
 	};
 	
-	var onDelete = function(e){
+	onDelete (e){
 		var modal = new Modal();
-		modal.text = "Are you sure you want to delete this page?";
+		modal.text = "Are you sure you want to this.delete this page?";
 		var btn = modal.addButton("Ok");
 		modal.addButton("Cancel");
-		btn.addListener(MouseEvent.CLICK, onDeleteConfirm);
+		btn.addListener(MouseEvent.CLICK, this.onDeleteConfirm, this);
 	};
 	
-	var onDeleteConfirm = function(e){
+	onDeleteConfirm (e){
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onDeleteComplete);
-		ac.send({method:"Application.deletePage",app:appId[0],page:id});
+		ac.addListener(AjaxEvent.COMPLETE,this.onDeleteComplete,this);
+		ac.send({method:"Application.deletePage",app:this.appId[0],page:this._id});
 		admin.addLoading();
 	};
 	
-	var onDeleteComplete = function(e){
+	onDeleteComplete (e){
 		admin.removeLoading();
-		returnToListing();		
+		this.returnToListing();		
 	};
 	
-	var returnToListing = function(){
+	returnToListing (){
 		var c = Selector.get(".EditPage .crumbs a");
 		c = c[c.length-1].obj.href.split("#!")[1].split("/");
 		c.shift();
 		Conductor.launch(c);
 	};
 	
-	var onSlugChange = function(e){
-		autoSlug = false;
+	onSlugChange (e){
+		this.autoSlug = false;
 	};
 	
-	var onTitleChange = function(e){
-		if(app.page_slugs){
-			if(autoSlug){
-				str = title.value .toLowerCase().replace(/ /g,'-').replace(/[^\w-]+/g,'');
-				if(slugPreset){
-					str = slugPreset + "/" + str;	
+	onTitleChange (e){
+		if(this.app.page_slugs){
+			if(this.autoSlug){
+				str = this.title.value .toLowerCase().replace(/ /g,'-').replace(/[^\w-]+/g,'');
+				if(this.slugPreset){
+					str = this.slugPreset + "/" + str;	
 				};
-				if(app.slug != "" && app.slug != "null" && !slugPreset){
-					slug.value = app.slug + "/" + str;
+				if(this.app.slug != "" && this.app.slug != "null" && !this.slugPreset){
+					this.slug.value = this.app.slug + "/" + str;
 				}else{
-					slug.value = str;
+					this.slug.value = str;
 				};
 			};
 		};
 	};
 	
-	var onPageLoad = function(e){
+	onPageLoad (e){
 		admin.removeLoading();
-		data = e.data.data;
+		this.data = e.data.data;
 		
-		if(app.page_slugs){
-			if(data.published == 1){
-				slug.enabled = false;
+		if(this.app.page_slugs){
+			if(this.data.published == 1){
+				this.slug.enabled = false;
 			};
 		};
 		
-		title.value = data.title;
-		if(app.page_slugs){
-			slug.value = data.slug;
+		this.titleInput.value = this.data.title;
+		if(this.app.page_slugs){
+			this.slug.value = this.data.slug;
 		};
 		
-		for(var i in data.content){
-			if(fields[i]){
-				fields[i].value = data.content[i];
+		for(var i in this.data.content){
+			if(this.fields[i]){
+				this.fields[i].value = this.data.content[i];
 			};
 		};
 		
-		if(published){
-			published.value = new Boolean(data.published);
+		if(this.published){
+			this.published.value = new Boolean(this.data.published);
 		};
 		
 	};
 	
-	this.shutDown = function(e){
-		Window.removeListener(WindowEvent.PULSE,onChangeTimer);	
-		View.prototype.shutDown.call(this);			
+	shutDown (e){
+		Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
+		super.shutDown();		
 	};
-	
-	this.RESOLVE(EditPage);
-	
 };
 
-function SubAppField(subapp,url,parent){ extend(Div,this);
+class SubAppField extends Div{ 
 	
-	var self = this;
-	self.addClass("SubAppField");
-	
-	var label;
-	var input;
-	var subapp = subapp;
-	var url = url;
-	var parent = parent;
-	
-	var listing;
-	var items = [];
-	
-	this.SubAppField = function(){
-		label = new Label();
-		self.addChild(label);	
+	constructor(subapp,url,parent){
+		super()
+		this.addClass("SubAppField");
+		
+		this.label;
+		this.input;
+		this.subapp = subapp;
+		this.url = url;
+		this.parent = parent;
+		
+		this.listing;
+		this.items = [];
+
+		this.label = new Label();
+		this.addChild(this.label);	
 		
 		var note = new Paragraph();
-		self.addChild(note);
+		this.addChild(note);
 		note.text = "Note: Sub pages are individually saved when they are edited.<br />The save buttons on this page have no impact on them";		
 		
-		if(parent.id && parent.id != ""){
+		if(this.parent.id && this.parent.id != ""){
 			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,onLoad);
-			ac.send({method:"Application.getListing",target:subapp,sub:parent.id});
+			ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
+			ac.send({method:"Application.getListing",target:this.subapp,sub:this.parent.id});
 		}else{
-			listing = new Div();
-			listing.addClass("listing");
-			self.addChild(listing);
-			listing.text = '<p><i class="fa fa-minus-circle" aria-hidden="true"></i> Sub pages can\'t be created until a new page has been saved.</p>';
+			this.listing = new Div();
+			this.listing.addClass("listing");
+			this.addChild(this.listing);
+			this.listing.text = '<p><i class="fa fa-minus-circle" aria-hidden="true"></i> Sub pages can\'t be created until a new page has been saved.</p>';
 		};
 	};	
 	
-	var onLoad = function(e){		
+	onLoad (e){		
 		var create = new Button();
 		create.text = '<i class="fa fa-file" aria-hidden="true"></i> Add New';
-		self.addChild(create);
-		create.addListener(MouseEvent.CLICK,onCreate);
+		this.addChild(create);
+		create.addListener(MouseEvent.CLICK,this.onCreate,this);
 		
-		listing = new Div();
-		listing.addClass("listing");
-		self.addChild(listing);
+		this.listing = new Div();
+		this.listing.addClass("listing");
+		this.addChild(this.listing);
 		
 		for(var i = 0;i<e.data.data.listing.length;i++){
-			var u = url;
-			if(url.length > 1){
+			var u = this.url;
+			if(this.url.length > 1){
 				u = u.splice(1);	
 			};
 			
-			var temp = new ContentListingItem(e.data.data.listing[i],subapp+"-"+u.join("-")+"-"+parent.id,parent.app.publish,[]);
-			listing.addChild(temp);	
-			items.push(temp);
-			temp.addListener(Event.CHANGE,onSequenceChange);
-			temp.addListener(Event.COMPLETE,onSequenceComplete);
-			temp.addListener(Event.CLEAR,onClear);
+			var temp = new ContentListingItem(e.data.data.listing[i],this.subapp+"-"+u.join("-")+"-"+this.parent.id,this.parent.app.publish,[]);
+			this.listing.addChild(temp);	
+			this.items.push(temp);
+			temp.addListener(Event.CHANGE,this.onSequenceChange,this);
+			temp.addListener(Event.COMPLETE,this.onSequenceComplete,this);
+			temp.addListener(Event.CLEAR,this.onClear,this);
 		};
 	};
 	
-	var onClear = function(e){
-		for(var i = 0;i<items.length;i++){
-			if(e.target == items[i]){
-				if(items[i].obj.parentNode){
-					items[i].obj.parentNode.removeChild(items[i].obj);
+	onClear (e){
+		for(var i = 0;i<this.items.length;i++){
+			if(e.target == this.items[i]){
+				if(this.items[i].obj.parentNode){
+					this.items[i].obj.parentNode.removeChild(this.items[i].obj);
 				};	
-				items[i].clearListeners();
-				items.splice(i,1);	
+				this.items[i].clearListeners();
+				this.items.splice(i,1);	
 			};
 		};
 	};
 	
-	var onSequenceComplete = function(e){
+	onSequenceComplete (e){
 		var d = [];
-		for(var i = 0;i<items.length;i++){
-			d.push(items[i].data.id);
+		for(var i = 0;i<this.items.length;i++){
+			d.push(this.items[i].data.id);
 		};
 		var ac = new Ajax(API);
-		ac.send({method:"Application.setSequence",pages:d,app:subapp});
+		ac.send({method:"Application.setSequence",pages:d,app:this.subapp});
 	};
 	
-	var onSequenceChange = function(e){
+	onSequenceChange (e){
 		var newList = [];
 		var added = false;
-		for(var i = 0;i<items.length;i++){			
-			if(Window.mouseY < (items[i].coordinates.y-parent.scrollY)){
+		for(var i = 0;i<this.items.length;i++){			
+			if(Window.mouseY < (this.items[i].coordinates.y-this.parent.scrollY)){
 				if(!added){
 					newList.push(e.target);
 					added = true;
 				};
 			};
-			if(items[i] != e.target){
-				newList.push(items[i]);				
+			if(this.items[i] != e.target){
+				newList.push(this.items[i]);				
 			};
 		};
 		if(!added){
 			newList.push(e.target);
 		};
 		for(i = 0;i<newList.length;i++){
-			listing.addChild(newList[i]);
+			this.listing.addChild(newList[i]);
 			newList[i].sequence = i;
 		};
-		items = newList;
+		this.items = newList;
 	};
 	
-	var onCreate = function(e){
-		var u = url;
-		if(url.length > 1){
+	onCreate (e){
+		var u = this.url;
+		if(this.url.length > 1){
 			u = u.splice(1);	
 		};
-		Conductor.launch(["editPage",subapp+"-"+u.join("-")+"-"+parent.id]);	
+		Conductor.launch(["editPage",this.subapp+"-"+u.join("-")+"-"+this.parent.id]);	
 	};
 	
-	this.SET_value = function(target){
+	set value (target){
 		
 	};
 	
-	this.GET_value = function(){
+	get value (){
 		
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
-	
-	this.RESOLVE(SubAppField);
-	
 };
 
-function DropDownListField(settings){ extend(Div,this);
+class DropDownListField extends Div{
 	
-	var self = this;
-	self.addClass("DropDownListField");
-	
-	var label;
-	var input;
-	var settings
-	
-	this.DropDownListField = function(){
-		label = new Label();
-		self.addChild(label);
+	constructor(settings){
+		super();
+		this.addClass("DropDownListField");
 		
-		input = new DropDownList();
-		input.options = settings;
-		input.defaultText = "";		
-		self.addChild(input);
-		onInputChange(null);		
-		input.addListener(Event.CHANGE,onInputChange);
+		this.label;
+		this.input;
+		this.settings = settings;
+	
+		this.label = new Label();
+		this.addChild(this.label);
+		
+		this.input = new DropDownList();
+		this.input.options = settings;
+		this.input.defaultText = "";		
+		this.addChild(this.input);
+		this.onInputChange(null);		
+		this.input.addListener(Event.CHANGE,this.onInputChange,this);
 	};
 	
-	var onInputChange = function(e){
+	onInputChange (e){
 		if(e){
-			self.dispatch(new Event(Event.CHANGE,self));
+			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};
 	
-	this.SET_value = function(target){
-		if(settings[target]){
-			input.value = target;
+	set value (target){
+		if(this.settings[target]){
+			this.input.value = target;
 		}else{
-			for(var i in settings){
-				input.value = i;
+			for(var i in this.settings){
+				this.input.value = i;
 				break;	
 			};	
 		};
-		onInputChange(null);
+		this.onInputChange(null);
 	};
 	
-	this.GET_value = function(){
-		return input.value;
+	get value (){
+		return this.input.value;
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
-	
-	this.RESOLVE(DropDownListField);
-	
 };
 
-function CalendarPickerField(){ extend(Div,this);
+class CalendarPickerField extends Div{
 	
-	var self = this;
-	self.addClass("CalendarPickerField");
+	constructor(){
+		super();
+		this.addClass("CalendarPickerField");
 	
-	var label;
-	var input;
-	var images;
+		this.label;
+		this.input;
 	
-	this.CalendarPickerField = function(){
-		label = new Label();
-		self.addChild(label);
+		this.label = new Label();
+		this.addChild(this.label);
 		
-		input = new CalendarPicker();
-		self.addChild(input);
-		onInputChange(null);		
-		input.addListener(Event.CHANGE,onInputChange);
+		this.input = new CalendarPicker();
+		this.addChild(this.input);
+		this.onInputChange(null);		
+		this.input.addListener(Event.CHANGE,this.onInputChange,this);
 	};
 	
-	var onInputChange = function(e){
+	onInputChange (e){
 		if(e){
-			self.dispatch(new Event(Event.CHANGE,self));
+			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};
 	
-	this.SET_value = function(target){
-		input.value = target;
-		onInputChange(null);
+	set value (target){
+		this.input.value = target;
+		this.onInputChange(null);
 	};
 	
-	this.GET_value = function(){
-		return input.value;
+	get value (){
+		return this.input.value;
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
-	
-	this.RESOLVE(CalendarPickerField);
-	
 };
 
 
 
 
-function StaticText(){ extend(Div,this);
+class StaticText extends Div{
+
+	constructor(){
+		super();
+		this.addClass("StaticText");
 	
-	var self = this;
-	self.addClass("StaticText");
-	
-	var label;
-	var input;
-	var images;
-	
-	this.StaticText = function(){
-		label = new Label();
-		self.addChild(label);
+		this.label = new Label();
+		this.addChild(this.label);
 		
-		input = new TextArea();
-		self.addChild(input);
-		onInputChange(null);		
-		input.addListener(InputEvent.CHANGE,onInputChange);
+		this.input = new TextArea();
+		this.addChild(this.input);
+		this.onInputChange(null);		
+		this.input.addListener(InputEvent.CHANGE,this.onInputChange,this);
 	};
 	
-	var onInputChange = function(e){
-		input.autoSize(9,680);
+	onInputChange (e){
+		this.input.autoSize(9,680);
 		if(e){
-			self.dispatch(new Event(Event.CHANGE,self));
+			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};
 	
-	this.SET_value = function(target){
-		input.value = target;
-		onInputChange(null);
+	set value (target){
+		this.input.value = target;
+		this.onInputChange(null);
 	};
 	
-	this.GET_value = function(){
-		return input.value;
+	get value (){
+		return this.input.value;
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
-	};
-	
-	this.RESOLVE(StaticText);
-	
+	get text (){
+		return this.label.text;
+	};	
 };
 
 
 
-function RichText(simple){ extend(Div,this);
+class RichText extends Div{
 	
-	var self = this;
-	self.addClass("RichText");
-	
-	var label;
-	var input;
-	var id = "s"+Math.round(Math.random()*100000000);
-	var simple = simple;
-	var _value;
-	
-	this.RichText = function(){
-		label = new Label();
-		self.addChild(label);
+	constructor(simple){
+		super();
+		this.addClass("RichText");
 		
-		input = new TextArea();
-		input.obj.id = input.obj.name = id;
-		self.addChild(input);
-		input.obj.style.display = "none";
-		onInputChange(null);		
-		setTimeout(onLaunch,200);
+		this.label;
+		this.input;
+		this._id = "s"+Math.round(Math.random()*100000000);
+		this.simple = simple;
+		this._value;
+
+		this.label = new Label();
+		this.addChild(this.label);
+		
+		this.input = new TextArea();
+		this.input.obj.id = this.input.obj.name = this._id;
+		this.addChild(this.input);
+		this.input.obj.style.display = "none";
+		this.onInputChange(null);		
+		setTimeout(this.onLaunch.bind(this),200);
 	};
 	
-	var onLaunch = function(e){
-		if(!simple){
-			CKEDITOR.replace(id,{
+	onLaunch (e){
+		if(!this.simple){
+			CKEDITOR.replace(this._id,{
 				customConfig: '/elysium/admin/ckeditor/config.js',
 				allowedContent:
 			'h1 h2 h3 p blockquote strong em li ul ol;' +
 			'a[!href];' +
-			'img(left,right){width,height}[!src,alt,width,height];' +
+			'img(left,right){wthis.idth,height}[!src,alt,width,height];' +
 			'del ins'
 			});
 		}else{
-			CKEDITOR.replace(id,{
+			CKEDITOR.replace(this._id,{
 				customConfig: '/elysium/admin/ckeditor/config.js',
 				allowedContent:'p strong em',
 				removeButtons: 'Source,SpecialChar,PasteFromWord,Paste,Format,RemoveFormat'			
@@ -738,275 +717,265 @@ function RichText(simple){ extend(Div,this);
 			
 
 		};
-		setTimeout(refreshValue,200);
+		setTimeout(this.refreshValue.bind(this),200);
 	};
 	
-	var refreshValue = function(e){
-		if(CKEDITOR.instances[id]){
-			CKEDITOR.instances[id].setData(_value);
+	refreshValue (e){
+		if(CKEDITOR.instances[this._id]){
+			CKEDITOR.instances[this._id].setData(this._value);
 		};
 	};
 	
-	var onInputChange = function(e){		
+	onInputChange (e){		
 		if(e){
-			self.dispatch(new Event(Event.CHANGE,self));
+			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};
 	
-	this.SET_value = function(target){
-		_value = target;
-		input.value = target;
-		if(CKEDITOR.instances[id]){
-			CKEDITOR.instances[id].setData(target);
+	set value (target){
+		this._value = target;
+		this.input.value = target;
+		if(CKEDITOR.instances[this._id]){
+			CKEDITOR.instances[this._id].setData(target);
 		};
-		onInputChange(null);
+		this.onInputChange(null);
 	};
 	
-	this.GET_value = function(){		
-		if(CKEDITOR.instances[id]){
-			var d = CKEDITOR.instances[id].getData();
+	get value (){		
+		if(CKEDITOR.instances[this._id]){
+			var d = CKEDITOR.instances[this._id].getData();
 			return d;
 		}else{
-			return input.value;
+			return this.input.value;
 		};
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
-	
-	this.RESOLVE(RichText);
-	
 };
 
 
 
-function SingleInput(){ extend(Div,this);
+class SingleInput extends Div{
 	
-	var self = this;
-	self.addClass("SingleInput");
-	
-	var label;
-	var input;
-	
-	this.SingleInput = function(){
-		label = new Label();
-		self.addChild(label);
+	constructor(){
+		super();
+		this.addClass("SingleInput");
 		
-		input = new Input();
-		self.addChild(input);	
-		input.addListener(InputEvent.CHANGE,onInputChange);
+		this.label = new Label();
+		this.addChild(this.label);
+		
+		this.input = new Input();
+		this.addChild(this.input);	
+		this.input.addListener(InputEvent.CHANGE,this.onInputChange,this);
 	};
 	
-	var onInputChange = function(e){
-		self.dispatch(new Event(Event.CHANGE,self));
+	onInputChange (e){
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	this.SET_value = function(target){
-		input.value = target;
+	set value (target){
+		this.input.value = target;
 	};
 	
-	this.GET_value = function(){
-		return input.value;
+	get value (){
+		return this.input.value;
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
-	
-	this.RESOLVE(SingleInput);
-	
 };
 
 
-function ImageUploader(settings){ extend(Div,this);
+class ImageUploader extends Div{
 	
-	var self = this;
-	self.addClass("ImageUploader");
+	constructor(settings){
+		super();
+		this.addClass("ImageUploader");
 	
-	var label;
-	var input;
-	var _value;
-	var _percent = 0;
-	var bar;
-	var _uploading = false;
-	var imageHolder;
-	var image;
-	
-	var settings = settings
-	
-	this.types = ["image/jpeg","image/png","image/gif","image/jpg"];
-	this.maxSize = 10485760;
-	this.method = "System.uploadImage";
-	this.imageMode = true;
-	
-	var labels = {
-		"image/jpeg": "jpg",
-		"image/png": "png",
-		"image/gif": "gif",
-		"image/jpg": "jpeg",
-		"application/pdf": "pdf",
-		"application/msword":"doc",
-		"application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx"		
-	};
-	
-	
-	this.ImageUploader = function(){
-		label = new Label();
-		self.addChild(label);
+		this.label;
+		this.input;
+		this._value;
+		this._percent = 0;
+		this.bar;
+		this._uploading = false;
+		this.imageHolder;
+		this.image;
 		
-		if(settings){
-			this.types = settings.types;		
+		this.settings = settings
+		
+		this.types = ["image/jpeg","image/png","image/gif","image/jpg"];
+		this.maxSize = 10485760;
+		this.method = "System.uploadImage";
+		this.imageMode = true;
+		
+		this.labels = {
+			"image/jpeg": "jpg",
+			"image/png": "png",
+			"image/gif": "gif",
+			"image/jpg": "jpeg",
+			"application/pdf": "pdf",
+			"application/msword":"doc",
+			"application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx"		
+		};
+
+		this.label = new Label();
+		this.addChild(this.label);
+		
+		if(this.settings){
+			this.types = this.settings.types;		
 		};
 		
-		input = new Div();
-		input.addClass("input");
-		self.addChild(input);
-		self.value = "";
+		this.input = new Div();
+		this.input.addClass("input");
+		this.addChild(this.input);
+		this.value = "";
 		
-		input.addListener(FileEvent.OVER,onFileOver);
-		input.addListener(FileEvent.OUT,onFileOut);
-		input.addListener(FileEvent.DROP,onFileDrop);
-		input.addListener(MouseEvent.CLICK,onBrowse);
-		onFileOut(null);
+		this.input.addListener(FileEvent.OVER,this.onFileOver,this);
+		this.input.addListener(FileEvent.OUT,this.onFileOut,this);
+		this.input.addListener(FileEvent.DROP,this.onFileDrop,this);
+		this.input.addListener(MouseEvent.CLICK,this.onBrowse,this);
+		this.onFileOut(null);
 	};
 	
-	var onFileOver = function(e){
-		if(!_uploading && _value == ""){
-			input.addClass("input-over");
-			input.text = "Drop to begin upload";	
+	onFileOver (e){
+		if(!this._uploading && this._value == ""){
+			this.input.addClass("input-over");
+			this.input.text = "Drop to begin upload";	
 		};
 	};
 	
-	var onFileOut = function(e){
-		if(!_uploading || !e){
-			if(_value == ""){
-				input.removeClass("input-over");
-				input.text = "Drop image here or click to browse";
+	onFileOut (e){
+		if(!this._uploading || !e){
+			if(this._value == ""){
+				this.input.removeClass("input-over");
+				this.input.text = "Drop file here or click to browse";
 			};
 		};
 	};
 	
-	var onFileDrop = function(e){
-		if(!_uploading  && _value == ""){
-			onFileOut(null);
-			onSelect(e.files);
+	onFileDrop (e){
+		if(!this._uploading  && this._value == ""){
+			this.onFileOut(null);
+			this.onSelect(e.files);
 		};
 	};
 	
-	var onBrowse = function(e){
+	onBrowse (e){
 		var browser = new FileBrowser();
-		browser.addListener(Event.CHANGE,onBrowseSelect);
+		browser.addListener(Event.CHANGE,this.onBrowseSelect,this);
 		browser.browse();
 	};
 	
-	var onBrowseSelect = function(e){
+	onBrowseSelect (e){
 		onSelect(e.target);
 	};
 	
-	var onSelect = function(fileList){
+	onSelect (fileList){
 		var file = fileList[0];
-		if(self.types.indexOf(file.type) == -1){			
+		if(this.types.indexOf(file.type) == -1){			
 			var valid = "";
-			for(var i = 0;i<self.types.length;i++){				
+			for(var i = 0;i<this.types.length;i++){				
 				if(valid != ""){ 
-					if(i == self.types.length -1){
+					if(i == this.types.length -1){
 						valid += " and ";
 					}else{
 						valid += ", ";	
 					};
 				};
-				if(labels[self.types[i]]){
-					valid += labels[self.types[i]];
+				if(this.labels[this.types[i]]){
+					valid += this.labels[this.types[i]];
 				}else{
-					valid += self.types[i];	
+					valid += this.types[i];	
 				};
 			};			
 			var modal = new Modal();			
 			modal.text = "\"" + file.name + "\" is not a valid file type. Please try again.<br /><br />The file you tried to upload was \""+file.type+".\"<br /><br /> Accepted types are "+valid;
 			modal.addButton("Ok");
-			onFileOut(null);
-		}else if(file.size > self.maxSize){
+			this.onFileOut(null);
+		}else if(file.size > this.maxSize){
 			var modal = new Modal();
 			modal.text = "\"" + file.name + "\" is larger than 10mb, please try again with a smaller file";
 			modal.addButton("Ok");
-			onFileOut(null);
+			this.onFileOut(null);
 		}else{
-			beginUpload(fileList);
+			this.beginUpload(fileList);
 		};
 	};
 	
-	var beginUpload = function(fileList){
-		input.text = "";
-		bar = new Div();
-		bar.addClass("bar");
-		input.addChild(bar);		
-		self.percent =  0;
-		self.uploading = true;	
+	beginUpload (fileList){
+		this.input.text = "";
+		this.bar = new Div();
+		this.bar.addClass("bar");
+		this.input.addChild(this.bar);		
+		this.percent =  0;
+		this.uploading = true;	
 		
 		var uploader = new FileUploader();
-		uploader.addListener(Event.PROGRESS,onProgress);
-		uploader.addListener(Event.COMPLETE,onComplete);
-		uploader.send(fileList,API,{method:self.method});
+		uploader.addListener(Event.PROGRESS,this.onProgress,this);
+		uploader.addListener(Event.COMPLETE,this.onComplete,this);
+		uploader.send(fileList,API,{method:this.method});
 	};
 	
-	var onProgress = function(e){
-		self.percent = e.target.dataUploaded / e.target.totalData;
+	onProgress (e){
+		this.percent = e.target.dataUploaded / e.target.totalData;
 	};
 	
-	var onComplete = function(e){
-		input.removeClass("input-over");		
-		self.value = e.target[0].data.data.file		
-		self.dispatch(new Event(Event.CHANGE,self));
+	onComplete (e){
+		this.input.removeClass("input-over");		
+		this.value = e.target[0].data.data.file		
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	this.SET_uploading = function(target){
-		_uploading = true;
+	set uploading (target){
+		this._uploading = true;
 	};
 	
-	this.GET_uploading = function(){
-		return _uploading;
+	get uploading (){
+		return this._uploading;
 	};
 	
-	this.SET_percent = function(target){
-		_percent = target;
-		if(bar){
-			bar.width = input.width * target;
+	set percent (target){
+		this._percent = target;
+		if(this.bar){
+			this.bar.width = this.input.width * target;
 		};
 	};
 	
-	this.GET_percent = function(){
-		return _percent;
+	get percent (){
+		return this._percent;
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
 	
-	this.SET_value = function(target){
-		if(target != _value){
-			_value = target;
+	set value (target){
+		if(target != this._value){
+			this._value = target;
 			
 			if(target != ""){
-				if(input.obj.parentNode){
-					self.removeChild(input);
+				if(this.input.obj.parentNode){
+					this.removeChild(this.input);
 				};				
 			
-				imageHolder = new Div();
-				imageHolder.addClass("imageHolder");
-				self.addChild(imageHolder);
+				this.imageHolder = new Div();
+				this.imageHolder.addClass("imageHolder");
+				this.addChild(this.imageHolder);
 					
 				if(this.imageMode){		
 					var loader = new Image();
@@ -1014,468 +983,449 @@ function ImageUploader(settings){ extend(Div,this);
 					loader.src = target + "?width=950&height=54";
 					
 								
-					image = new Img();				
-					imageHolder.addChild(image);	
-					image.addListener(MouseEvent.CLICK,onThumb);
+					this.image = new Img();				
+					this.imageHolder.addChild(this.image);	
+					this.image.addListener(MouseEvent.CLICK,this.onThumb,this);
 				}else{
-					imageHolder.opacity = 1;	
+					this.imageHolder.opacity = 1;	
 					
 					
 					var url = new Button();
 					url.text = "<i class='fa fa-link'></i>";
-					imageHolder.addChild(url);
-					url.addListener(MouseEvent.CLICK,onUrl);
+					this.imageHolder.addChild(url);
+					url.addListener(MouseEvent.CLICK,this.onUrl,this);
 					
 					var p  = target.split("/");
 					
 					var div = new Div();
 					div.addClass("name");
 					div.text = p[p.length-1];
-					imageHolder.addChild(div);
+					this.imageHolder.addChild(div);
 				};
 				
 				var btn = new Button();
 				btn.text = "X";
-				imageHolder.addChild(btn);
-				btn.addListener(MouseEvent.CLICK,onClear);
+				this.imageHolder.addChild(btn);
+				btn.addListener(MouseEvent.CLICK,this.onClear,this);
 			}else{
-				if(imageHolder && imageHolder.obj.parentNode){
-					self.removeChild(imageHolder);
-					imageHolder = null;
+				if(this.imageHolder && this.imageHolder.obj.parentNode){
+					this.removeChild(this.imageHolder);
+					this.imageHolder = null;
 				};
-				self.addChild(input);
-				onFileOut(null);
+				this.addChild(this.input);
+				this.onFileOut(null);
 			};		
 		};
 	};
 	
-	var onUrl = function(e){
-		window.open(self.value,'_blank');
+	onUrl (e){
+		window.open(this.value,'_blank');
 	};
 	
-	var onThumb = function(e){
-		new LightBox(_value);
+	onThumb (e){
+		new LightBox(this._value);
 	};
 	
-	var onImageLoad = function(e){
-		image.src = e.target.src;
-		imageHolder.opacity = 1;
+	onImageLoad (e){
+		this.image.src = e.target.src;
+		this.imageHolder.opacity = 1;
 	};
 	
-	var onClear = function(e){
-		self.value = "";
-		self.dispatch(new Event(Event.CHANGE,self));
+	onClear (e){
+		this.value = "";
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	this.GET_value = function(){
-		return _value;
+	get value (){
+		return this._value;
 	};
-	
-	this.RESOLVE(ImageUploader);
-	
 };
 
-function DocumentUploader(settings){ extend(ImageUploader,this);
+class DocumentUploader extends ImageUploader{
 
-	var self = this;
-	this.addClass("DocumentUploader");
-	
-	var settings = settings;
-	
-	this.DocumentUploader = function(){
-		ImageUploader.prototype.ImageUploader.call(this);
+	constructor(settings){
+		super();
+		this.addClass("DocumentUploader");
+
 		this.types = settings.types;
 		this.maxSize = settings.maxSize;
 		this.method = "System.uploadDocument";
-		this.imageMode = false;
-		
+		this.imageMode = false;	
 	};
-	
-	this.RESOLVE(DocumentUploader);
 };
 
 
-function ImageGallery(parent,settings){ extend(Div,this);
+class ImageGallery extends Div{ 
 	
-	var self = this;
-	this.addClass("ImageGallery");
-	
-	var label;
-	var add;
-	var container;
-	this.parent = parent;
-	
-	var items = [];
-	
-	var settings = settings;
-	var types = ["image/jpeg","image/png","image/jpg","image/gif"];
-	
-	var labels = {
-		"image/jpeg": "jpg",
-		"image/png": "png",
-		"image/gif": "gif",
-		"image/jpg": "jpeg"	
-	};
-	
-	
-	this.ImageGallery = function(){
-		label = new Label();
-		self.addChild(label);
+	constructor(parent,settings){
+		super();
+		this.addClass("ImageGallery");
 		
-		container = new Div();
-		self.addChild(container);
+		this.label;
+		this.add;
+		this.container;
+		this.parent = parent;
 		
-		if(settings){
-			types = settings.types;	
+		this.items = [];
+		
+		this.settings = settings;
+		this.types = ["image/jpeg","image/png","image/jpg","image/gif"];
+		
+		this.labels = {
+			"image/jpeg": "jpg",
+			"image/png": "png",
+			"image/gif": "gif",
+			"image/jpg": "jpeg"	
+		};
+	
+		this.label = new Label();
+		this.addChild(this.label);
+		
+		this.container = new Div();
+		this.addChild(this.container);
+		
+		if(this.settings){
+			this.types = this.settings.types;	
 		};
 		
-		add = new Div();
-		add.addClass("add");
-		self.addChild(add);
-		add.addListener(FileEvent.OVER,onFileOver);
-		add.addListener(FileEvent.OUT,onFileOut);
-		add.addListener(FileEvent.DROP,onFileDrop);
-		add.addListener(MouseEvent.CLICK,onBrowse);
-		onFileOut(null);
+		this.add = new Div();
+		this.add.addClass("add");
+		this.addChild(this.add);
+		this.add.addListener(FileEvent.OVER,this.onFileOver,this);
+		this.add.addListener(FileEvent.OUT,this.onFileOut,this);
+		this.add.addListener(FileEvent.DROP,this.onFileDrop,this);
+		this.add.addListener(MouseEvent.CLICK,this.onBrowse,this);
+		this.onFileOut(null);
 	};
 	
-	var onFileOver = function(e){		
-		add.addClass("add-over");
-		add.text = "Drop to begin upload";		
+	onFileOver (e){		
+		this.add.addClass("add-over");
+		this.add.text = "Drop to begin upload";		
 	};
 	
-	var onFileOut = function(e){
+	onFileOut (e){
 		if(!e){			
-			add.removeClass("add-over");
-			add.text = "Drop image here or click to browse";		
+			this.add.removeClass("add-over");
+			this.add.text = "Drop image here or click to browse";		
 		};
 	};
 	
-	var onFileDrop = function(e){				
-		onFileOut(null);		
-		onSelect(e.files);	
+	onFileDrop (e){				
+		this.onFileOut(null);		
+		this.onSelect(e.files);	
 	};
 	
-	var onBrowse = function(e){
+	onBrowse (e){
 		var browser = new FileBrowser();
-		browser.addListener(Event.CHANGE,onBrowseSelect);
+		browser.addListener(Event.CHANGE,this.onBrowseSelect,this);
 		browser.browse(true);
 	};
 	
-	var onBrowseSelect = function(e){
-		onSelect(e.target);
+	onBrowseSelect (e){
+		this.onSelect(e.target);
 	};
 	
-	var onSelect = function(fileList){		
+	onSelect (fileList){		
 		for(var i = 0;i<fileList.length;i++){
 			var file = fileList[i];
-			if(types.indexOf(file.type) == -1){
+			if(this.types.indexOf(file.type) == -1){
 				var valid = "";
-				for(var i = 0;i<types.length;i++){				
+				for(var i = 0;i<this.types.length;i++){				
 					if(valid != ""){ 
-						if(i == types.length -1){
+						if(i == this.types.length -1){
 							valid += " and ";
 						}else{
 							valid += ", ";	
 						};
 					};
-					if(labels[types[i]]){
-						valid += labels[types[i]];
+					if(this.labels[this.types[i]]){
+						valid += this.labels[this.types[i]];
 					}else{
-						valid += types[i];	
+						valid += this.types[i];	
 					};
 				};			
 				var modal = new Modal();			
-				modal.text = "\"" + file.name + "\" is not a valid file type. Please try again.<br /><br />The file you tried to upload was \""+file.type+".\"<br /><br /> Accepted types are "+valid;
+				modal.text = "\"" + file.name + "\" is not a valid file type. Please try again.<br /><br />The file you tried to upload was \""+file.type+".\"<br /><br /> Accepted this.types are "+valid;
 				modal.addButton("Ok");
-				onFileOut(null);
+				this.onFileOut(null);
 				return;
 			}else if(file.size > 10485760){
 				var modal = new Modal();
 				modal.text = "\"" + file.name + "\" is larger than 10mb, please try again with a smaller file";
 				modal.addButton("Ok");
-				onFileOut(null);
+				this.onFileOut(null);
 				return;
 			};	
 		};
 		
 		var temp = new ImageGalleryItem(fileList);
-		temp.addListener(Event.CLEAR,onDelete);
-		temp.addListener(Event.ADD,onAdditionalFiles);
-		temp.addListener(Event.CHANGE,onSequenceChange);
-		items.push(temp);
-		container.addChild(temp);
+		temp.addListener(Event.CLEAR,this.onDelete,this);
+		temp.addListener(Event.ADD,this.onAdditionalFiles,this);
+		temp.addListener(Event.CHANGE,this.onSequenceChange,this);
+		this.items.push(temp);
+		this.container.addChild(temp);
 	};
 	
-	var onAdditionalFiles = function(e){
+	onAdditionalFiles (e){
 		for(var i = 0;i < e.target.length;i++){
 			var temp = new ImageGalleryItem();
-			temp.addListener(Event.CLEAR,onDelete);
-			temp.addListener(Event.CHANGE,onSequenceChange);
-			items.push(temp);
-			container.addChild(temp);
+			temp.addListener(Event.CLEAR,this.onDelete,this);
+			temp.addListener(Event.CHANGE,this.onSequenceChange,this);
+			this.items.push(temp);
+			this.container.addChild(temp);
 			temp.value = e.target[i];
 		};	
-		self.dispatch(new Event(Event.CHANGE,self));
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	var onDelete = function(e){
-		for(var i = 0;i<items.length;i++){
-			if(items[i] == e.target){
-				items.splice(i,1);
+	onDelete (e){
+		for(var i = 0;i<this.items.length;i++){
+			if(this.items[i] == e.target){
+				this.items.splice(i,1);
 				break;
 			};
 		};
-		self.dispatch(new Event(Event.CHANGE,self));
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	this.SET_text = function(target){
-		label.text = target;
+	set text (target){
+		this.label.text = target;
 	};
 	
-	this.GET_text = function(){
-		return label.text;
+	get text (){
+		return this.label.text;
 	};
 	
-	this.SET_value = function(target){
-		items = [];
-		container.text = "";
+	set value (target){
+		this.items = [];
+		this.container.text = "";
 		for(var i = 0;i < target.length;i++){
 			var temp = new ImageGalleryItem();
-			temp.addListener(Event.CLEAR,onDelete);
-			temp.addListener(Event.CHANGE,onSequenceChange);
-			items.push(temp);
-			container.addChild(temp);
+			temp.addListener(Event.CLEAR,this.onDelete,this);
+			temp.addListener(Event.CHANGE,this.onSequenceChange,this);
+			this.items.push(temp);
+			this.container.addChild(temp);
 			temp.value = target[i];
 		};
 	};
 	
-	var onSequenceChange = function(e){
+	onSequenceChange (e){
 		var newList = [];
 		var added = false;
 		
-		for(var i = 0;i<items.length;i++){
-			if(Window.mouseY < (items[i].coordinates.y-self.parent.scrollY)){
+		for(var i = 0;i<this.items.length;i++){
+			if(Window.mouseY < (this.items[i].coordinates.y-this.parent.scrollY)){
 				if(!added){
 					newList.push(e.target);
 					added = true;
 				};
 			};
-			if(items[i] != e.target){
-				newList.push(items[i]);				
+			if(this.items[i] != e.target){
+				newList.push(this.items[i]);				
 			};
 		};
 		if(!added){
 			newList.push(e.target);
 		};
 		for(i = 0;i<newList.length;i++){
-			container.addChild(newList[i]);
+			this.container.addChild(newList[i]);
 		};
-		items = newList;
-		self.dispatch(new Event(Event.CHANGE,self));
+		this.items = newList;
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	this.GET_value = function(){
+	get value (){
 		var d = [];
-		for(var i = 0;i < items.length;i++){
-			d.push(items[i].value);
+		for(var i = 0;i < this.items.length;i++){
+			d.push(this.items[i].value);
 		};
 		return d;		
 	};
-	
-	this.RESOLVE(ImageGallery);
 };
 
 
-function ImageGalleryItem(fileList,index){ extend(Div,this);
+class ImageGalleryItem extends Div{ 
 	
-	var self = this;
-	self.addClass("ImageGalleryItem");
+	constructor(fileList,index){
+		super();
+		this.addClass("ImageGalleryItem");
+		
+		this.files = fileList;
+		this.bar;
+		this.container;
+		
+		this._percent = 0;
+		this.image;
+		this.thumb;
+		this._value;
 	
-	var files = fileList;
-	var bar;
-	var container;
-	
-	var _percent = 0;
-	var image;
-	var thumb;
-	var _value;
-	
-	this.ImageGalleryItem = function(){
-		if(files){
+		if(this.files){
 			var uploader = new FileUploader();
-			uploader.addListener(Event.PROGRESS,onProgress);
-			uploader.addListener(Event.COMPLETE,onComplete);
+			uploader.addListener(Event.PROGRESS,this.onProgress,this);
+			uploader.addListener(Event.COMPLETE,this.onComplete,this);
 			uploader.send(fileList,API,{method:"System.uploadImage"});
 			
-			bar = new Div();
-			bar.addClass("bar");
-			self.addChild(bar);
+			this.bar = new Div();
+			this.bar.addClass("bar");
+			this.addChild(this.bar);
 		};
 	};
 	
-	var onProgress = function(e){		
-		self.percent = e.target.dataUploaded / e.target.totalData;	
+	onProgress (e){		
+		this.percent = e.target.dataUploaded / e.target.totalData;	
 	};
 	
-	var onComplete = function(e){		
-		TweenLite.to(bar.obj,0.5,{opacity:0,onComplete:onBarGone});
-		self.value = e.target[0].data.data.file;
+	onComplete (e){		
+		TweenLite.to(this.bar.obj,0.5,{opacity:0,onComplete:this.onBarGone.bind(this)});
+		this.value = e.target[0].data.data.file;
 		if(e.target.length > 1){
 			var add = [];
 			for(var i = 1;i<e.target.length;i++){
 				add.push(e.target[i].data.data.file);	
 			};
-			self.dispatch(new Event(Event.ADD,add));
+			this.dispatch(new Event(Event.ADD,add));
 		};
 	};
 	
-	this.SET_value = function(target){		
-		if(!container){			
-			_value = target;
-			container = new Div();		
-			self.addChild(container);
-			thumb = new Div();
-			thumb.addClass("image");
-			container.addChild(thumb);
+	set value (target){		
+		if(!this.container){			
+			this._value = target;
+			this.container = new Div();		
+			this.addChild(this.container);
+			this.thumb = new Div();
+			this.thumb.addClass("image");
+			this.container.addChild(this.thumb);
 			
 			var name = new Div();
 			name.addClass("name");
 			name.text = target;
-			container.addChild(name);			
+			this.container.addChild(name);			
 			
 			var del = new Button();
 			del.text = "X";
-			container.addChild(del);
+			this.container.addChild(del);
 			del.addListener(MouseEvent.CLICK,onDel);
 			
 			var sequence = new Button();
 			sequence.addClass("sequence");
-			sequence.text = '<i class="fa fa-bars"></i>';
-			container.addChild(sequence);
-			container.obj.draggable = false;	
+			sequence.text = '<i class="fa fa-this.bars"></i>';
+			this.container.addChild(sequence);
+			this.container.obj.draggable = false;	
 			
-			image = new Image();
-			image.onload = onImageLoad;
-			image.src = target + "?width=211&height=231";
+			this.image = new Image();
+			this.image.onload = onImageLoad;
+			this.image.src = target + "?width=211&height=231";
 			
 			sequence.enableDrag();
-			sequence.drag = self;
-			sequence.addListener(MouseEvent.DRAG_START,onDrag);
-			sequence.addListener(MouseEvent.DRAG_END,onDragEnd);
-			sequence.addListener(MouseEvent.DRAG_MOVE,onDragMove);
+			sequence.drag = this;
+			sequence.addListener(MouseEvent.DRAG_START,this.onDrag,this);
+			sequence.addListener(MouseEvent.DRAG_END,this.onDragEnd,this);
+			sequence.addListener(MouseEvent.DRAG_MOVE,this.onDragMove,this);
 		};
 	};
 	
-	var onDragMove = function(e){
-		self.dispatch(new Event(Event.CHANGE,self));
+	onDragMove (e){
+		this.dispatch(new Event(Event.CHANGE,this));
 	};
 	
-	var onDrag = function(e){
-		self.opacity = 0.2;
+	onDrag (e){
+		this.opacity = 0.2;
 		e.delta.style.zIndex = 500;
 		e.delta.style.border = "1px solid #EEE";
 	};
 	
-	var onDragEnd = function(e){
-		self.opacity = 1;
-		self.dispatch(new Event(Event.COMPLETE,self));
+	onDragEnd (e){
+		this.opacity = 1;
+		this.dispatch(new Event(Event.COMPLETE,this));
 	};
 	
 	
-	var onDel = function(e){
+	onDel (e){
 		var modal = new Modal();
-		modal.text = "Are you sure you want to remove this image?";
-		modal.addButton("Ok").addListener(MouseEvent.CLICK,onDelConfirm);
+		modal.text = "Are you sure you want to remove this this.image?";
+		modal.addButton("Ok").addListener(MouseEvent.CLICK,this.onDelConfirm,this);
 		modal.addButton("Cancel");
 	};
 	
-	var onDelConfirm = function(e){
-		self.dispatch(new Event(Event.CLEAR,self));
-		TweenLite.to(self.obj,0.5,{opacity:0,onComplete:onDeleted});
+	onDelConfirm (e){
+		this.dispatch(new Event(Event.CLEAR,this));
+		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onDeleted.bind(this)});
 	};
 	
-	var onDeleted = function(e){
-		if(self.obj.parentNode){
-			self.obj.parentNode.removeChild(self.obj);
+	onDeleted (e){
+		if(this.obj.parentNode){
+			this.obj.parentNode.removeChild(this.obj);
 		};
 	};
 	
-	this.GET_value = function(){
-		return _value;
+	get value (){
+		return this._value;
 	};
 	
-	var onImageLoad = function(e){
+	onImageLoad (e){
 		var img = new Img();
-		thumb.addChild(img);
-		img.src = image.src;
+		this.thumb.addChild(img);
+		img.src = this.image.src;
 		
 		var scale = 1;
 		
-		scale = 54/image.width;
-		if(image.height * scale < 54){
-			scale = 54/image.height;
+		scale = 54/this.image.width;
+		if(this.image.height * scale < 54){
+			scale = 54/this.image.height;
 		};
 		
-		img.width = image.width * scale;
-		img.height = image.height * scale;
+		img.width = this.image.width * scale;
+		img.height = this.image.height * scale;
 		
-		img.x = thumb.width/2 - img.width/2;
-		img.y= thumb.height/2 - img.height/2;
+		img.x = this.thumb.width/2 - img.width/2;
+		img.y= this.thumb.height/2 - img.height/2;
 		
 		img.opacity = 0;
 		TweenLite.to(img.obj,0.5,{opacity:1});
-		img.addListener(MouseEvent.CLICK,onThumb);
+		img.addListener(MouseEvent.CLICK,this.onThumb,this);
 	};
 	
-	var onThumb = function(e){
-		new LightBox(_value);
+	onThumb (e){
+		new LightBox(this._value);
 	};
 	
-	var onBarGone = function(e){
-		self.addChild(container);
-		self.removeChild(bar);
+	onBarGone (e){
+		this.addChild(this.container);
+		this.removeChild(this.bar);
 	};
 	
-	this.GET_percent = function(){
-		return _percent;
+	get percent (){
+		return this._percent;
 	};
 	
-	this.SET_percent = function(target){
-		_percent = target;
-		if(bar){
-			bar.width = self.width * target;
+	set percent (target){
+		this._percent = target;
+		if(this.bar){
+			this.bar.width = this.width * target;
 		};
 	};
-	
-	this.RESOLVE(ImageGalleryItem);
-	
 };
 
+class HistoryListing extends Modal{ 
 
-function HistoryListing(id,app){ extend(Modal,this);
-
-	var self = this;
-	this.addClass("HistoryListing");
-	
-	var id = id;
-	var dropDown;
-	var app = app;
-	
-	this.HistoryListing = function(){
+	constructor(id,app){
 		this.top = true;
-		Modal.prototype.Modal.call(this);
+		super();
+		this.addClass("HistoryListing");
+		
+		this.id = id;
+		this.dropDown;
+		this.app = app;
 		
 		this.text = "Loading History...";	
 				
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onLoad);
+		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"Application.getHistory",target:id});
 	};
 	
-	var onLoad = function(e){
-		
-		self.text = 'Restore to previous version:<span><i class="fa fa-history" aria-hidden="true"></i> History: restore to a previously saved version of the page. (Up to 50 stored)</i></span><span><i class="fa fa-magic" aria-hidden="true"></i> Magic Recover: restore to an unsaved version of the page. (Up to 10 stored)</span>';
+	onLoad (e){
+		this.text = 'Restore to previous version:<span><i class="fa fa-history" aria-hidden="true"></i> History: restore to a previously saved version of the page. (Up to 50 stored)</i></span><span><i class="fa fa-magic" aria-hidden="true"></i> Magic Recover: restore to an unsaved version of the page. (Up to 10 stored)</span>';
 		
 		if(e.data.data.length > 0){
 			var d = {};
@@ -1487,36 +1437,32 @@ function HistoryListing(id,app){ extend(Modal,this);
 					d["hid:"+e.data.data[i].id] = '<i class="fa fa-history" aria-hidden="true"></i> '+DataFormat.localizedDate(e.data.data[i].time) + " " +DataFormat.localizedTime(e.data.data[i].time)+ " (" + e.data.data[i].username + ")";
 				};
 			};
-			dropDown = new DropDownList();
-			dropDown.options = d;
-			self.content.addChild(dropDown);
-			dropDown.value = "hid:"+e.data.data[0].id;
+			this.dropDown = new DropDownList();
+			this.dropDown.options = d;
+			this.content.addChild(this.dropDown);
+			this.dropDown.value = "hid:"+e.data.data[0].id;
 			
-			self.addButton("Restore").addListener(MouseEvent.CLICK,onRestore);
+			this.addButton("Restore").addListener(MouseEvent.CLICK,this.onRestore,this);
 		}else{
-			self.text = "No previous versions found";	
+			this.text = "No previous versions found";	
 		};
-		self.addButton("Cancel");
-		
+		this.addButton("Cancel");	
 	};
 	
-	var onRestore = function(e){
-		
+	onRestore (e){
 		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,onRestoreComplete);
-		ac.send({method:"Application.restoreHistory",target:dropDown.value.replace("hid:","")});
+		ac.addListener(AjaxEvent.COMPLETE,this.onRestoreComplete,this);
+		ac.send({method:"Application.restoreHistory",target:this.dropDown.value.replace("hid:","")});
 		
 		admin.addLoading("Restoring...");
-		self.shutDown();
-		
+		this.shutDown();
 	};
 	
-	var onRestoreComplete = function(e){
+	onRestoreComplete (e){
 		admin.removeLoading();	
-		Conductor.launch(["editPage",app.join("-"),id]);
+		Conductor.launch(["editPage",this.app.join("-"),id]);
 	};
-	
-	this.RESOLVE(HistoryListing);
-	
 };
+
+
 	

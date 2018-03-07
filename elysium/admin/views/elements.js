@@ -10,17 +10,17 @@ class CalendarPicker extends Div{
 		this.snapshot;
 		this.daySnapshot;
 	
-		this.dragger = new this.dragger();
+		this.dragger = new Dragger();
 		this.addChild(this.dragger);
 		this.dragger.text = '<i class="fa fa-arrows" aria-hidden="true"></i>';
 		this.dragger.addListener(Event.CHANGE,this.onDrag,this);
 		this.dragger.addListener(MouseEvent.DOWN,this.onSnapshot,this);
 		
 		this.button = new Div();
-		this.button.addClass("this.button");
+		this.button.addClass("button");
 		this.addChild(this.button);
 		
-		this.clear = new this.button();
+		this.clear = new Button();
 		this.addChild(this.clear);
 		this.clear.text = "X";
 		this.clear.addListener(MouseEvent.CLICK,this.onClear,this);
@@ -101,7 +101,7 @@ class CalendarPickerModal extends Div{
 		this.bg;
 		this.container;
 		this._value;
-		this.currentthis.month;
+		this.currentMonth;
 		this.selectedDate;
 		this.nav;
 		this.days = [];
@@ -119,7 +119,7 @@ class CalendarPickerModal extends Div{
 		this.bg.addListener(MouseEvent.CLICK,this.shutDown,this);
 		
 		this.container = new Div();
-		this.container.addClass("this.container");
+		this.container.addClass("container");
 		this.addChild(this.container);
 		
 		this.nav = new Div();
@@ -133,7 +133,7 @@ class CalendarPickerModal extends Div{
 		this.prevMonth.addListener(MouseEvent.CLICK,this.onPrev,this);
 		
 		this.current = new Div();
-		this.current.addClass("this.current");
+		this.current.addClass("current");
 		this.nav.addChild(this.current);
 		
 		this.nextMonth = new Div();
@@ -142,12 +142,12 @@ class CalendarPickerModal extends Div{
 		this.nav.addChild(this.nextMonth);
 		this.nextMonth.addListener(MouseEvent.CLICK,this.onNext,this);
 		
-		this.month = new this.dragger();
+		this.month = new Dragger();
 		this.current.addChild(this.month);
 		this.month.addListener(MouseEvent.DOWN,this.onSnapshot,this);
 		this.month.addListener(Event.CHANGE,this.onMonthDrag,this);
 		
-		this.year = new this.dragger();
+		this.year = new Dragger();
 		this.current.addChild(this.year);
 		this.year.addListener(MouseEvent.DOWN,this.onSnapshot,this);
 		this.year.addListener(Event.CHANGE,this.onYearDrag,this);
@@ -171,7 +171,10 @@ class CalendarPickerModal extends Div{
 		this.bg.x = 0;
 		this.bg.y = admin.scrollY;	
 		this.container.x = this.parent.coordinates.x;
-		this.container.y = this.parent.coordinates.y + this.parent.coordinates.height - admin.scrollY;	
+		this.container.y = this.parent.coordinates.y + this.parent.coordinates.height - admin.scrollY;
+		if(this.container.y + this.container.coordinates.height - admin.scrollY > Window.height){
+			this.container.y = this.parent.coordinates.y - this.container.coordinates.height - admin.scrollY;
+		}; 	
 	};
 	
 	
@@ -180,8 +183,8 @@ class CalendarPickerModal extends Div{
 		if(!target){
 			target = new Date()	
 		};
-		if(!this.currentthis.month){
-			this.currentthis.month = new Date(target);	
+		if(!this.currentMonth){
+			this.currentMonth = new Date(target);	
 		};
 		this._value = new Date(target);	
 		this.updateDisplay();		
@@ -204,9 +207,9 @@ class CalendarPickerModal extends Div{
 				this.container.height = 440;
 			};
 			if(this.currentMonth.getMonth() == this.today.getMonth() && this.currentMonth.getYear() == this.today.getYear() && i + 1 == this.today.getDate()){
-				this.days[i+start].addClass("this.today");	
+				this.days[i+start].addClass("today");	
 			}else{
-				this.days[i+start].removeClass("this.today");	
+				this.days[i+start].removeClass("today");	
 			};			
 			if(this.currentMonth.getMonth() == this._value.getMonth() && this.currentMonth.getYear() == this._value.getYear() && i + 1 == this._value.getDate()){
 				this.days[i+start].addClass("active");	
@@ -214,7 +217,7 @@ class CalendarPickerModal extends Div{
 				this.days[i+start].removeClass("active");	
 			};
 		};
-		this.month.text = CalendarPicker.this.months[this.currentMonth.getMonth()];
+		this.month.text = CalendarPicker.months[this.currentMonth.getMonth()];
 		this.year.text = this.currentMonth.getFullYear();	
 	};
 	
@@ -228,14 +231,14 @@ class CalendarPickerModal extends Div{
 	
 	cycleMonth (target){
 		var d = new Date(this.currentMonth.getTime());
-		d.setthis.month(d.getMonth() + target);
+		d.setMonth(d.getMonth() + target);
 		this.currentMonth = d;
 		this.updateDisplay();
 	};
 	
 	onDay (e){
 		var d = new Date(this._value.getTime());
-		d.setthis.month(this.currentthis.month.getMonth());
+		d.setMonth(this.currentMonth.getMonth());
 		d.setDate(e.target);
 		this.value = d.getTime();
 		this.dispatch(new Event(Event.CHANGE,this));
@@ -319,7 +322,7 @@ class Dragger extends Div{
 	
 	onMove (e){
 		window.getSelection().removeAllRanges();
-		this.dispatch(new Event(Event.CHANGE,new Point(-1*Math.round((start.x - Window.mouseX)/10),-1*Math.round((start.y - Window.mouseY)/10))));
+		this.dispatch(new Event(Event.CHANGE,new Point(-1*Math.round((this.start.x - Window.mouseX)/10),-1*Math.round((this.start.y - Window.mouseY)/10))));
 	};
 	
 	onUp (e){
