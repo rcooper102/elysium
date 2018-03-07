@@ -1304,7 +1304,7 @@ class ImageGalleryItem extends Div{
 			var del = new Button();
 			del.text = "X";
 			this.container.addChild(del);
-			del.addListener(MouseEvent.CLICK,onDel);
+			del.addListener(MouseEvent.CLICK,this.onDel,this);
 			
 			var sequence = new Button();
 			sequence.addClass("sequence");
@@ -1313,7 +1313,7 @@ class ImageGalleryItem extends Div{
 			this.container.obj.draggable = false;	
 			
 			this.image = new Image();
-			this.image.onload = onImageLoad;
+			this.image.onload = this.onImageLoad.bind(this);
 			this.image.src = target + "?width=211&height=231";
 			
 			sequence.enableDrag();
