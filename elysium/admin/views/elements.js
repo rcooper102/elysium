@@ -557,20 +557,20 @@ class DropDownList extends Div{
 		this.blocker.width = Window.width;
 		this.blocker.height = Window.height;
 		this.list.x = this.button.coordinates.x;
-				
-		this.list.y = this.button.coordinates.y + this.button.coordinates.height - this.scrollField.scrollY;
+		
+		this.list.y = this.button.coordinates.y + this.button.coordinates.height;
 		this.list.width = this.button.coordinates.width;
 		this.list.style.height = "auto";		
 		if(this.list.y + this.list.coordinates.height > Window.height){
-			if(this.button.coordinates.y - this.scrollField.scrollY > Window.height/2){				
-				if(this.list.coordinates.height > this.button.coordinates.y - this.scrollField.scrollY - 25){
-					this.list.height = this.button.coordinates.y - this.scrollField.scrollY - 25;
+			if(this.button.coordinates.y > Window.height/2){				
+				if(this.list.coordinates.height > this.button.coordinates.y - 25){
+					this.list.height = this.button.coordinates.y - 25;
 				};
-				this.list.y = this.button.coordinates.y - this.list.coordinates.height - this.scrollField.scrollY +1;
+				this.list.y = this.button.coordinates.y - this.list.coordinates.height +1;
 			}else{
-				this.list.height = Window.height - this.button.coordinates.y - this.button.coordinates.height+this.scrollField.scrollY - 25 + 1;
+				this.list.height = Window.height - this.button.coordinates.y - this.button.coordinates.height - 25 + 1;
 			};
-		};		
+		};	
 	};
 };
 

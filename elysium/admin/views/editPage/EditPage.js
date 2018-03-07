@@ -1409,8 +1409,9 @@ class ImageGalleryItem extends Div{
 class HistoryListing extends Modal{ 
 
 	constructor(id,app){
-		this.top = true;
 		super();
+		this.top = true;
+
 		this.addClass("HistoryListing");
 		
 		this.id = id;
@@ -1437,7 +1438,8 @@ class HistoryListing extends Modal{
 					d["hid:"+e.data.data[i].id] = '<i class="fa fa-history" aria-hidden="true"></i> '+DataFormat.localizedDate(e.data.data[i].time) + " " +DataFormat.localizedTime(e.data.data[i].time)+ " (" + e.data.data[i].username + ")";
 				};
 			};
-			this.dropDown = new DropDownList();
+	
+			this.dropDown = new DropDownList(false,Body);
 			this.dropDown.options = d;
 			this.content.addChild(this.dropDown);
 			this.dropDown.value = "hid:"+e.data.data[0].id;
@@ -1460,7 +1462,7 @@ class HistoryListing extends Modal{
 	
 	onRestoreComplete (e){
 		admin.removeLoading();	
-		Conductor.launch(["editPage",this.app.join("-"),id]);
+		Conductor.launch(["editPage",this.app.join("-"),this.id]);
 	};
 };
 
