@@ -754,6 +754,11 @@ class StandardInput extends Div{
 				this.addChild(this.errorDisplay);
 				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0.75});	
 			};
+			if(this._error && this._error !== ""){				
+				this.errorDisplay.style.display = "block";
+			}else{
+				this.errorDisplay.style.display = "none";
+			};
 			if(target){
 				this.errorDisplay.text = target;
 				if(this.buttons.length == 0){	
@@ -761,35 +766,13 @@ class StandardInput extends Div{
 				}else{
 					this.errorDisplay.x = this.buttons[this.buttons.length-1].width + this.buttons[this.buttons.length-1].coordinates.x - 10;
 				};
-				this.errorDisplay.y = this.input.coordinates.y + this.input.coordinates.height/2 - this.errorDisplay.height/2 ;	
-				
-			};
-			if(target == "" || target == false || !target){
-				if(this.errorDisplay){				
-					setTimeout(this.onFadeOutError.bind(this),1);
-				};
-			};
+				this.errorDisplay.y =  this.input.coordinates.y - this.input.coordinates.height/2 - this.errorDisplay.coordinates.height/2;		
+			};		
 		};
 	};
 
 	get error (){
 		return this._error;
-	};
-	
-	onFadeOutError (e){
-		if(this._error == "" || this._error == false || !this._error){
-			this.oldError = this.errorDisplay;
-			this.error = null;
-			TweenLite.to(this.oldError.obj,0.3,{opacity:0,onComplete:this.onErrorGone.bind(this)});	
-		};
-	};
-	
-	onErrorGone (e){
-		if(this.oldError && this.oldError.text != ""){
-			this.removeChild(this.oldError);
-			this.oldError.text = "";
-			this.oldError = null;
-		};
 	};
 	
 	select (){
