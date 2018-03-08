@@ -2,7 +2,7 @@
 class ContentListing extends View{ 
 	
 	constructor(target){
-		super();
+		super(true);
 		this.addClass("ContentListing");
 		
 		this.id = target;
@@ -22,6 +22,7 @@ class ContentListing extends View{
 	};
 	
 	onLoad(e){
+		this.show();
 		this.publish = e.data.data.publish;
 		
 		var header = new Header(1);

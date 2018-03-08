@@ -1,7 +1,7 @@
 class Content extends View{
 	
 	constructor(){
-		super();
+		super(true);
 		this.addClass("Content");
 	
 		var header = new Header(1);
@@ -14,6 +14,7 @@ class Content extends View{
 	};
 	
 	onLoad(e){
+		this.show();
 		for(var i in e.data.data){
 			var temp = new ContentItem(e.data.data[i]);
 			this.add(temp);

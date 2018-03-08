@@ -2,7 +2,7 @@
 class Users extends View{
 	
 	constructor(){
-		super();
+		super(true);
 		this.addClass("Users");
 
 		var header = new Header(1);
@@ -15,6 +15,7 @@ class Users extends View{
 	};
 	
 	onLoad(e){	
+		this.show();
 		var add = new Button();
 		add.text = "Create New";
 		this.add(add);

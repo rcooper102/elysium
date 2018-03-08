@@ -1,7 +1,7 @@
 class Apps extends View{
 	
 	constructor(){
-		super()
+		super(true)
 		this.addClass("Apps");
 
 		var header = new Header(1);
@@ -14,6 +14,7 @@ class Apps extends View{
 	};
 	
 	onLoad(e){
+		this.show();
 		var add = new Button();
 		add.text = '<i class="fa fa-cubes" aria-hidden="true"></i> New Application';
 		this.add(add);
@@ -43,7 +44,6 @@ class Apps extends View{
 				};
 			};
 		};
-		
 	};
 	
 	onAdd(e){

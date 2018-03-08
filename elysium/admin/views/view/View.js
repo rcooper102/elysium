@@ -1,23 +1,40 @@
 
 class View extends Section{
 	
-	constructor(){
+	constructor(suppressShow){
 		super();
 		this.addClass("View");
 	
 		this.container;
-	
+		this._showing = false;
+		this.showCount = 0;
 		
 		if(admin.nav){
 			this.y = admin.nav.height;
 		};
 
-		setTimeout(this.onShow.bind(this));
+		if(!suppressShow){
+			setTimeout(this.show.bind(this));
+		};
 
 		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
+		Window.addListener(WindowEvent.PULSE,this.onPulse,this);
 	};
 
-	onShow(e){
+	onPulse(){
+		this.showCount ++;
+		if(this.showCount > 99){
+			admin.addLoading();
+			Window.removeListener(WindowEvent.PULSE,this.onPulse);
+		};
+	}
+
+	show(e){
+		Window.removeListener(WindowEvent.PULSE,this.onPulse);
+		if(this.showCount > 99){
+			admin.removeLoading();
+		};
+		this._showing = true;
 		this.opacity = 1;
 		this.onResize(null);
 	};
