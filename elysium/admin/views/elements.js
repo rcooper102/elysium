@@ -751,13 +751,12 @@ class StandardInput extends Div{
 			if(!this.errorDisplay){
 				this.errorDisplay = new Div();
 				this.errorDisplay.addClass("error");
-				this.addChild(this.errorDisplay);
-				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0.75});	
+				this.addChild(this.errorDisplay);				
 			};
 			if(this._error && this._error !== ""){				
-				this.errorDisplay.style.display = "block";
+				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0.75});	
 			}else{
-				this.errorDisplay.style.display = "none";
+				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0});	
 			};
 			if(target){
 				this.errorDisplay.text = target;
