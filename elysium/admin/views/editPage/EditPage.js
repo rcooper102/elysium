@@ -361,7 +361,7 @@ class EditPage extends View{
 	onTitleChange (e){
 		if(this.app.page_slugs){
 			if(this.autoSlug){
-				str = this.title.value .toLowerCase().replace(/ /g,'-').replace(/[^\w-]+/g,'');
+				let str = this.titleInput.value.toLowerCase().replace(/ /g,'-').replace(/[^\w-]+/g,'');
 				if(this.slugPreset){
 					str = this.slugPreset + "/" + str;	
 				};

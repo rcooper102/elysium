@@ -35,7 +35,7 @@ class ChangePassword extends View{
 	
 	onKey(e){
 		if(!this.obj.parentNode){
-			Window.removeListener(KeyboardEvent.UP,onKey);
+			Window.removeListener(KeyboardEvent.UP,this.onKey,this);
 		}else{
 			if(e.code == 13){
 				this.save();
