@@ -1,4 +1,3 @@
-
 class Navigation extends Div{
 	
 	constructor(){
