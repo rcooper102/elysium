@@ -12,11 +12,9 @@ class Users extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"User.getUsers"});	
-		admin.addLoading();	
 	};
 	
-	onLoad(e){
-		admin.removeLoading();		
+	onLoad(e){	
 		var add = new Button();
 		add.text = "Create New";
 		this.add(add);
@@ -32,8 +30,6 @@ class Users extends View{
 		Conductor.launch(["editUser"]);
 	};
 };
-
-
 
 class UsersItem extends Anchor{
 	

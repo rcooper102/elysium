@@ -11,11 +11,9 @@ class Content extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"Application.getEditableApps"});
-		admin.addLoading();
 	};
 	
 	onLoad(e){
-		admin.removeLoading();
 		for(var i in e.data.data){
 			var temp = new ContentItem(e.data.data[i]);
 			this.add(temp);

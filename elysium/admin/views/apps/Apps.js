@@ -11,11 +11,9 @@ class Apps extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"Application.getApps"});
-		admin.addLoading();
 	};
 	
 	onLoad(e){
-		admin.removeLoading();
 		var add = new Button();
 		add.text = '<i class="fa fa-cubes" aria-hidden="true"></i> New Application';
 		this.add(add);

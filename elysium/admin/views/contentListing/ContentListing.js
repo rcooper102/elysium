@@ -19,11 +19,9 @@ class ContentListing extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"Application.getListing",target:this.id});
-		admin.addLoading();
 	};
 	
 	onLoad(e){
-		admin.removeLoading();
 		this.publish = e.data.data.publish;
 		
 		var header = new Header(1);
