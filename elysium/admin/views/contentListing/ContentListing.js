@@ -223,7 +223,7 @@ class ContentListingItem extends Div{
 		
 		if(data.thumb != ""){
 			this.image = new Image();
-			this.image.onload = onThumb;
+			this.image.onload = this.onThumb.bind(this);
 			this.image.src = data.thumb+"?width=300&height=300";
 		}else{
 			this.thumb.text = '<i class="fa fa-file" aria-hthis.idden="true"></i>';	
