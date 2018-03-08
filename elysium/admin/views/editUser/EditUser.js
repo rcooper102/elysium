@@ -1,7 +1,7 @@
 class EditUser extends View{
 	
 		constructor(target){
-			super();
+			super(true);
 			this.addClass("EditUser");
 			
 			this._id = target;
@@ -20,12 +20,10 @@ class EditUser extends View{
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 			ac.send({method:"Application.getApps"});
-			admin.addLoading();
+			
 		};
 			
 		onLoad (e){
-			admin.removeLoading();
-			
 			this.username = new StandardInput();
 			this.username.text = "username";
 			this.add(this.username);		
@@ -76,9 +74,9 @@ class EditUser extends View{
 				var ac = new Ajax(API);
 				ac.addListener(AjaxEvent.COMPLETE,this.onLoadUser,this);
 				ac.send({method:"User.getFullUser",target:this._id});
-				admin.addLoading();
 			}else{
 				this.onAdminChange(null);
+				this.show();
 			};
 			
 		};
@@ -163,7 +161,7 @@ class EditUser extends View{
 		};
 		
 		onLoadUser (e){
-			admin.removeLoading();
+			this.show();
 			this.username.value = e.data.data.username;
 			this.adminBtn.value = e.data.data.permissions.admin;
 			

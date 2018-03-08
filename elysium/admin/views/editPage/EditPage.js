@@ -2,7 +2,7 @@
 class EditPage extends View{
 	
 	constructor(targetApp,target){
-		super();
+		super(true);
 		this.addClass("EditPage");
 	
 		this._id = target;
@@ -32,7 +32,6 @@ class EditPage extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onAppLoad,this);
 		ac.send({method:"Application.getApp",target:this.appId[0]});
-		admin.addLoading();
 		
 		this.addListener(FileEvent.DROP,function(e){},this);
 	};
@@ -46,7 +45,6 @@ class EditPage extends View{
 	};
 	
 	onAppLoad (e){
-		admin.removeLoading();
 		this._app = e.data.data;
 		
 		var header = new Header(1);
@@ -60,7 +58,7 @@ class EditPage extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
 		ac.send({method:"Application.makeSubCrumbs",target:this.appId.join("-")});
-		admin.addLoading();
+		
 		
 		
 		if(this.app.publish){
@@ -174,14 +172,14 @@ class EditPage extends View{
 			this.autoSlug = false;
 			this.add(this.del);
 			this.add(this.restore);
-			admin.addLoading();
+		}else{
+			this.show();
 		};
 		
 		if(this.appId.length > 1){
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onSlugPresetLoad,this);
 			ac.send({method:"Application.getPage",target:this.appId[this.appId.length-1]});
-			admin.addLoading();
 		};		
 	};
 	
@@ -214,13 +212,11 @@ class EditPage extends View{
 	};
 	
 	onCrumbsLoad (e){
-		this.crumbs.text = e.data.data.join("");
-		admin.removeLoading();	
+		this.crumbs.text = e.data.data.join("");	
 	};
 	
 	onSlugPresetLoad (e){
 		this.slugPreset = e.data.data.slug;	
-		admin.removeLoading();
 	};
 	
 	constructAppId (){
@@ -375,7 +371,7 @@ class EditPage extends View{
 	};
 	
 	onPageLoad (e){
-		admin.removeLoading();
+		this.show();
 		this.data = e.data.data;
 		
 		if(this.app.page_slugs){

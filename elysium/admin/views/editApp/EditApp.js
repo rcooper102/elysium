@@ -2,7 +2,7 @@
 class EditApp extends View{
 	
 	constructor(target){
-		super();
+		super(true);
 		this.addClass("EditApp");
 	
 		this._id = target;
@@ -104,7 +104,6 @@ class EditApp extends View{
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onParentAppsLoad,this);
 		ac.send({method:"Application.getParentApps"});
-		admin.addLoading();
 	};
 	
 	onParentAppsLoad(e){
@@ -120,7 +119,7 @@ class EditApp extends View{
 			ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 			ac.send({method:"Application.getApp",target:this._id});			
 		}else{
-			admin.removeLoading();	
+			this.show();
 		};
 	};
 	
@@ -190,7 +189,7 @@ class EditApp extends View{
 	};
 	
 	onLoad(e){
-		admin.removeLoading();
+		this.show();
 		this._name.value = e.data.data.name;
 		this.appTitle.value = e.data.data.title;
 		this.slug.value = e.data.data.slug;
