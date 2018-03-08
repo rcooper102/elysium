@@ -84,12 +84,11 @@ class Navigation extends Div{
 	};
 	
 	onLoggedOut(){
-		this.removeListener(TransitionEvent.COMPLETE,this.onLoggedOut);
-		this.style.visibility = "hidden";
+		this.removeListener(TransitionEvent.COMPLETE,this.onLoggedOut,this);
 	};
 	
 	loggedIn(){
-		this.obj.style.visibility = "visible";		
+		console.log("ding", this);	
 		this.opacity = 1;
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
