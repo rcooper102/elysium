@@ -4,7 +4,7 @@ class EditUser extends View{
 			super();
 			this.addClass("EditUser");
 			
-			this.id = target;
+			this._id = target;
 			this.username;
 			this.password;
 			this.adminBtn;
@@ -68,14 +68,14 @@ class EditUser extends View{
 			this.del.text = "delete";
 			this.del.addListener(MouseEvent.CLICK,this.onDel,this);
 
-			if(this.id){
+			if(this._id){
 				this.add(this.del);			
 			};
 			
-			if(this.id){
+			if(this._id){
 				var ac = new Ajax(API);
 				ac.addListener(AjaxEvent.COMPLETE,this.onLoadUser,this);
-				ac.send({method:"User.getFullUser",target:this.id});
+				ac.send({method:"User.getFullUser",target:this._id});
 				admin.addLoading();
 			}else{
 				this.onAdminChange(null);
@@ -94,7 +94,7 @@ class EditUser extends View{
 		onDelConfirm (e){
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onDeleteComplete,this);
-			ac.send({method:"User.this.deleteUser",target:this.id});
+			ac.send({method:"User.this.deleteUser",target:this._id});
 			admin.addLoading("this.deleting...");
 		};
 		
@@ -110,7 +110,7 @@ class EditUser extends View{
 				this.username.obj.focus();
 				errors = true;
 			};
-			if(!this.id && this.password.value == ""){
+			if(!this._id && this.password.value == ""){
 				this.password.error = "You must set a this.password.";
 				this.password.obj.focus();
 				errors = true;
@@ -128,12 +128,12 @@ class EditUser extends View{
 				for(var i in this.apps){
 					d.permissions.applications[i] = this.apps[i].value;
 				};
-				if(!this.id){
-					this.id = "";
+				if(!this._id){
+					this._id = "";
 				};
 				var ac = new Ajax(API);
 				ac.addListener(AjaxEvent.COMPLETE,this.onSaveComplete,this);
-				ac.send({method:"User.editUser",id:this.id,data:d});
+				ac.send({method:"User.editUser",id:this._id,data:d});
 				admin.addLoading("saving...");
 			};
 		};
@@ -148,7 +148,7 @@ class EditUser extends View{
 				this.username.focus();
 				this.username.select();
 			}else{			
-				this.id = e.data.data;
+				this._id = e.data.data;
 				this.add(this.del);					
 			};
 			admin.removeLoading();

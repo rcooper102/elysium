@@ -5,7 +5,7 @@ class ContentListing extends View{
 		super(true);
 		this.addClass("ContentListing");
 		
-		this.id = target;
+		this._id = target;
 		this.items = [];
 		this.itemContainer;
 		this.publish;
@@ -18,7 +18,7 @@ class ContentListing extends View{
 
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
-		ac.send({method:"Application.getListing",target:this.id});
+		ac.send({method:"Application.getListing",target:this._id});
 	};
 	
 	onLoad(e){
@@ -67,7 +67,7 @@ class ContentListing extends View{
 		this.setSwitches(this.bothSwitch);
 		
 		var add = new Button();
-		add.text = '<i class="fa fa-file" aria-hthis.idden="true"></i> Create New';
+		add.text = '<i class="fa fa-file" aria-hthis._idden="true"></i> Create New';
 		this.add(add);
 		add.addListener(MouseEvent.CLICK,this.onAdd,this);
 		
@@ -76,7 +76,7 @@ class ContentListing extends View{
 		this.add(this.itemContainer);
 		
 		for(var i in e.data.data.listing){
-			var temp = new ContentListingItem(e.data.data.listing[i],this.id,this.publish,e.data.data.move_destinations);
+			var temp = new ContentListingItem(e.data.data.listing[i],this._id,this.publish,e.data.data.move_destinations);
 			this.itemContainer.addChild(temp);
 			this.items.push(temp);
 			temp.addListener(Event.CHANGE,this.onSequenceChange,this);
@@ -142,7 +142,7 @@ class ContentListing extends View{
 	};
 	
 	onAdd(e){
-		Conductor.launch(["editPage",this.id]);
+		Conductor.launch(["editPage",this._id]);
 	};
 	
 	onSequenceComplete(e){
@@ -151,7 +151,7 @@ class ContentListing extends View{
 			d.push(this.items[i].data.id);
 		};
 		var ac = new Ajax(API);
-		ac.send({method:"Application.setSequence",pages:d,app:this.id});
+		ac.send({method:"Application.setSequence",pages:d,app:this._id});
 	};
 	
 	onSequenceChange(e){
@@ -225,7 +225,7 @@ class ContentListingItem extends Div{
 			this.image.onload = this.onThumb.bind(this);
 			this.image.src = data.thumb+"?width=300&height=300";
 		}else{
-			this.thumb.text = '<i class="fa fa-file" aria-hthis.idden="true"></i>';	
+			this.thumb.text = '<i class="fa fa-file" aria-hidden="true"></i>';	
 			this.thumb.opacity = 1;
 		};
 		
@@ -414,7 +414,7 @@ class ContentListingItem extends Div{
 	
 	onRemoveConfirm(e){
 		var ac = new Ajax(API);
-		ac.send({method:"Application.deletePage",app:this.app,page:data.this.id});
+		ac.send({method:"Application.deletePage",app:this.app,page:data.this._id});
 		this.dispatch(new Event(Event.CLEAR,this));
 	};
 	
@@ -425,7 +425,7 @@ class ContentListingItem extends Div{
 	onDrag(e){
 		this.opacity = 0.2;
 		e.delta.style.zIndex = 500;
-		e.delta.style.border = "1px solthis.id #EEE";
+		e.delta.style.border = "1px solid #EEE";
 	};
 	
 	onDragEnd(e){

@@ -705,7 +705,7 @@ class RichText extends Div{
 				allowedContent:
 			'h1 h2 h3 p blockquote strong em li ul ol;' +
 			'a[!href];' +
-			'img(left,right){wthis.idth,height}[!src,alt,width,height];' +
+			'img(left,right){width,height}[!src,alt,width,height];' +
 			'del ins'
 			});
 		}else{
@@ -1416,7 +1416,7 @@ class HistoryListing extends Modal{
 
 		this.addClass("HistoryListing");
 		
-		this.id = id;
+		this._id = id;
 		this.dropDown;
 		this.app = app;
 		
@@ -1464,7 +1464,7 @@ class HistoryListing extends Modal{
 	
 	onRestoreComplete (e){
 		admin.removeLoading();	
-		Conductor.launch(["editPage",this.app.join("-"),this.id]);
+		Conductor.launch(["editPage",this.app.join("-"),this._id]);
 	};
 };
 
