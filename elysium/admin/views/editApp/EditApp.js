@@ -5,8 +5,8 @@ class EditApp extends View{
 		super();
 		this.addClass("EditApp");
 	
-		this.id = target;
-		if(!this.id){this.id = "";};
+		this._id = target;
+		if(!this._id){this._id = "";};
 		
 		this._name;
 		this.appTitle;
@@ -44,7 +44,7 @@ class EditApp extends View{
 		this.add(this.listingSlug);
 		this.listingSlug.addListener(Event.CHANGE,this.onAppTierChange,this);
 		
-		this.slug = new SlugEditor(this.id);
+		this.slug = new SlugEditor(this._id);
 		this.add(this.slug);	
 		
 		this.defaultSequence = new Switch();
@@ -96,8 +96,8 @@ class EditApp extends View{
 		this.del = new Button();
 		this.del.text = "Delete";
 		this.del.addListener(MouseEvent.CLICK,this.onDelete,this);
-		if(this.id != ""){this.add(this.del);};
-		if(this.id == ""){this.template.value = "default";};
+		if(this._id != ""){this.add(this.del);};
+		if(this._id == ""){this.template.value = "default";};
 		
 		
 		
@@ -110,15 +110,15 @@ class EditApp extends View{
 	onParentAppsLoad(e){
 		var d = {};
 		for(var i = 0;i<e.data.data.length;i++){
-			if(!this.id || this.id != e.data.data[i].id){				
+			if(!this._id || this._id != e.data.data[i].id){				
 				d[e.data.data[i].id] = e.data.data[i].name;
 			};
 		};
 		this.parentApps.options = d;		
-		if(this.id != ""){
+		if(this._id != ""){
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
-			ac.send({method:"Application.getApp",target:this.id});			
+			ac.send({method:"Application.getApp",target:this._id});			
 		}else{
 			admin.removeLoading();	
 		};
@@ -180,7 +180,7 @@ class EditApp extends View{
 	onDeleteConfirm(e){
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onDeleteComplete,this);
-		ac.send({method:"Application.this.deleteApp",id:this.id});
+		ac.send({method:"Application.this.deleteApp",id:this._id});
 		admin.addLoading();
 	};
 	
@@ -253,7 +253,7 @@ class EditApp extends View{
 		};
 
 		if(!errors){
-			var d = {method:"Application.editApp",id:this.id,name:this._name.value,title:this.appTitle.value,slug:s,blurb:this.blurb.value,templates:this.template.value,pageSlugs:this.pageSlugs.value,sub:this.appTier.value ? 1 : 0,defaultSequence:this.defaultSequence.value ? 0 : 1}
+			var d = {method:"Application.editApp",id:this._id,name:this._name.value,title:this.appTitle.value,slug:s,blurb:this.blurb.value,templates:this.template.value,pageSlugs:this.pageSlugs.value,sub:this.appTier.value ? 1 : 0,defaultSequence:this.defaultSequence.value ? 0 : 1}
 			
 			if(this.appType.value){
 				d.parentApp = this.parentApps.value;
@@ -308,7 +308,7 @@ class EditApp extends View{
 		}else{
 			this.template.error ="";
 			this._name.error = "";
-			if(!this.id){
+			if(!this._id){
 				Conductor.launch(["editApp",e.data.data]);
 			}
 			

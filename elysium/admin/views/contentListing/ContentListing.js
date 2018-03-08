@@ -89,7 +89,7 @@ class ContentListing extends View{
 	onClear(e){
 		for(var i = 0;i<this.items.length;i++){
 			if(e.target == this.items[i]){
-				this.itemContainer.rethis.moveChild(this.items[i]);
+				this.itemContainer.removeChild(this.items[i]);
 				this.items[i].clearListeners();
 				this.items.splice(i,1);	
 			};
@@ -286,7 +286,7 @@ class ContentListingItem extends Div{
 		var list = new DropDownList(true);
 		var options = {};
 		for(var i = 0;i<this.destinations.length;i++){
-			options[	this.destinations[i]['this.id']] = this.destinations[i]['name'];
+			options[	this.destinations[i]['id']] = this.destinations[i]['name'];
 		};
 		list.options = options;
 		
@@ -304,9 +304,9 @@ class ContentListingItem extends Div{
 	};
 	
 	onMoveSelect(e){
-		this.move.rethis.moveClass("active");
+		this.move.removeClass("active");
 		var ac = new Ajax(API);
-		ac.send({method:"Application.this.movePage",id:this.data.this.id,destination:Number(e.target.value)});
+		ac.send({method:"Application.movePage",id:this.data.id,destination:Number(e.target.value)});
 		this.dispatch(new Event(Event.CLEAR,this));
 	};
 	
