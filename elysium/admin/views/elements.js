@@ -171,9 +171,9 @@ class CalendarPickerModal extends Div{
 		this.bg.x = 0;
 		this.bg.y = admin.scrollY;	
 		this.container.x = this.parent.coordinates.x;
-		this.container.y = this.parent.coordinates.y + this.parent.coordinates.height - admin.scrollY;
-		if(this.container.y + this.container.coordinates.height - admin.scrollY > Window.height){
-			this.container.y = this.parent.coordinates.y - this.container.coordinates.height - admin.scrollY;
+		this.container.y = this.parent.coordinates.y + this.parent.coordinates.height;
+		if(this.container.y + this.container.coordinates.height > Window.height){
+			this.container.y = this.parent.coordinates.y - this.container.coordinates.height;
 		}; 	
 	};
 	
