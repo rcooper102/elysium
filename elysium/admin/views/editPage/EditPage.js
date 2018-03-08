@@ -1275,8 +1275,9 @@ class ImageGalleryItem extends Div{
 		this.percent = e.target.dataUploaded / e.target.totalData;	
 	};
 	
-	onComplete (e){		
-		TweenLite.to(this.bar.obj,0.5,{opacity:0,onComplete:this.onBarGone.bind(this)});
+	onComplete (e){	
+		this.bar.opacity = 0;
+		this.bar.addListener(TransitionEvent.COMPLETE,this.onBarGone,this);
 		this.value = e.target[0].data.data.file;
 		if(e.target.length > 1){
 			var add = [];
@@ -1349,10 +1350,12 @@ class ImageGalleryItem extends Div{
 	
 	onDelConfirm (e){
 		this.dispatch(new Event(Event.CLEAR,this));
-		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onDeleted.bind(this)});
+		this.opacity = 0;
+		this.addListener(TransitionEvent.COMPLETE,this.onDeleted,this);
 	};
 	
 	onDeleted (e){
+		this.removeListener(TransitionEvent.COMPLETE,this.onDeleted);
 		if(this.obj.parentNode){
 			this.obj.parentNode.removeChild(this.obj);
 		};
@@ -1380,8 +1383,7 @@ class ImageGalleryItem extends Div{
 		img.x = this.thumb.width/2 - img.width/2;
 		img.y= this.thumb.height/2 - img.height/2;
 		
-		img.opacity = 0;
-		TweenLite.to(img.obj,0.5,{opacity:1});
+		thumb.opacity = 1;
 		img.addListener(MouseEvent.CLICK,this.onThumb,this);
 	};
 	

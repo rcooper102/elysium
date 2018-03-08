@@ -7,4 +7,6 @@
 	top:0px;
 	overflow-y:auto;
 	overflow-x:hidden;
+	transition:opacity 0.25s;
+	opacity:0;
 }

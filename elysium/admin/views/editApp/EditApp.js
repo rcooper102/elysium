@@ -548,7 +548,7 @@ class VariableEditorItem extends Div{
 		this.onChange(null);
 		
 		this.opacity = 0;
-		TweenLite.to(this.obj,0.5,{opacity:1});
+		setTimeout(this.onShow.bind(this));
 		
 		this.sequence.enableDrag();
 		this.sequence.drag = this;
@@ -556,6 +556,10 @@ class VariableEditorItem extends Div{
 		this.sequence.addListener(MouseEvent.DRAG_END,this.onDragEnd,this);
 		this.sequence.addListener(MouseEvent.DRAG_MOVE,this.onDragMove,this);
 	};
+
+	onShow(){
+		this.opacity = 1;
+	}
 	
 	onTypeChange(e){
 		if(this.type && this._types[this.type].config){

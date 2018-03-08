@@ -119,10 +119,10 @@
 	font-size:16px;
 	line-height:16px;
 	padding-bottom:18px;	
-	transition:background 0.2s;
+	transition:background 0.2s, opacity 0.25s;
 	text-align:center;
 	height:54px;
-	overflow:hidden;
+	overflow:hidden;;
 }
 
 .ImageGalleryItem{
@@ -144,6 +144,7 @@
 	top:-20px;
 	left:-20px;
 	opacity:0.2;
+	transition: opacity 0.25s;
 }
 
 .ImageGalleryItem .bar{
@@ -211,6 +212,8 @@
 	height:54px;
 	background:rgba(0,0,0,0.05);
 	cursor:pointer;
+	transition: opacity 0.25s;
+	opacity:0;
 }
 
 .ImageUploader .imageHolder{

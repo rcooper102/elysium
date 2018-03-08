@@ -754,9 +754,9 @@ class StandardInput extends Div{
 				this.addChild(this.errorDisplay);				
 			};
 			if(this._error && this._error !== ""){				
-				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0.75});	
+				this.errorDisplay.opacity = 0;	
 			}else{
-				TweenLite.to(this.errorDisplay.obj,0.3,{opacity:0});	
+				this.errorDisplay.opacity = 1;
 			};
 			if(target){
 				this.errorDisplay.text = target;
@@ -798,7 +798,7 @@ class Modal extends Div{
 		Body.addChild(this);
 		
 		this.opacity = 0;
-		TweenLite.to(this.obj,0.5,{opacity:1});
+		setTimeout(this.onShow.bind(this));
 		
 		this._content = new Div();
 		this._content.addClass("content");
@@ -810,6 +810,10 @@ class Modal extends Div{
 		this.onResize(null);
 		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
 		Window.addListener(DOMEvent.SCROLL,this.onResize,this);
+	};
+
+	onShow(){
+		this.opacity = 1;
 	};
 	
 	get content (){
@@ -847,10 +851,12 @@ class Modal extends Div{
 	};
 	
 	shutDown (e){
-		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onShutDown.bind(this)});
+		this.opacity = 0;
+		this.addListener(TransitionEvent.COMPLETE,this.onShutDown,this);
 	};
 	
 	onShutDown (e){
+		this.removeListener(TransitionEvent.COMPLETE,this.onShutDown);
 		if(this.obj.parentNode){
 			this.obj.parentNode.removeChild(this.obj);
 		};
@@ -976,7 +982,7 @@ class LightBox extends Div{
 		Body.addChild(this);
 		
 		this.opacity = 0;
-		TweenLite.to(this.obj,0.5,{opacity:1});		
+		setTimeout(this.onShow.bind(this));	
 		
 		this.onResize(null);
 		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
@@ -987,6 +993,10 @@ class LightBox extends Div{
 		this.image.src = this.src;
 		this.addListener(MouseEvent.CLICK,this.shutDown,this);
 	};
+
+	onShow(){
+		this.opacity = 1;
+	}
 	
 	onLoad (e){
 		this.img = new Img();
@@ -1005,7 +1015,7 @@ class LightBox extends Div{
 			if(this.image.width > (Window.width - 100)){
 				scale = (Window.width - 100)/this.image.width; 
 			};
-			if(image.height*scale > (Window.height - 100)){
+			if(this.image.height*scale > (Window.height - 100)){
 				scale = (Window.height - 100)/this.image.height; 
 			};
 			this.img.width = this.image.width * scale;
@@ -1017,10 +1027,12 @@ class LightBox extends Div{
 	};
 	
 	shutDown (e){
-		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onShutDown.bind(this)});
+		this.opacity = 0;
+		this.addListener(TransitionEvent.COMPLETE,this.onShutDown,this);
 	};
 	
 	onShutDown (e){
+		this.removeListener(TransitionEvent.COMPLETE,this.onShutDown);
 		if(this.obj.parentNode){
 			this.obj.parentNode.removeChild(this.obj);
 		};

@@ -7,16 +7,19 @@ class View extends Section{
 	
 		this.container;
 	
-		this.opacity = 0;
-		TweenLite.to(this.obj,0.2,{opacity:1});
+		
 		if(admin.nav){
 			this.y = admin.nav.height;
 		};
 
-		//TODO refactor
-		setTimeout(this.onResize.bind(this),1);
+		setTimeout(this.onShow.bind(this));
 
 		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
+	};
+
+	onShow(e){
+		this.opacity = 1;
+		this.onResize(null);
 	};
 	
 	onResize (e){
@@ -45,10 +48,12 @@ class View extends Section{
 	};
 	
 	shutDown (e){
-		TweenLite.to(this.obj,0.2,{opacity:0,onComplete:this.onShutDown.bind(this)});
+		this.opacity = 0;
+		this.addListener(TransitionEvent.COMPLETE,this.onShutDown,this);
 	};
 	
 	onShutDown (e){
+		this.removeListener(TransitionEvent.COMPLETE,this.onShutDown);
 		if(this.obj.parentNode){
 			this.obj.parentNode.removeChild(this.obj);
 		};

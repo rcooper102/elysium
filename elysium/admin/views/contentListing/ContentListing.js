@@ -227,6 +227,7 @@ class ContentListingItem extends Div{
 			this.image.src = data.thumb+"?width=300&height=300";
 		}else{
 			this.thumb.text = '<i class="fa fa-file" aria-hthis.idden="true"></i>';	
+			this.thumb.opacity = 1;
 		};
 		
 	
@@ -334,8 +335,11 @@ class ContentListingItem extends Div{
 		img.x = this.thumb.width/2 - img.width/2;
 		img.y= this.thumb.height/2 - img.height/2;
 		
-		img.opacity = 0;
-		TweenLite.to(img.obj,0.5,{opacity:1});
+		setTimeout(this.showThumb.bind(this));
+	};
+
+	showThumb(){
+		this.thumb.opacity = 1;
 	};
 	
 	onHeader(e){

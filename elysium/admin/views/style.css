@@ -42,6 +42,7 @@ input,textarea{
 	max-width:200px;
 	opacity:0;
 	border-radius:5px;
+	transition: opacity 0.25s;
 }
 
 .StandardInput input{
@@ -150,6 +151,7 @@ a.Switch-active, a.Switch-active:hover{
 	display:block;
 	background:rgba(255,255,255,0.8);
 	z-index:800;
+	transition: opacity 0.25s;
 }
 
 .Modal .content{
@@ -232,6 +234,7 @@ a.Switch-active, a.Switch-active:hover{
 	background:rgba(255,255,255,0.8);
 	z-index:800;
 	cursor:pointer;
+	transition: opacity 0.25s;
 }
 
 .LightBox img{

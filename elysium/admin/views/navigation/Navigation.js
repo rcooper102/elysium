@@ -79,16 +79,18 @@ class Navigation extends Div{
 	}
 	
 	loggedOut(){
-		TweenLite.to(this.obj,0.5,{opacity:0,onComplete:this.onLoggedOut.bind(this)});
+		this.opacity = 0;
+		this.addListener(TransitionEvent.COMPLETE,this.onLoggedOut,this);
 	};
 	
 	onLoggedOut(){
+		this.removeListener(TransitionEvent.COMPLETE,this.onLoggedOut);
 		this.style.visibility = "hidden";
 	};
 	
 	loggedIn(){
 		this.obj.style.visibility = "visible";		
-		TweenLite.to(this.obj,0.5,{opacity:1});
+		this.opacity = 1;
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
 		ac.send({method:"User.isAdmin"});

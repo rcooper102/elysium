@@ -23,7 +23,6 @@ class Login extends View{
 		this.addChild(this.btn);
 		this.btn.text = "Login";
 		
-		//TODO Refactor
 		setTimeout(this.onLoad.bind(this),1);
 		
 		this.btn.addListener(MouseEvent.CLICK,this.onSubmit,this);
