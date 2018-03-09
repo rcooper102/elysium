@@ -13,7 +13,7 @@ class Navigation extends Div{
 	addLoading(){
 		this.loading ++;
 		if(this.loading > 0 && this.spinner){
-			this.spinner.opacity = 0.5;
+			this.spinner.opacity = 0.2;
 		};
 	};
 
