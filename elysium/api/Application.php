@@ -493,7 +493,7 @@ class Application{
 				return false;
 			}
 		}
-		$invalids = array("elysium","templates","downloads","images","robots.txt","json","rss","sitemap.xml","null");
+		$invalids = array("elysium","templates","downloads","images","robots.txt","json","rss","sitemap.xml","null","admin");
 
 		foreach($invalids as $key => $value){				
 			if(substr($params['slug'],0,strlen($value)) == $value){
