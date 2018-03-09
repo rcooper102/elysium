@@ -7,6 +7,21 @@ class Navigation extends Div{
 		this.buttons = {};
 		this._active = "";
 		this.opacity = 0;
+		this.loading = 0;
+	};
+
+	addLoading(){
+		this.loading ++;
+		if(this.loading > 0 && this.spinner){
+			this.spinner.opacity = 0.5;
+		};
+	};
+
+	removeLoading(){
+		this.loading --;
+		if(this.loading <= 0  && this.spinner){
+			this.spinner.opacity = 0;
+		};
 	};
 	
 	onLoad(e){
@@ -21,6 +36,8 @@ class Navigation extends Div{
 		
 		var logout = this.createButton("Logout","logout");
 		logout.addListener(MouseEvent.CLICK,this.onLogout,this);
+
+		this.spinner = this.createButton('<i class="fa fa-sync"></i>',"spinner");
 		
 		this.buttons['content'] = this.createButton("Content",null,"#!/content");
 		

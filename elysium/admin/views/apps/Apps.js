@@ -68,7 +68,7 @@ class AppsItem extends Anchor{
 		var header = new Header(2);
 		header.text = this.data.name;
 		if(subApp){
-			header.text = '<i class="fa fa-level-up"></i> '+header.text;	
+			header.text = '<i class="fas fa-level-down-alt"></i> '+header.text;	
 		};
 		if(this.data.sub == "1"){
 			header.text = '<em>'+header.text+' </em>';	

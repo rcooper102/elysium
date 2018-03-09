@@ -28,6 +28,22 @@
 }
 
 
+.Navigation .spinner{
+	float:right;	
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+.Navigation .spinner svg{
+	animation: navSpin 1s infinite linear;
+}
+
+@keyframes navSpin {
+     0%  {transform: rotate(0deg);}
+    100% {transform: rotate(360deg);}   
+}
+
+
 .NavigationDropDown{
 	display:block;
 	position:absolute;

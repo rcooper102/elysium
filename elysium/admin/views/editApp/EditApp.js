@@ -179,7 +179,7 @@ class EditApp extends View{
 	onDeleteConfirm(e){
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onDeleteComplete,this);
-		ac.send({method:"Application.this.deleteApp",id:this._id});
+		ac.send({method:"Application.deleteApp",id:this._id});
 		admin.addLoading();
 	};
 	

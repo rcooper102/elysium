@@ -80,10 +80,13 @@ class Admin extends Div{
 		Conductor.addListener(ConductorEvent.DEFAULT,this.onDefaultPage,this);
 		Conductor.addListener(ConductorEvent.LAUNCH,this.onPageChange,this);
 		Conductor.addListener(AjaxEvent.RETURN,this.onAjaxReturn,this);
-		Conductor.enable();        
+		Conductor.addListener(AjaxEvent.SEND,this.onAjaxSend,this);      
+		Conductor.enable(); 
+
     };
 	
 	onAjaxReturn(e){
+		this.nav.removeLoading();
 		if(e.data.errors && e.data.errors.indexOf("not_allowed") > -1){
 			e.ajax.delay();
 			while(this.loading > 0){
@@ -93,6 +96,10 @@ class Admin extends Div{
 			modal.text = "Looks like you don't have permission to do this. Please contact your administrator.";
 			modal.addButton("Ok");
 		};
+	};
+
+	onAjaxSend(e){
+		this.nav.addLoading();
 	};
 	
 	 onDefaultPage(e){

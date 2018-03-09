@@ -92,8 +92,8 @@ class EditUser extends View{
 		onDelConfirm (e){
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onDeleteComplete,this);
-			ac.send({method:"User.this.deleteUser",target:this._id});
-			admin.addLoading("this.deleting...");
+			ac.send({method:"User.deleteUser",target:this._id});
+			admin.addLoading("deleting...");
 		};
 		
 		onDeleteComplete (e){
@@ -139,7 +139,7 @@ class EditUser extends View{
 		onSaveComplete (e){
 			if(e.data.data == false){				
 				if(e.data.errors[0] == "DUPLICATE_ENTRY"){
-					this.username.error = "this.username has already been taken.";
+					this.username.error = "username has already been taken.";
 				}else if(e.data.errors[0] == "INVALID_USERNAME"){
 					this.username.error = "usernames can only contain letters and numbers.";
 				};

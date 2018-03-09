@@ -163,12 +163,12 @@
 	overflow:hidden;
 	opacity: 0;
 	transition: opacity 0.25s;
+	font-size:16px;
+	text-align:center;
 }
 
-.ContentListingItem .thumb i{
-	display:block;
-	color:rgba(0,0,0,0.2);
-	padding:22px;
+.ContentListingItem .thumb svg{
+	margin: 20px;
 }
 
 .ContentListingItem .thumb img{

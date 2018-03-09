@@ -261,7 +261,7 @@ class ContentListingItem extends Div{
 		
 		if(this.publish || !this.data.publish_date > 0){	
 			var edit = new Anchor();
-			edit.text = '<i class="fa fa-pencil"></i>';
+			edit.text = '<i class="fas fa-pencil-alt"></i>';
 			edit.href = "#!/editPage/"+this.app+"/"+this.data.id;
 			this.addChild(edit);
 		};
@@ -269,7 +269,7 @@ class ContentListingItem extends Div{
 		
 		if(this.publish && this.destinations.length > 0){
 			this.move = new Anchor();
-			this.move.text = '<i class="fa fa-folder-open-o"></i>';			
+			this.move.text = '<i class="far fa-folder-open"></i>';			
 			this.addChild(this.move);	
 			this.move.addListener(MouseEvent.CLICK,this.onMove,this);
 		};	
@@ -414,7 +414,7 @@ class ContentListingItem extends Div{
 	
 	onRemoveConfirm(e){
 		var ac = new Ajax(API);
-		ac.send({method:"Application.deletePage",app:this.app,page:data.this._id});
+		ac.send({method:"Application.deletePage",app:this.app,page:this.data.id});
 		this.dispatch(new Event(Event.CLEAR,this));
 	};
 	
