@@ -756,16 +756,10 @@ class StandardInput extends Div{
 			if(this._error && this._error !== ""){				
 				this.errorDisplay.opacity = 0.75;	
 			}else{
-			//	this.errorDisplay.opacity = 0;
+				this.errorDisplay.opacity = 0;
 			};
 			if(target){
 				this.errorDisplay.text = target;
-				/*if(this.buttons.length == 0){	
-					this.errorDisplay.x = this.input.width + this.input.coordinates.x - 10;
-				}else{
-					this.errorDisplay.x = this.buttons[this.buttons.length-1].width + this.buttons[this.buttons.length-1].coordinates.x - 10;
-				};
-				this.errorDisplay.y =  this.input.coordinates.y - this.input.coordinates.height/2 - this.errorDisplay.coordinates.height/2;*/	
 			};		
 		};
 	};
