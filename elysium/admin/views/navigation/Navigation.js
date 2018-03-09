@@ -87,8 +87,7 @@ class Navigation extends Div{
 		this.removeListener(TransitionEvent.COMPLETE,this.onLoggedOut,this);
 	};
 	
-	loggedIn(){
-		console.log("ding", this);	
+	loggedIn(){	
 		this.opacity = 1;
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onLoad,this);
