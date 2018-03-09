@@ -180,7 +180,7 @@ class NavigationDropDownButton extends Button{
 	
 	onResize(e){
 		this.container.x = this.coordinates.x;
-		this.container.y = this.coordinates.y + Window.scrollY + this.coordinates.height;	
+		this.container.y = this.coordinates.y + Window.scrollY + this.coordinates.height - 2;	
 	};
 	
 	set text(target){
