@@ -104,6 +104,13 @@
 	background:#2e8125;	
 }
 
+.EditPage .StandardInput .error{
+	margin-left:33px;
+	margin-top:-24px;
+	background:transparent;
+	color:#e84242;
+}
+
 .ImageUploader{
 	display:block;
 	overflow:hidden;	
