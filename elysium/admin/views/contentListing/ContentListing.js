@@ -158,7 +158,7 @@ class ContentListing extends View{
 		var newList = [];
 		var added = false;
 		for(var i = 0;i<this.items.length;i++){
-			if(Window.mouseY < (this.items[i].coordinates.y-this.scrollY)){
+			if(Window.mouseY < (this.items[i].coordinates.y)){
 				if(!added){
 					newList.push(e.target);
 					added = true;
