@@ -1,48 +1,48 @@
-function Installer(){ extend(View,this);
+class Installer extends View{
 
-	var self = this;
-	self.addClass("Installer");
-	
-	var fields = {
-		"Database Name":"DB_NAME",
-		"Database User":"DB_USER",
-		"Database Password":"DB_PASS",
-		"Database Host":"DB_HOST",
-		"Admin Username":"ADMIN_USER",
-		"Admin Password":"ADMIN_PASS",	
-	};
-	
-	var inputs = [];
-	var button;
-	
-	self.Installer = function(){
-		Body.addChild(self);
+	constructor(){
+		super();
+		this.addClass("Installer");
+		
+		this.fields = {
+			"Database Name":"DB_NAME",
+			"Database User":"DB_USER",
+			"Database Password":"DB_PASS",
+			"Database Host":"DB_HOST",
+			"Admin Username":"ADMIN_USER",
+			"Admin Password":"ADMIN_PASS",	
+		};
+		
+		this.inputs = [];
+		this.button;
+		
+		Body.addChild(this);
 		
 		var header = new Header(1);
-		self.add(header);
+		this.add(header);
 		header.text = "Elysium";
 		
 		var header = new Header(2);
-		self.add(header);
+		this.add(header);
 		header.text = "Installer";
 		
-		for(var i in fields){			
+		for(var i in this.fields){			
 			var input = new StandardInput();
 			input.text = i;
-			self.add(input);
-			inputs[fields[i]] = input;	
+			this.add(input);
+			this.inputs[this.fields[i]] = input;	
 		};
 		
-		button = new Button();
-		button.text = "Install";		
-		self.add(button);
+		this.button = new Button();
+		this.button.text = "Install";		
+		this.add(this.button);
 		
-		button.addListener(MouseEvent.CLICK,onClick);
+		this.button.addListener(MouseEvent.CLICK,this.onClick,this);
 	};
 	
-	var onClick = function(e){
-		for(var i in inputs){
-			if(inputs[i].value == ""){
+	onClick(e){
+		for(var i in this.inputs){
+			if(this.inputs[i].value == ""){
 				var modal = new Modal();
 				modal.text = "All fields are mandatory.";
 				modal.addButton("ok");	
@@ -51,15 +51,15 @@ function Installer(){ extend(View,this);
 		};
 		
 		var ajax = new Ajax("./");
-		ajax.addListener(AjaxEvent.COMPLETE,onComplete);
+		ajax.addListener(AjaxEvent.COMPLETE,this.onComplete,this);
 		var d = {};
-		for(var i in inputs){
-			d[i] = inputs[i].value;	
+		for(var i in this.inputs){
+			d[i] = this.inputs[i].value;	
 		};
 		ajax.send(d);
 	};
 	
-	var onComplete = function(e){
+	onComplete(e){
 		if(e.data.success == true){
 			window.location.href = "/admin";	
 		}else{
@@ -68,8 +68,4 @@ function Installer(){ extend(View,this);
 			modal.addButton("ok");	
 		};
 	};
-	
-	
-	
-	self.RESOLVE(Installer);
 };
