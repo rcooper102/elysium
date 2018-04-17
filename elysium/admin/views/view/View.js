@@ -9,7 +9,7 @@ class View extends Section{
 		this._showing = false;
 		this.showCount = 0;
 		
-		if(admin.nav){
+		if(admin && admin.nav){
 			this.y = admin.nav.height;
 		};
 
