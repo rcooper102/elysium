@@ -5,8 +5,7 @@
 		<meta charset="UTF-8">
 		<title>Elysium Installer</title>	
         
-		<script src="http://framework.terminalvelocity.ca/TerminalVelocityJS-4.1-min.js"></script>	
-       <script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.11.7/TweenMax.min.js"></script>		
+		<script src="http://osirisjs.net/osiris-1.0-min.js"></script>  	
         <script src="/elysium/admin/views/elements.js"></script>
         <script src="/elysium/admin/views/view/View.js"></script>
         <script src="/elysium/installer/Installer.js"></script>
@@ -45,10 +44,10 @@
 				window.location.href = "/";	
 			};
 		
-			Window.addListener(WindowEvent.LOAD,onLoad);
-			var installer;
+			Window.addListener(WindowEvent.LOAD,onLoad,this);
+			var admin;
 			function onLoad(e){
-				installer = new Installer();
+				admin = new Installer();
 			};
 		</script>		
 	</head>		

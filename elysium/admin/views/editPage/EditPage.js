@@ -1210,7 +1210,7 @@ class ImageGallery extends Div{
 		var added = false;
 		
 		for(var i = 0;i<this.items.length;i++){
-			if(Window.mouseY < (this.items[i].coordinates.y-this.parent.scrollY)){
+			if(Window.mouseY < (this.items[i].coordinates.y)){
 				if(!added){
 					newList.push(e.target);
 					added = true;
@@ -1305,7 +1305,7 @@ class ImageGalleryItem extends Div{
 			
 			var sequence = new Button();
 			sequence.addClass("sequence");
-			sequence.text = '<i class="fa fa-this.bars"></i>';
+			sequence.text = '<i class="fa fa-bars"></i>';
 			this.container.addChild(sequence);
 			this.container.obj.draggable = false;	
 			
@@ -1379,7 +1379,7 @@ class ImageGalleryItem extends Div{
 		img.x = this.thumb.width/2 - img.width/2;
 		img.y= this.thumb.height/2 - img.height/2;
 		
-		thumb.opacity = 1;
+		this.thumb.opacity = 1;
 		img.addListener(MouseEvent.CLICK,this.onThumb,this);
 	};
 	
