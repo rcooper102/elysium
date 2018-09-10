@@ -20,7 +20,13 @@ class Template{
 	public function getString(){	
 		return $this->content;	
 	}
-	
+
+	public static function preventOrphan($string) {
+		$str = explode(" ", $string);
+		$last = array_pop($str);
+		$ret = join(" ",$str);
+		return $ret."&nbsp".$last;
+	}
 }
 
 ?>

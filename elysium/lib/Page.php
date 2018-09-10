@@ -41,7 +41,7 @@ class Page extends BasePage{
 			$vars['keywords'] .= "<a href='/".$data['return'][0]['application']['slug']."?query=".$value."'>".$value."</a>";	
 		}
 		
-		$vars['title'] = htmlspecialchars($data['return'][0]['title'],ENT_QUOTES,'UTF-8');
+		$vars['title'] = Template::preventOrphan(htmlspecialchars($data['return'][0]['title'],ENT_QUOTES,'UTF-8'));
 		$vars['publish_date'] = date("M d, Y",intval($data['return'][0]['publish_date']));
 		$vars['id'] = $data['return'][0]['id'];
 		
@@ -61,5 +61,4 @@ class Page extends BasePage{
 		}	
 	}
 }
-
 ?>

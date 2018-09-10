@@ -79,14 +79,12 @@ class Listing extends BasePage{
 			
 			$vars['id'] = $node['id'];
 			$vars['slug'] = $node['slug'];
-			$vars['title'] = htmlspecialchars($node['title'],ENT_QUOTES,'UTF-8');
+			$vars['title'] = Template::preventOrphan(htmlspecialchars($node['title'],ENT_QUOTES,'UTF-8'));
 			$vars['publish_date'] = date("M d, Y",intval($node['publish_date']));			
 			
 			$item = new Template("templates/applications/".$data['return'][0]['templates']."/listing/listing_item.html",$vars);
 				$listing .= $item->getString();
-		}
-		
-		
+		}		
 		
 		$vars = array();
 		$vars['content'] = $listing;
