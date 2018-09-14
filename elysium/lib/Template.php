@@ -25,7 +25,10 @@ class Template{
 		$str = explode(" ", $string);
 		$last = array_pop($str);
 		$ret = join(" ",$str);
-		return $ret."&nbsp".$last;
+		if($ret !== ""){
+			return $ret."&nbsp".$last;
+		}
+		return $last;
 	}
 }
 
