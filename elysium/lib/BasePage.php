@@ -48,6 +48,10 @@ class BasePage{
 	public function getContent(){
 		return join("\n",$this->content);	
 	}
+
+	public function cleanTemplateVars($string){
+		return preg_replace('/{\[[^\]}]*\]}/', '', $string);
+	}
 	
 	public function construct(){
 		
@@ -69,7 +73,7 @@ class BasePage{
 			"js" => join("\n",$this->js),
 			"head" => join("\n",$this->head)
 		));		
-		echo $template->getString();
+		echo $this->cleanTemplateVars($template->getString());
 	}
 	
 }
