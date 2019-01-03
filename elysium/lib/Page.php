@@ -16,7 +16,6 @@ class Page extends BasePage{
 			}
 		}	
 		
-		
 		$vars = array();
 		foreach($data['return'][0]['data'] as $key => $value){	
 			$d = $value;	
@@ -25,10 +24,10 @@ class Page extends BasePage{
 				for($i = 0;$i<sizeof($value);$i++){
 					$temp = new Template("templates/applications/".$data['return'][0]['application']['templates']."/page/gallery_item.html",array("content"=>$value[$i]));
 					$d .= $temp ->getString();
-				}					
-			}		
-				
-			if($value != "" && file_exists("../templates/applications/".$data['return'][0]['application']['templates']."/page/".$key.".html")){			
+				}		
+			}
+
+			if($d != "" && $value != "" && file_exists("../templates/applications/".$data['return'][0]['application']['templates']."/page/".$key.".html")){			
 				$temp = new Template("templates/applications/".$data['return'][0]['application']['templates']."/page/".$key.".html",array("content"=>$d));
 				$vars[$key] = $temp->getString();
 			}else{				
