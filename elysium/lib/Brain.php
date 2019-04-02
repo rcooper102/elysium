@@ -53,6 +53,8 @@ class Brain{
 				$pages = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence'],$return['page_size']);
 				$return['listing'] = $pages['listing'];
 				$return['records'] = $pages['records'];
+				$return['page'] = $pages['page'];
+				$return['page_size'] = $pages['page_size'];
 			}
 			if(isset($_GET['query'])){
 				$return['query'] = $_GET['query'];	
@@ -153,7 +155,7 @@ class Brain{
 			$return[] = $temp;
 		}
 
-		return array("listing" => $return, "records" => $records);
+		return array("listing" => $return, "records" => $records, "page" => $page, "page_size" => $page_size);
 	}
 	
 	public static function compileURLList(){
