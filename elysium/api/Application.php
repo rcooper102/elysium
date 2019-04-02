@@ -361,7 +361,7 @@ class Application{
 				
 				$data = Database::query("SELECT * FROM applications WHERE id = '".$id."'");
 				$data = Database::compileArray($data);	
-				$config = json_decode($data['config'],true);
+				$config = json_decode($data[0]['config'],true);
 				$config['blurb_size'] = $params['blurb'];
 				
 				if(isset($params['fields'])){
