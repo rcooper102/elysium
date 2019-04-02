@@ -79,6 +79,7 @@ class Listing extends BasePage{
 			
 			$vars['id'] = $node['id'];
 			$vars['slug'] = $node['slug'];
+			$vars['total_records'] = $data['return'][0]['records'];
 			$vars['title'] = Template::preventOrphan(htmlspecialchars($node['title'],ENT_QUOTES,'UTF-8'));
 			$vars['publish_date'] = date("M d, Y",intval($node['publish_date']));			
 			
