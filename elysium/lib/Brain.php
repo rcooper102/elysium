@@ -19,6 +19,10 @@ class Brain{
 			$return['templates'] = $application[0]['templates'];
 			$return['title'] = $application[0]['title'];
 			$return['name'] = $application[0]['name'];
+
+			if(isset($return['config']['merge']) && is_array($return['config']['merge'])) {
+				$return['merge'] = $return['config']['merge'];
+			}
 			
 			if($application[0]['parent_app'] != 0){
 				$parent = Database::query("SELECT * FROM applications WHERE id = '".$application[0]['parent_app']."'");
@@ -27,21 +31,22 @@ class Brain{
 				$return['config'] = json_decode($parent[0]['config'],true);
 				$return['fields'] = json_decode($parent[0]['fields'],true);
 				$return['templates'] = $parent[0]['templates'];			
-			}			
+			}
 				
 			if($id == false || $presetResult != false){
 					
-				if(isset($return['config']['merge'])){					
-					$ids = $return['config']['merge'];
+				if(isset($return['merge'])){					
+					$ids = $return['merge'];
 				}else{
-					$ids = array($return['id']);
-				}				
+					$ids = array();
+				}	
+				array_push($ids, $return['id']);			
 				$blurb = 10000000;
 				if(isset($return['config']['blurb_size'])){
 					$blurb = $return['config']['blurb_size'];	
 				}
 						
-				$return['listing'] = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence']);	
+				$return['listing'] = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence']);
 			}
 			if(isset($_GET['query'])){
 				$return['query'] = $_GET['query'];	
@@ -72,8 +77,14 @@ class Brain{
 				if($defaultSequence == 0){
 					$seq = "ASC";	
 				}
+
+				$seqField = "SEQUENCE";
+				if($applications != false && sizeof($applications) > 1) {
+					$seqField = "publish_date";
+				}
 				
-				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY SEQUENCE ASC, ID ".$seq);
+				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY ".$seqField." ASC, ID ".$seq);
+
 			}else{		
 				$result = Database::query("SELECT * FROM pages WHERE slug = '".Database::encode($slug)."' LIMIT 1");
 			}
