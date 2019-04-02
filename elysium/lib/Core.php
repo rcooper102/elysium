@@ -67,7 +67,7 @@ class Core{
 		}else{		
 			$this->data['return'] = array(Brain::loadApplication($this->slug));
 			if(!$this->data['return'][0]){
-				$this->data['return'] = Brain::loadPages($this->slug);
+				$this->data['return'] = Brain::loadPages($this->slug)['listing'];
 				$this->data['type'] = "Page";				
 				foreach($this->data['return'][0]['application']['fields'] as $key => $value){					
 					if($value['type'] == "SubApp"){

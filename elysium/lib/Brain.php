@@ -23,6 +23,10 @@ class Brain{
 			if(isset($return['config']['merge']) && is_array($return['config']['merge'])) {
 				$return['merge'] = $return['config']['merge'];
 			}
+
+			if(isset($return['config']['page_size'])) {
+				$return['page_size'] = $return['config']['page_size'];
+			}
 			
 			if($application[0]['parent_app'] != 0){
 				$parent = Database::query("SELECT * FROM applications WHERE id = '".$application[0]['parent_app']."'");
@@ -46,7 +50,9 @@ class Brain{
 					$blurb = $return['config']['blurb_size'];	
 				}
 						
-				$return['listing'] = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence']);
+				$pages = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence'],$return['page_size']);
+				$return['listing'] = $pages['listing'];
+				$return['records'] = $pages['records'];
 			}
 			if(isset($_GET['query'])){
 				$return['query'] = $_GET['query'];	
@@ -57,7 +63,7 @@ class Brain{
 		}
 	}
 	
-	public static function loadPages($slug,$applications=false,$fields=false,$blurb=150,$presetResult=false,$defaultSequence=1){
+	public static function loadPages($slug,$applications=false,$fields=false,$blurb=150,$presetResult=false,$defaultSequence=1, $page_size = false){
 		if(!$presetResult){
 			if($applications){
 				$query = "";
@@ -82,8 +88,21 @@ class Brain{
 				if($applications != false && sizeof($applications) > 1) {
 					$seqField = "publish_date";
 				}
+
+				$limit = '';
+				if(isset($page_size) && $page_size !== null) {
+					$page = 1;
+					if(isset($_GET['page'])){
+						$page = mysql_escape_string($_GET['page']);
+					}
+					$limit = ' LIMIT '.$page_size.' OFFSET '. ($page_size-1) * $page;
+				}
+
+				$records = Database::query("SELECT id FROM pages WHERE published = 1 AND (".$apps.") ".$query);
+				$records = Database::compileArray($records);
+				$records = sizeof($records);
 				
-				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY ".$seqField." ASC, ID ".$seq);
+				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY ".$seqField." ASC, ID ".$seq.$limit);
 
 			}else{		
 				$result = Database::query("SELECT * FROM pages WHERE slug = '".Database::encode($slug)."' LIMIT 1");
@@ -133,7 +152,8 @@ class Brain{
 			
 			$return[] = $temp;
 		}
-		return $return;
+
+		return array("listing" => $return, "records" => $records);
 	}
 	
 	public static function compileURLList(){
