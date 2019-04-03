@@ -52,9 +52,11 @@ class Brain{
 						
 				$pages = Brain::loadPages($slug,$ids,$return['fields'],$blurb,$presetResult,$application[0]['default_sequence'],$return['page_size']);
 				$return['listing'] = $pages['listing'];
-				$return['records'] = $pages['records'];
-				$return['page'] = $pages['page'];
-				$return['page_size'] = $pages['page_size'];
+				$return['records'] = array(
+					"count" => $pages['records'],
+					"page" => $pages['page'],
+					"page_size" => $pages['page_size']
+				);
 			}
 			if(isset($_GET['query'])){
 				$return['query'] = $_GET['query'];	

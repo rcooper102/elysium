@@ -77,11 +77,9 @@ class Listing extends BasePage{
 				
 			}
 			
+
 			$vars['id'] = $node['id'];
 			$vars['slug'] = $node['slug'];
-			$vars['total_records'] = $data['return'][0]['records'];
-			$vars['page_size'] = $data['return'][0]['page_size'];
-			$vars['current_page'] = $data['return'][0]['page'];
 			$vars['title'] = Template::preventOrphan(htmlspecialchars($node['title'],ENT_QUOTES,'UTF-8'));
 			$vars['publish_date'] = date("M d, Y",intval($node['publish_date']));			
 			
@@ -96,6 +94,9 @@ class Listing extends BasePage{
 			$vars['query_url'] = urlencode(strip_tags($_GET['query']));
 		}
 		$vars['title'] = htmlspecialchars($data['return'][0]['title'],ENT_QUOTES,'UTF-8');
+		$vars['record_count'] = $data['return'][0]['records']['count'];
+		$vars['page_size'] = $data['return'][0]['records']['page_size'];
+		$vars['current_page'] = $data['return'][0]['records']['page'];
 		
 		$content = new Template("templates/applications/".$data['return'][0]['templates']."/listing/listing.html",$vars);
 		$this->addContent($content->getString());	
