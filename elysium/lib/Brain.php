@@ -87,8 +87,10 @@ class Brain{
 				}
 
 				$seqField = "SEQUENCE";
+				$seqFieldOrder = "ASC";
 				if($applications != false && sizeof($applications) > 1) {
 					$seqField = "publish_date";
+					$seqFieldOrder = "DESC";
 				}
 
 				$limit = '';
@@ -104,7 +106,7 @@ class Brain{
 				$records = Database::compileArray($records);
 				$records = sizeof($records);
 				
-				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY ".$seqField." ASC, ID ".$seq.$limit);
+				$result = Database::query("SELECT * FROM pages WHERE published = 1 AND (".$apps.") ".$query." ORDER BY ".$seqField." ".$seqFieldOrder.", ID ".$seq.$limit);
 
 			}else{		
 				$result = Database::query("SELECT * FROM pages WHERE slug = '".Database::encode($slug)."' LIMIT 1");
