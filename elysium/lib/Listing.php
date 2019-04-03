@@ -103,10 +103,10 @@ class Listing extends BasePage{
 		if(file_exists("../templates/applications/".$data['return'][0]['templates']."/listing/head.html")){
 			$headVars = array();
 			foreach($vars as $name => $value){
-				$headVars[$name] = strip_tags($value);
-				$headVars[$name."_blurb"] = $headVars[$name];
+				$headVars[$name] = htmlspecialchars(strip_tags($value));
+				$headVars[$name."_blurb"] = htmlspecialchars($headVars[$name]);
 				if(sizeof($headVars[$name."_blurb"]) > 160){
-					$headVars[$name."_blurb"] = substr($headVars[$name."_blurb"],0,160)."...";	
+					$headVars[$name."_blurb"] = htmlspecialchars(substr($headVars[$name."_blurb"],0,160)."...");	
 				}
 			}
 			$head = new Template("templates/applications/".$data['return'][0]['templates']."/listing/head.html",$headVars);
