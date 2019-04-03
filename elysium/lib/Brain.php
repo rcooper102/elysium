@@ -90,7 +90,7 @@ class Brain{
 				$seqFieldOrder = "ASC";
 				if($applications != false && sizeof($applications) > 1) {
 					$seqField = "publish_date";
-					$seqFieldOrder = "DESC";
+					$seqFieldOrder = $seq;
 				}
 
 				$limit = '';
