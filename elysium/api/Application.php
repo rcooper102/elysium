@@ -588,7 +588,7 @@ class Application{
 					}
 					
 					if(!isset($pid)){
-						if(isset($params['published'])){						
+						if(isset($params['published']) && $params['published'] != $page['published']){						
 							self::setPublished(array("page"=>$params['id'],"app"=>$params['app'],"target"=>$params['published']));
 						}
 					}
