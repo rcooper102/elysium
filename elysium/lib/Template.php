@@ -20,7 +20,7 @@ class Template{
 		}	
 		
 		$template = preg_replace('/src="([\w\W]+?)gif\?width=211([\w\W]+?) \/>/',"src=\"$1gif\" />",$template);
-		$template = preg_replace('/src="([\w\W]+?)\?width=211([\w\W]+?) \/>/',"src=\"$1\" />",$template);
+		$template = preg_replace('/src="([\w\W]+?)\?width=211([\w\W]+?) \/>/',"src=\"$1?width=2000&height=2000\" />",$template);
 		
 		$this->content = $template;
 	}
