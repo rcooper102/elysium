@@ -8,7 +8,15 @@ class Template{
 		$file = "../".$file;	
 		$template = file_get_contents($file, FILE_USE_INCLUDE_PATH);		
 		foreach($variables as $key => $value){
-			$template = str_replace("{[".$key."]}",$value,$template);	
+			$template = str_replace("{[".$key."]}",$value,$template);
+			$matches = array();
+			$reg = '/\{\['.$key.'\[([^&]*?)-([^&]*?)\]\]\}/';	
+			
+			$result = preg_match_all($reg, $template, $matches);
+			for($i = 0;$i<sizeof($matches[0]);$i++) {
+				$val = str_replace("/images/uploads/","/images/uploads/".$matches[1][$i]."-".$matches[2][$i]."/",$value);
+				$template = str_replace($matches[0][$i],$val,$template);
+			}
 		}	
 		
 		$template = preg_replace('/src="([\w\W]+?)gif\?width=211([\w\W]+?) \/>/',"src=\"$1gif\" />",$template);
