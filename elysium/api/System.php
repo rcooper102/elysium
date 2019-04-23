@@ -30,6 +30,8 @@ class System{
 			if($user->isAdmin(array())){
 				Database::query("UPDATE config SET value = '".$params['site_title']."' WHERE setting = 'site_title'");
 				Database::query("UPDATE config SET value = '".$params['site_description']."' WHERE setting = 'site_description'");
+				Database::query("UPDATE config SET value = '".$params['cloudflare']."' WHERE setting = 'cloudflare'");
+				Database::query("UPDATE config SET value = '".$params['cloudflare_email']."' WHERE setting = 'cloudflare_email'");
 				return true;
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	

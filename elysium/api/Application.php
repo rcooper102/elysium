@@ -197,12 +197,14 @@ class Application{
 			$data = $params['pages'];	
 			for($i = 0;$i<sizeof($data);$i ++){
 				Database::query("UPDATE pages SET sequence = ".($i+1)." WHERE application = ".intval($params['app'])." AND id = ".intval($data[$i]));
-			}	
+			}
+
+			self::clearCloudFlare();
 			return true;
 		}else{
 			JAPI::error(E_NOT_ALLOWED);	
 		}		
-	}
+	}	
 	
 	private function solidifySequence($params){
 		$listing = self::getListing(array("target"=>$params['target']));
@@ -225,6 +227,7 @@ class Application{
 				}
 							
 				Database::query("UPDATE pages SET publish_date = ".$time.", published = ".intval($params['target'])." WHERE application = ".intval($params['app'])." AND id = ".intval($params['page']));			
+				self::clearCloudFlare();
 				self::setPageUpdated(array("target"=>$params['page']));
 				return true;
 			}else{
@@ -237,6 +240,7 @@ class Application{
 		if(JAPI::requiredParams(array("page","app"))){
 			if(self::canPublishApp(array("target"=>$params['app']))){
 				Database::query("DELETE FROM pages WHERE id = ".intval($params['page'])." AND application = ".intval($params['app']));
+				self::clearCloudFlare();
 				return true;
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	
@@ -640,7 +644,11 @@ class Application{
 					keywords = '[]'				
 					WHERE id = ".intval($params['id'])." AND application = ".intval($params['app']));	
 					
-					
+					if($parent != "") {
+						$slug = self::getPage(array("target"=>$params['parent']))['slug'];
+					}
+
+					self::clearCloudFlare(array('slug' => $slug));
 									
 					if(isset($pid)){
 						return $pid;
@@ -695,7 +703,7 @@ class Application{
 								
 					WHERE id = ".intval($data[0]['pid']));	
 				
-				
+				self::clearCloudFlare();
 			
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	
@@ -717,7 +725,8 @@ class Application{
 					Database::query("UPDATE pages SET					
 					application = '".intval($params['destination'])."',
 					sequence = 0			
-					WHERE id = ".intval($params['id']));					
+					WHERE id = ".intval($params['id']));
+					self::clearCloudFlare();					
 					return intval($params['id']);
 				
 								
@@ -727,6 +736,77 @@ class Application{
 		}else{
 			JAPI::error(E_NOT_LOGGED_IN);	
 		}
+	}
+
+	public function clearCloudFlare($params){
+		$auth = self::getCloudFlareAuth();
+		if(!$auth) {
+			return false;
+		}
+
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL,"https://api.cloudflare.com/client/v4/zones/".self::getCloudFlareZoneId()."/purge_cache");
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_POST, 1);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+			'Content-Type: application/json',
+		    'X-Auth-Email: '.$auth['email'],
+		    'X-Auth-Key: '.$auth['key']
+		));
+
+		if(isset($params) && isset($params['slug'])) {
+			$url = $_SERVER['HTTP_X_FORWARDED_PROTO'] . "://" . $_SERVER['HTTP_HOST'];
+			$slug = explode("/",$params['slug']);
+			$list = array();
+			for($i = 0; $i < sizeof($slug); $i++){
+				if($slug[$i] !== ""){
+					$url .= "/" . $slug[$i];
+				}
+				array_push($list, $url);
+			}
+			curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(array('files' => $list)));
+		} else {
+			curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(array('purge_everything' => true)));
+		}
+		$server_output = json_decode(curl_exec($ch),true);
+		curl_close ($ch);
+		return $server_output;
+	}
+
+	private function getCloudFlareAuth(){
+		$data = Database::query("SELECT * FROM config WHERE setting = 'cloudflare'");
+		$data = Database::compileArray($data);
+		$key = $data[0]['value'];
+		$data = Database::query("SELECT * FROM config WHERE setting = 'cloudflare_email'");
+		$data = Database::compileArray($data);
+		$email = $data[0]['value'];
+		if($key == "" || $email == "") {
+			return false;
+		}
+		return array( 'email' => $email, 'key' => $key);
+	}
+
+	private function getCloudFlareZoneId(){
+		$auth = self::getCloudFlareAuth();
+
+		$ch = curl_init();
+		curl_setopt($ch, CURLOPT_URL,"https://api.cloudflare.com/client/v4/zones");
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+		    'X-Auth-Email: '.$auth['email'],
+		    'X-Auth-Key: '.$auth['key']
+		));
+		$server_output = json_decode(curl_exec($ch),true);
+		curl_close ($ch);
+
+		if($server_output['success'] == 1) {
+			for($i = 0; $i< sizeof($server_output['result']);$i++){
+			if($server_output['result'][$i]['name'] ==  $_SERVER['HTTP_HOST']){
+					return $server_output['result'][$i]['id'];
+				}
+			}
+		}
+		return false;
 	}
 	
 }

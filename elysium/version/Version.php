@@ -11,7 +11,7 @@ final class Version{
 		$prev = self::blockVersion("0.1",8,"ALPHA",$prev);
 		$prev = self::blockVersion("0.2",2,"ALPHA",$prev);
 		$prev = self::blockVersion("1.0",0,"BETA",$prev);
-		$prev = self::blockVersion("1.1",5,"BETA",$prev);
+		$prev = self::blockVersion("1.1",7,"BETA",$prev);
 	}
 	
 	public static function getVersion(){		
