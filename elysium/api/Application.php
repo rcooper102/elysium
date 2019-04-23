@@ -190,8 +190,10 @@ class Application{
 		return $return;
 	}
 		
-	public function setSequence($params){		
-		if(self::canEditApp(array("target"=>$params['app']))){				
+	public function setSequence($params){	
+		$data = Database::query("SELECT parent FROM pages WHERE id = '".$params['pages'][0]."' LIMIT 1");
+		$parent = Database::compileArray($data);
+		if(self::canEditApp(array("target"=>$params['app'])) || self::canEditApp(array("target"=>$parent))){				
 			$data = $params['pages'];	
 			for($i = 0;$i<sizeof($data);$i ++){
 				Database::query("UPDATE pages SET sequence = ".($i+1)." WHERE application = ".intval($params['app'])." AND id = ".intval($data[$i]));

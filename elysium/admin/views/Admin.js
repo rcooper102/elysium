@@ -42,7 +42,7 @@ class Admin extends Div{
 	 	var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onCheckLogin,this);
 		ac.addListener(AjaxEvent.COMPLETE,this.onBegin,this);				
-		ac.send({method:"User.isthis.loggedIn"});
+		ac.send({method:"User.isLoggedIn"});
 	 };
 	 
 	 onLogout(e){
@@ -58,7 +58,7 @@ class Admin extends Div{
 			this.pulseCount = 0;
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onCheckLogin,this);
-			ac.send({method:"User.isthis.loggedIn"});
+			ac.send({method:"User.isLoggedIn"});
 		};
 	 };
 	 
