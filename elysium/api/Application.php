@@ -139,10 +139,29 @@ class Application{
 				"published"=>intval($data[0]['published']),
 				"application"=>intval($data[0]['application']),
 				"keywords"=>json_decode($data[0]['keywords'],true),
-				"sequence"=>intval($data[0]['sequence'])
+				"sequence"=>intval($data[0]['sequence']),
+				"parent"=>intval($data[0]['parent']),
 			);			
 			return $return;
 		 
+	}
+
+	public function getPageSlug($params){
+		$slug = "";
+		$target = $params['target'];
+		$count = 0;
+		while($slug == "") {
+		 	$data = self::getPage(array('target' => $target));
+		 	if($data['parent'] === 0) {
+		 		$slug = $data['slug'];
+		 	}
+		 	$target = $data['parent'];
+		 	$count ++;
+		 	if($count > 100) {
+		 		break;
+		 	}
+		}
+		return $slug;
 	}
 	
 	public function getParentApps($params){
@@ -197,9 +216,10 @@ class Application{
 			$data = $params['pages'];	
 			for($i = 0;$i<sizeof($data);$i ++){
 				Database::query("UPDATE pages SET sequence = ".($i+1)." WHERE application = ".intval($params['app'])." AND id = ".intval($data[$i]));
+				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($data[$i]) ) )));
 			}
 
-			self::clearCloudFlare();
+			
 			return true;
 		}else{
 			JAPI::error(E_NOT_ALLOWED);	
@@ -227,7 +247,7 @@ class Application{
 				}
 							
 				Database::query("UPDATE pages SET publish_date = ".$time.", published = ".intval($params['target'])." WHERE application = ".intval($params['app'])." AND id = ".intval($params['page']));			
-				self::clearCloudFlare();
+				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($params['page']) ) )));
 				self::setPageUpdated(array("target"=>$params['page']));
 				return true;
 			}else{
@@ -239,8 +259,8 @@ class Application{
 	public function deletePage($params){
 		if(JAPI::requiredParams(array("page","app"))){
 			if(self::canPublishApp(array("target"=>$params['app']))){
+				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => $params['page'] ) )));
 				Database::query("DELETE FROM pages WHERE id = ".intval($params['page'])." AND application = ".intval($params['app']));
-				self::clearCloudFlare();
 				return true;
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	
@@ -703,7 +723,7 @@ class Application{
 								
 					WHERE id = ".intval($data[0]['pid']));	
 				
-				self::clearCloudFlare();
+				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($data[0]['pid']) ) )));
 			
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	
@@ -726,7 +746,7 @@ class Application{
 					application = '".intval($params['destination'])."',
 					sequence = 0			
 					WHERE id = ".intval($params['id']));
-					self::clearCloudFlare();					
+					self::clearCloudFlare();		
 					return intval($params['id']);
 				
 								
