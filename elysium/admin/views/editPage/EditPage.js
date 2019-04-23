@@ -486,8 +486,8 @@ class SubAppField extends Div{
 	onSequenceChange (e){
 		var newList = [];
 		var added = false;
-		for(var i = 0;i<this.items.length;i++){			
-			if(Window.mouseY < (this.items[i].coordinates.y-this.parent.scrollY)){
+		for(var i = 0;i<this.items.length;i++){	
+			if((Window.mouseY + this.parent.scrollY) < (this.items[i].coordinates.y + this.parent.scrollY)){
 				if(!added){
 					newList.push(e.target);
 					added = true;
