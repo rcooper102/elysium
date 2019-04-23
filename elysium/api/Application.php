@@ -765,7 +765,7 @@ class Application{
 		}
 
 		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL,"https://api.cloudflare.com/client/v4/zones/".self::getCloudFlareZoneId()."/purge_cache");
+		curl_setopt($ch, CURLOPT_URL,"https://api.cloudflare.com/client/v4/zones/".self::getCloudFlareZoneId($auth)."/purge_cache");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		curl_setopt($ch, CURLOPT_POST, 1);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, array(
@@ -806,8 +806,7 @@ class Application{
 		return array( 'email' => $email, 'key' => $key);
 	}
 
-	private function getCloudFlareZoneId(){
-		$auth = self::getCloudFlareAuth();
+	private function getCloudFlareZoneId($auth){
 
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_URL,"https://api.cloudflare.com/client/v4/zones");
