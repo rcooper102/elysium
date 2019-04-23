@@ -263,7 +263,7 @@ class Admin extends Div{
 	};
 	
 	addLoading (text){
-		let loadingText = ["Tinkering...","Taking a nap...","Clearing dust bunnies...","Queueing tumbleweed...","Collecting lint...","Smelling flowers...","Stoking the fire...",'<i class="fa fa-hand-spock-o"></i>'];
+		let loadingText = ["Tinkering...","Taking a nap...","Clearing dust bunnies...","Queueing tumbleweed...","Collecting lint...","Smelling flowers...","Stoking the fire..."];
 	
 		this.loading ++;
 		if(!this.loadingModal){
