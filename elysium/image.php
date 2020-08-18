@@ -1,4 +1,6 @@
 <?php
+ini_set('display_errors', 0);
+error_reporting(0);
 ini_set('memory_limit','200M');
 require_once("lib/Utils.php");
 Utils::import("elysium.lib.Config");
@@ -19,9 +21,9 @@ scaleImageFileToBlob("../".$_GET['target'],$_GET['width'],$_GET['height']);
 function scaleImageFileToBlob($file,$max_width,$max_height) {	
 	
 	$query = "SELECT * FROM media_cache WHERE url = '".$file."' AND width = '".$max_width."' AND height = '".$max_height."' LIMIT 1";
-	$result = mysql_query($query) or die(mysql_error);
+	$result = Database::query($query);
 	
-	while ($row = mysql_fetch_array($result)){
+	while($row = $result->fetch_array(MYSQLI_BOTH)) {
 		$found = true;		
 		
 		if($row['type'] == "jpg"){
@@ -88,10 +90,10 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 		}
 	
 		$query = "INSERT INTO media_cache (url,width,height,type) VALUES ('".$file."','".$max_width."','".$max_height."','".$fileType."')";
-		mysql_query($query) or die (mysql_error());		
+		Database::query($query);		
 		
 		$fileLoc = "../images/cache/";
-		$fileId = mysql_insert_id();
+		$fileId = Database::insertId();
 		
 		switch ($image_type){
 			case 1: imagegif($tmp,$fileLoc.$fileId.".gif"); header('Content-Type: image/gif');	 break;

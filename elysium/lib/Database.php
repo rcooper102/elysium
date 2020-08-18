@@ -47,6 +47,10 @@ final class Database{
 		}		
 		return $data;	
 	}
+
+	public static function insertId() {
+		return  mysqli_insert_id(self::$connection);
+	}
 }
 
 
