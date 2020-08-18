@@ -4,7 +4,7 @@ class Template{
 
 	protected $content = "";
 
-	public function Template($file,$variables){	
+	public function __construct($file,$variables){	
 		$file = "../".$file;	
 		$template = file_get_contents($file, FILE_USE_INCLUDE_PATH);		
 		foreach($variables as $key => $value){

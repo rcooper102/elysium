@@ -2,8 +2,8 @@
 
 class Page extends BasePage{	
 	
-	public function Page($data){	
-		parent::BasePage($data);
+	public function __construct($data){	
+		parent::__construct($data);
 		$galleries = array();
 		
 		foreach($data['return'][0]['application']['fields'] as $key => $value){				

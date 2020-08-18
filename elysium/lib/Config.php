@@ -4,7 +4,7 @@ class Config{
 
 	private $rawData = "";
 
-	public function Config(){
+	public function __construct(){
 		self::checkDefaults();			
 		$this->rawData = json_decode(file_get_contents("../config.json", FILE_USE_INCLUDE_PATH));	
 		foreach($this->rawData as $key => $value){

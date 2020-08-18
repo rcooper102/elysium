@@ -20,11 +20,8 @@ final class Version{
 	
 	private static function getDatabaseVersion(){			
 		if(self::checkForTable('config')) {	
-			$result = Database::query('SELECT * FROM config WHERE setting="version"');			
-			while ($row = mysql_fetch_array($result)){
-				$version = $row['value'];
-			}			
-			return $version;			
+			$result = Database::compileArray(Database::query('SELECT * FROM config WHERE setting="version"'));			
+			return $result[0]['value'];			
 		}else{
 			$query = "
 			CREATE TABLE config(
@@ -46,18 +43,16 @@ final class Version{
 		return $target;
 	}	
 	
-	private static function checkForTable($tablename, $db = false) {		
-		if(!$db) {
-			$res = Database::query("SELECT DATABASE()");
-			$db = mysql_result($res, 0);
-		}	
-		$res = Database::query("
-			SELECT COUNT(*) AS count 
-			FROM information_schema.tables 
-			WHERE table_schema = '$db' 
-			AND table_name = '$tablename'
-		");	
-		return mysql_result($res, 0) == 1;	
+	private static function checkForTable($tablename, $db = false) {
+	
+		$result = Database::query("
+			SELECT EXISTS(
+			       SELECT * FROM information_schema.tables 
+			       WHERE table_name = '$tablename'
+			);
+		");
+	
+		return $result->fetch_array(MYSQLI_BOTH)[0];	
 	}
 	
 	private static function upgradeVersion($current,$previous,$target,$folder){		

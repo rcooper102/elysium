@@ -2,7 +2,7 @@
 
 class RSS{	
 	
-	public function RSS($data){	
+	public function __construct($data){	
 	
 		$content = "";		
 		

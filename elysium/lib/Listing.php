@@ -2,8 +2,8 @@
 
 class Listing extends BasePage{	
 	
-	public function Listing($data){	
-		parent::BasePage($data);	;
+	public function __construct($data){	
+		parent::__construct($data);
 				
 		$galleries = array();
 		$calendars = array();

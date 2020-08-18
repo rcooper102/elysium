@@ -2,7 +2,7 @@
 
 class NotFound extends BasePage{	
 	
-	public function NotFound(){	
+	public function __construct(){	
 		header("HTTP/1.0 404 Not Found");
 		parent::BasePage(array("title"=>"Not Found"));
 		

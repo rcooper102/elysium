@@ -19,7 +19,7 @@ class Core{
     private $json = false;
 	private $rss = false;
     
-	public function Core(){
+	public function __construct(){
 		date_default_timezone_set('America/Vancouver');
         $this->slug = $_GET['url'];
         

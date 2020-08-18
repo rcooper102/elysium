@@ -11,7 +11,7 @@ class BasePage{
 	protected $title = "";
 	protected $head = array();
 
-	public function BasePage($data=false){
+	public function __construct($data=false){
 		if($data){
 			$this->setTitle($data['return'][0]['title']);
 		}

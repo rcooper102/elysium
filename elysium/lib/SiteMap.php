@@ -2,7 +2,7 @@
 
 class SiteMap{	
 	
-	public function SiteMap($data){	
+	public function __construct($data){	
 		$content = "";		
 		
 		foreach($data as $key => $value){

@@ -5,7 +5,7 @@ class SubApp{
 	protected $content = "";
 	protected $data;
 	
-	public function SubApp($parent,$app){
+	public function __construct($parent,$app){
 		$this->data = Brain::getSubAppPages($app,$parent);		
 		$this->data = SubApp::iterateSubApps($this->data);		
 		$listing = new Listing($this->data);
