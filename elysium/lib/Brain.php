@@ -72,7 +72,7 @@ class Brain{
 			if($applications){
 				$query = "";
 				if(isset($_GET['query'])){
-					$query = "AND MATCH (title,slug,data,keywords) AGAINST ('".mysql_escape_string($_GET['query'])."' in boolean mode)";
+					$query = "AND MATCH (title,slug,data,keywords) AGAINST ('".Database::encode($_GET['query'])."' in boolean mode)";
 				}
 				
 				$apps = "";
