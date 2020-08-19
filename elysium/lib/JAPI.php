@@ -64,7 +64,7 @@ class JAPI{
 	public static $header = true;
 	private static $config = array();
 		
-	public function JAPI($classes,$config=array()){
+	public function __construct($classes,$config=array()){
 		self::$config = $config;
 		foreach($classes as $key => $value){
 			self::$classes[$value] = true;
@@ -80,19 +80,19 @@ class JAPI{
 		}
 		
 		if(isset(self::$params)){
-			
+
 			if($type[0] != "application/json"){	
 				foreach(self::$params as $key => $value){
 					self::$params[$key] = self::cleanData($value);						
 				}
 			}
 			
-			$method = explode(".",self::$params['method']);			
+			$method = explode(".",self::$params['method']);		
 			
 			if(method_exists($method[0],$method[1])){
 				if(self::$classes[$method[0]]){
 					$object = new $method[0]();
-					$return = $object->$method[1](self::$params);
+					$return = $object->{$method[1]}(self::$params);
 				}else{
 					self::error("Permission Denied: ".$method[0]);
 				}
@@ -151,7 +151,7 @@ class JAPI{
 			array(chr(145), chr(146), chr(147), chr(148), chr(150), chr(151), chr(133)),
 			array("'", "'", '"', '"', '-', '--', '...'),
 			$string);	
-		return mysqli_escape_string($string);
+		return Database::encode($string);
 	}
 }
 

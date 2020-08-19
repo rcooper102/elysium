@@ -377,7 +377,7 @@ class Application{
 				}
 				if($params['id'] == ""){
 					Database::query("INSERT INTO applications (slug,config,fields,templates,title,name) VALUES ('','{}','','','','')");
-					$id = mysql_insert_id();	
+					$id = Database::insertId();	
 				}else{
 					$id = $params['id'];	
 					
@@ -610,7 +610,7 @@ class Application{
 						}
 						
 						Database::query("INSERT INTO ".$table." (slug,data,title,publish_date,last_update,published,keywords,application,sequence) VALUES ('','','',0,0,0,'',".$params['app'].",".$seq.")");
-						$params['id'] = mysql_insert_id();	
+						$params['id'] = Database::insertId();	
 					}
 					
 					if(!isset($pid)){
@@ -655,7 +655,7 @@ class Application{
 					Database::query("UPDATE ".$table." SET					
 					slug = '".$slug."',
 					data = '".JAPI::cleanData(json_encode($params['fields']))."',
-					title = '".mysql_escape_string($params['title'])."',
+					title = '".Database::encode($params['title'])."',
 					last_update = '".time()."',					
 					".$parent."	
 					".$pidq."
@@ -718,8 +718,8 @@ class Application{
 				$data = Database::compileArray($data);
 				
 				Database::query("UPDATE pages SET	
-					data = '".mysql_escape_string($data[0]['data'])."',
-					title = '".mysql_escape_string($data[0]['title'])."'
+					data = '".Database::encode($data[0]['data'])."',
+					title = '".Database::encode($data[0]['title'])."'
 								
 					WHERE id = ".intval($data[0]['pid']));	
 				
