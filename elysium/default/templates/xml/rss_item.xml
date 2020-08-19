@@ -1,7 +1,12 @@
 <item>
 	 <title><![CDATA[{[title]}]]></title>
+	 <image>
+	 	<title><![CDATA[{[title]}]]></title>
+	 	<url><![CDATA[{[rss-image]}]]></url>
+	 	<link>{[url]}</link>
+	 </image>
 	 <link>{[url]}</link>
 	 <description><![CDATA[{[description]}]]></description>
 	 <pubDate>{[date]}</pubDate>
 	 <guid isPermaLink="{[ispermalink]}">{[guid]}</guid>
-  </item>
+</item>
