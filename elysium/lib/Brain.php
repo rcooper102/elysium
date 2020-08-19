@@ -72,7 +72,31 @@ class Brain{
 			if($applications){
 				$query = "";
 				if(isset($_GET['query'])){
-					$query = "AND MATCH (title,slug,data,keywords) AGAINST ('".Database::encode($_GET['query'])."*' in boolean mode)";
+					$match = 'tsdk';
+					if(isset($_GET['match'])) {
+						$match = $_GET['match'];
+					}
+
+					$matches = array(
+						"t" => "title",
+						"s" => "slug",
+						"d" => "data",
+						"k" => "keywords"
+					);
+
+					$match = str_split($match);
+					$matchStrategy = array();
+					for($i = 0; $i < sizeof($match); $i ++) {
+						if($matches[$match[$i]]) {
+							array_push($matchStrategy,$matches[$match[$i]]);
+						}
+					}
+
+					$matchStrategy = join(",", $matchStrategy);
+
+					if($matchStrategy != "") {
+						$query = "AND MATCH (".$matchStrategy.") AGAINST ('".Database::encode($_GET['query'])."*' in boolean mode)";
+					}
 				}
 				
 				$apps = "";
