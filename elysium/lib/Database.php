@@ -17,7 +17,7 @@ final class Database{
 		self::$password = DB_PASSWORD;
 		
 		self::$connection = mysqli_connect(self::$host,self::$user,self::$password) or die(mysqli_error(self::$connection));
-		mysqli_select_db(self::$connection, self::$database) or die(mysql_error(self::$connection));	
+		mysqli_select_db(self::$connection, self::$database) or die(mysqli_error(self::$connection));	
 
 		return self::$connection;	
 	}

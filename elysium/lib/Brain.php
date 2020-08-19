@@ -123,7 +123,7 @@ class Brain{
 				if(isset($page_size) && $page_size !== null) {
 					$page = 1;
 					if(isset($_GET['page'])){
-						$page = mysql_escape_string($_GET['page']);
+						$page = Database::encode($_GET['page']);
 					}
 					$limit = ' LIMIT '.$page_size.' OFFSET '. ($page_size-1) * ($page-1);
 				}

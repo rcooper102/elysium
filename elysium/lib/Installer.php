@@ -5,7 +5,7 @@ Utils::import("elysium.api.User");
 
 class Installer{
 
-	
+	public static $connection;
 
 	public function Installer(){
 		$type = explode(";",$_SERVER["CONTENT_TYPE"]);
@@ -20,8 +20,8 @@ class Installer{
 				"DB_PASSWORD"=>trim($params['DB_PASS']),
 				"DB_HOST"=>trim($params['DB_HOST'])	
 			);			
-			mysql_connect($default['DB_HOST'],$default['DB_USER'],$default['DB_PASSWORD']) or die(self::error("DB_CONNECT_FAIL"));
-			mysql_select_db($default['DB_NAME']) or die(self::error("DB_CONNECT_FAIL"));			
+			self::$connection = mysqli_connect($default['DB_HOST'],$default['DB_USER'],$default['DB_PASSWORD']) or die(self::error("DB_CONNECT_FAIL"));
+			mysqli_select_db(self::$connection,$default['DB_NAME']) or die(self::error("DB_CONNECT_FAIL"));			
 				
 			if (!file_exists('../config.json')) {
 				file_put_contents("../config.json",json_encode($default));

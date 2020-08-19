@@ -70,7 +70,7 @@ class User{
 				$def = json_encode(array("admin"=>$installer,"applications"=>array()));					
 				$hashed = $this->createHash(array("username"=>$params['username'],"password"=>$params['password']));	
 				$data = Database::query("INSERT INTO users (username,password,salt,permissions) VALUES ('".$params['username']."','".$hashed['hash']."','".$hashed['salt']."','".$def."')");
-				return mysql_insert_id();
+				return Database::insertId();
 			}else{
 				return JAPI::error(E_NOT_ALLOWED);	
 			}
@@ -252,7 +252,7 @@ class User{
 				
 				if($id == ""){
 					Database::query("INSERT INTO users (username,password,salt,permissions) VALUES ('','','','')");
-					$id = mysql_insert_id();	
+					$id = Database::insertId();	
 				}			
 				
 				Database::query("UPDATE users SET				
@@ -262,7 +262,7 @@ class User{
 				
 				
 				if($data['password'] != ""){
-						$this->changePassword(array("username"=>$data['username'],"password"=>mysql_escape_string($data['password'])));
+						$this->changePassword(array("username"=>$data['username'],"password"=>Database::encode($data['password'])));
 				}				
 							
 				return $id;
