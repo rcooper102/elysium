@@ -650,7 +650,9 @@ class Application{
 						$pidq = "";	
 					}
 					
-					
+					$keywords = isset($params['fields']['keywords']) ? $params['fields']['keywords'] : "";
+
+
 												
 					Database::query("UPDATE ".$table." SET					
 					slug = '".$slug."',
@@ -661,7 +663,7 @@ class Application{
 					".$pidq."
 					".$auto."
 					".$username."
-					keywords = '[]'				
+					keywords = '".$keywords."'				
 					WHERE id = ".intval($params['id'])." AND application = ".intval($params['app']));	
 					
 					if($parent != "") {
