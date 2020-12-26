@@ -240,6 +240,7 @@ class CalendarPickerModal extends Div{
 		var d = new Date(this._value.getTime());
 		d.setMonth(this.currentMonth.getMonth());
 		d.setDate(e.target);
+		d.setYear(this.currentMonth.getFullYear());
 		this.value = d.getTime();
 		this.dispatch(new Event(Event.CHANGE,this));
 		this.shutDown();
