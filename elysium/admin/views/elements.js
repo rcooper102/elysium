@@ -12,7 +12,7 @@ class CalendarPicker extends Div{
 	
 		this.dragger = new Dragger();
 		this.addChild(this.dragger);
-		this.dragger.text = '<i class="fa fa-arrows" aria-hidden="true"></i>';
+		this.dragger.text = '<i class="fa fa-arrows-alt-h" aria-hidden="true"></i>';
 		this.dragger.addListener(Event.CHANGE,this.onDrag,this);
 		this.dragger.addListener(MouseEvent.DOWN,this.onSnapshot,this);
 		
