@@ -47,10 +47,6 @@ class EditPage extends View{
 	onAppLoad (e){
 		this._app = e.data.data;
 		
-		var header = new Header(1);
-		header.text = this.app.title + " Editor";
-		this.add(header);
-		
 		this.crumbs = new OrderedList();
 		this.crumbs.addClass("crumbs");
 		this.add(this.crumbs);
@@ -190,7 +186,7 @@ class EditPage extends View{
 	onFieldChange (e){
 		if(this._id && this.autoSaveEnabled){
 			if(this.changeCount === -1){
-				Window.addListener(WindowEvent.PULSE,this.onChangeTimer,this);
+				//Window.addListener(WindowEvent.PULSE,this.onChangeTimer,this);
 			};
 			this.changeCount = 0;
 		};
@@ -299,7 +295,7 @@ class EditPage extends View{
 		this.onSave(null,true,false);
 		
 		this.changeCount = -1;
-		Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
+		//Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
 		if(this.saveAndClose){
 			this.returnToListing();
 			return;
@@ -398,7 +394,7 @@ class EditPage extends View{
 	};
 	
 	shutDown (e){
-		Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
+		//Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
 		super.shutDown();		
 	};
 };
