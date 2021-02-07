@@ -28,6 +28,14 @@ class Settings extends View{
 		dbVersion.text = e.data.data.version;
 		this.add(dbVersion);	
 
+		var dbSize = new Label();
+		dbSize.text = "Database Size";
+		this.add(dbSize);
+		
+		this.dbSize = new Paragraph();
+		this.dbSize.text = "Calculating...";
+		this.add(this.dbSize);	
+
 		this.cloudflareLabel = new Label();
 		this.cloudflareLabel.text = "Cloudflare Identifier";
 		this.add(this.cloudflareLabel);
@@ -48,7 +56,19 @@ class Settings extends View{
 		btn.text = "Save";
 		this.add(btn);
 		btn.addListener(MouseEvent.CLICK,this.onSave,this);	
+
+		var ac = new Ajax(API);
+		ac.addListener(AjaxEvent.COMPLETE,this.onSize,this);
+		ac.send({method:"Application.getDbInfo"});
 	};
+
+	onSize (e) {
+		let size = 0;
+		for(let i = 0; i < e.data.data.length; i++) {
+			size += Number(e.data.data[i].size);			
+		}
+		this.dbSize.text = `${size}mb`;
+	}
 	
 	onSave (e){
 		var ac = new Ajax(API);
