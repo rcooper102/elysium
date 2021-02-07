@@ -750,6 +750,7 @@ class Application{
 							"application"=>$data[$i]['application'],
 							"username"=>$data[$i]['username'],
 							"pid"=>$data[$i]['pid'],
+							"page"=>self::getPage(array("target"=>$data[$i]['pid'])),
 							"parent"=> $parent,
 						)							
 					);

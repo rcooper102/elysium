@@ -105,6 +105,9 @@ class Navigation extends Div{
 
 				let btn = new Anchor();
 				btn.href = `#!/editPage/${e.data.data[i].application}/${e.data.data[i].pid}`;
+				if(e.data.data[i].page.slug !== "null") {
+					btn.title = `./${e.data.data[i].page.slug}`;
+				}
 				btn.text = `
 					${
 						e.data.data[i].parent !== 0 ? `<span>${e.data.data[i].parent.title}</span>` : ""
