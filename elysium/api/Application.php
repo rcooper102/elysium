@@ -713,7 +713,7 @@ class Application{
 	public function getRecent($params){
 		$user = new User();
 		if($user->isLoggedIn(array())){				
-				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT 10");
+				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT 20");
 
 				$data = Database::compileArray($data);
 				$return = array();
@@ -728,8 +728,9 @@ class Application{
 							"time"=>$data[$i]['last_update'],
 							"title"=>$data[$i]['title'],
 							"auto"=>$data[$i]['auto'],
+							"application"=>$data[$i]['application'],
 							"username"=>$data[$i]['username'],
-							"application"=> self::getApp(array("target"=>$data[$i]['application'])),
+							"pid"=>$data[$i]['pid'],
 							"parent"=> $parent,
 						)							
 					);

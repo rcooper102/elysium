@@ -6,13 +6,13 @@ class Navigation extends Div{
 		this.container;
 		this.buttons = {};
 		this.opacity = 0;
-		this.loading = 0;
+		this.loading = 0;		
 	};
 
 	addLoading(){
 		this.loading ++;
 		if(this.loading > 0 && this.spinner){
-			this.spinner.opacity = 0.2;
+			this.spinner.opacity = 0.5;
 		};
 	};
 
@@ -24,7 +24,6 @@ class Navigation extends Div{
 	};
 	
 	onLoad(e){
-		this.text = "";
 
 		this.nav = [
 			{
@@ -58,12 +57,14 @@ class Navigation extends Div{
 		
 		var isAdmin = e.data.data;
 		
-		this.container = new Div();
-		this.container.addClass("container");
-		this.addChild(this.container);
+		if(!this.container) {
+			this.container = new Div();
+			this.container.addClass("container");
+			this.addChild(this.container);
+		}
+		this.container.text = "";
 
-
-		var logout = this.createButton("Logout","logout");
+		var logout = this.createButton(`<i class="fa fa-sign-out-alt"></i>Logout`,"logout");
 		logout.addListener(MouseEvent.CLICK,this.onLogout,this);
 
 		this.spinner = this.createButton('<i class="fa fa-sync"></i>',"spinner");
@@ -74,7 +75,49 @@ class Navigation extends Div{
 		}
 		
 		this.active = this._active;
+
+		if(!this.recentContainer) {
+			this.recentContainer = new Base();
+			this.recentContainer.make("recent-items");
+			this.addChild(this.recentContainer);
+			this.refreshRecent();
+			setInterval(this.refreshRecent.bind(this), 30000);
+		}
 	};
+
+	refreshRecent() {
+		var ac = new Ajax(API);
+		ac.addListener(AjaxEvent.COMPLETE,this.onRecentLoad,this);
+		ac.send({method:"Application.getRecent"});
+		this.addLoading();
+	}
+
+	onRecentLoad(e) {
+		this.removeLoading();
+		this.recentContainer.text = "<label>Recent Content</label>";
+
+		this.ids = [];
+		this.count = 0;
+
+		for(var i = 0;i < e.data.data.length; i++) {
+			if(!this.ids[e.data.data[i].pid] && this.count < 8) {
+
+				let btn = new Anchor();
+				btn.href = `#!/editPage/${e.data.data[i].application}/${e.data.data[i].pid}`;
+				btn.text = `
+					${
+						e.data.data[i].parent !== 0 ? `<span>${e.data.data[i].parent.title}</span>` : ""
+					}
+					${e.data.data[i].title}
+				`;
+				this.recentContainer.addChild(btn);
+
+				this.count ++;
+				this.ids[e.data.data[i].pid] = true;
+			}
+		}
+
+	}
 	
 	set active(target){
 		this._active = target;
