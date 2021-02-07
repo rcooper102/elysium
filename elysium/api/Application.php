@@ -1,6 +1,25 @@
 <?php
 
-class Application{	
+class Application{
+
+	/* Returns the current db size in mb */
+	public function getDbInfo($params) {
+		$user = new User();
+		if($user->isLoggedIn(array())){	
+			if($user->isAdmin(array())){
+				$data = Database::query("SELECT table_schema ".Database::getName().",
+		        ROUND(SUM(data_length + index_length) / 1024 / 1024, 1) 'size', 
+				FROM information_schema.tables 
+				GROUP BY table_schema;");
+				$data = Database::compileArray($data);
+				return $data;
+			}else{
+				JAPI::error(E_NOT_ALLOWED);	
+			}
+		}else{
+			JAPI::error(E_NOT_LOGGED_IN);	
+		}
+	}	
 
 	public function makeSubCrumbs($params){
 		$d = explode("-",$params['target']);

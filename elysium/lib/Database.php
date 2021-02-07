@@ -21,6 +21,10 @@ final class Database{
 
 		return self::$connection;	
 	}
+
+	public static function getName() {
+		return self::$database;
+	}
 	
 	public static function query($query){
 		$result = mysqli_query(self::$connection, $query) or die(self::throwError($query,mysqli_error(self::$connection)));	
