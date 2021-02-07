@@ -709,6 +709,37 @@ class Application{
 			JAPI::error(E_NOT_LOGGED_IN);	
 		}
 	}
+
+	public function getRecent($params){
+		$user = new User();
+		if($user->isLoggedIn(array())){				
+				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT 10");
+
+				$data = Database::compileArray($data);
+				$return = array();
+				for($i = 0;$i<sizeof($data);$i++){
+					$parent = 0;
+					if($data[$i]['parent'] != 0) {
+						$parent = self::getPage(array("target"=>$data[$i]['parent']));
+					}
+					array_push($return,
+						array(
+							"id"=>$data[$i]['id'],
+							"time"=>$data[$i]['last_update'],
+							"title"=>$data[$i]['title'],
+							"auto"=>$data[$i]['auto'],
+							"username"=>$data[$i]['username'],
+							"application"=> self::getApp(array("target"=>$data[$i]['application'])),
+							"parent"=> $parent,
+						)							
+					);
+				}
+				return $return;
+				
+		}else{
+			JAPI::error(E_NOT_LOGGED_IN);	
+		}
+	}
 	
 	public function restoreHistory($params){
 		$user = new User();
