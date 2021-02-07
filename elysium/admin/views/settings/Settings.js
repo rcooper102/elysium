@@ -26,22 +26,7 @@ class Settings extends View{
 		
 		var dbVersion = new Paragraph();
 		dbVersion.text = e.data.data.version;
-		this.add(dbVersion);
-		
-		
-		this.siteTitle = new StandardInput();
-		this.siteTitle.text = "Site Title";
-		this.siteTitle.value = e.data.data.site_title;
-		this.add(this.siteTitle);
-		
-		this.siteDescriptionLabel = new Label();
-		this.siteDescriptionLabel.text = "Site Description";
-		this.add(this.siteDescriptionLabel);
-		
-		this.siteDescription = new TextArea();
-		this.siteDescription.value = e.data.data.site_description;
-		this.add(this.siteDescription);
-		this.onDescriptionChange(null);
+		this.add(dbVersion);	
 
 		this.cloudflareLabel = new Label();
 		this.cloudflareLabel.text = "Cloudflare Identifier";
@@ -59,8 +44,6 @@ class Settings extends View{
 		this.cloudflareEmail.value = e.data.data.cloudflare_email;
 		this.add(this.cloudflareEmail);
 		
-		this.siteDescription.addListener(InputEvent.CHANGE,this.onDescriptionChange,this);
-		
 		var btn = new Button();
 		btn.text = "Save";
 		this.add(btn);
@@ -70,7 +53,7 @@ class Settings extends View{
 	onSave (e){
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onSaveComplete,this);
-		ac.send({method:"System.saveSettings",site_title:this.siteTitle.value,site_description:this.siteDescription.value,cloudflare:this.cloudflare.value,cloudflare_email:this.cloudflareEmail.value});
+		ac.send({method:"System.saveSettings",site_title:"",site_description:"",cloudflare:this.cloudflare.value,cloudflare_email:this.cloudflareEmail.value});
 		admin.addLoading("saving..");
 	};
 	
@@ -78,7 +61,4 @@ class Settings extends View{
 		admin.removeLoading();
 	};
 	
-	onDescriptionChange (e){
-		this.siteDescription.autoSize(9,700);
-	};
 };
