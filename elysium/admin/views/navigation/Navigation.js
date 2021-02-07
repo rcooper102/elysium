@@ -32,6 +32,16 @@ class Navigation extends Div{
 				admin: false,
 			},
 			{
+				"label": `<i class="fa fa-cubes" aria-hidden="true"></i> Applications`,
+				"url": "#!/apps",
+				admin: true,
+			},	
+			{
+				"label": `<i class="fa fa-cog" aria-hidden="true"></i> Site Settings`,
+				"url": "#!/settings",
+				admin: true,
+			},	
+			{
 				"label": `<i class="fa fa-lock" aria-hidden="true"></i>Password`,
 				"url": "#!/password",
 				admin: false,
@@ -41,16 +51,7 @@ class Navigation extends Div{
 				"url": "#!/users",
 				admin: true,
 			},
-			{
-				"label": `<i class="fa fa-cog" aria-hidden="true"></i> Site Settings`,
-				"url": "#!/settings",
-				admin: true,
-			},	
-			{
-				"label": `<i class="fa fa-cubes" aria-hidden="true"></i> Applications`,
-				"url": "#!/apps",
-				admin: true,
-			}			
+				
 
 		]
 
