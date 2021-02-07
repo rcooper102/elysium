@@ -39,7 +39,8 @@
 
 .Navigation .logout{
 	position: absolute;
-	bottom: 0px;	
+	bottom: 0px;
+	width: 200px;	
 }
 
 

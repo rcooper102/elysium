@@ -263,7 +263,17 @@ class Admin extends Div{
 	};
 	
 	addLoading (text){
-		this.nav.addLoading();
+		let loadingText = ["Tinkering...","Taking a nap...","Clearing dust bunnies...","Queueing tumbleweed...","Collecting lint...","Smelling flowers...","Stoking the fire..."];
+    
+        this.loading ++;
+        if(!this.loadingModal){
+            this.loadingModal = new Modal();
+            if(text){
+                this.loadingModal.text = text;
+            }else{
+                this.loadingModal.text = loadingText[Math.round(Math.random() * (loadingText.length-1))];
+            };
+        };
 	};
 	
 	removeLoading (){
@@ -271,7 +281,11 @@ class Admin extends Div{
 	};
 	
 	onRemoveLoading (){
-		this.nav.removeLoading();
+		this.loading --;
+        if(this.loading == 0 && this.loadingModal){
+            this.loadingModal.shutDown();
+            this.loadingModal = "";
+        };
 	};
 	
 	get scrollY(){
