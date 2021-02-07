@@ -368,7 +368,11 @@ class EditPage extends View{
 	
 	onPageLoad (e){
 		this.show();
-		this.data = e.data.data;
+		this.data = e.data.data;		
+
+		if(this.data.parent && this.appId.length === 1) {
+			this.appId.push(`${this.data.parent}`);
+		}
 		
 		if(this.app.page_slugs){
 			if(this.data.published == 1){
