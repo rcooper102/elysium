@@ -94,7 +94,7 @@ class Navigation extends Div{
 
 	onRecentLoad(e) {
 		this.removeLoading();
-		this.recentContainer.text = "<label>Recent Content</label>";
+		this.recentContainer.text = "<label>Recent</label>";
 
 		this.ids = [];
 		this.count = 0;
