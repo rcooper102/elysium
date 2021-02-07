@@ -44,10 +44,11 @@
 }
 
 .ContentListing .filters .createNew {
-	width: auto;
+	width: 171px;
 	float: right;
 	background: #0b97cc;
 	color: #FFF;
+	text-align: center;
 }
 
 .ContentListing .filters .createNew svg {
