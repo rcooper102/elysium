@@ -19,6 +19,22 @@
  	position: absolute;
  }
 
+  .EditPage image-upload {
+  	box-sizing:border-box;
+  	display: block;
+  	padding: 5px 9px;
+  	margin-bottom: 8px;
+  	clear: both;
+  	border: 1px solid transparent;
+  	color: #484848;
+  }
+
+ .EditPage image-upload:hover {
+ 	cursor: pointer;
+ 	background: #DeDeDe;
+ 	border: 1px solid #bbb;
+ }
+
  .EditPage .cke_inner {
  	position: relative;
  }

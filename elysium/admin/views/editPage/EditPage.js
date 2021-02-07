@@ -729,8 +729,83 @@ class RichText extends Div{
 			CKEDITOR.instances[this._id].setData(this._value);
 		};
 
+		if(!this.simple) {
+			this.upload = new Base();
+			this.upload.make("image-upload");
+			this.upload.text = "Image";
+			this.controls.appendChild(this.upload.obj);
+			this.upload.addListener(MouseEvent.CLICK, this.onBrowse, this)
+		}
+
 
 		this.view.addEventListener('scroll', this.scrollEvent);
+	};
+
+	onBrowse (e){
+		if(this.upload.text === "Image") {
+			var browser = new FileBrowser();
+			browser.addListener(Event.CHANGE,this.onBrowseSelect,this);
+			browser.browse();
+		}
+	};
+	
+	onBrowseSelect (e){
+		this.onSelect(e.target);
+	};
+	
+	onSelect (fileList){
+
+		this.types = ["image/jpeg","image/jpg"];
+		this.maxSize = 10485760;
+		this.method = "System.uploadImage";
+		this.imageMode = true;
+
+		var file = fileList[0];
+		if(this.types.indexOf(file.type) == -1){			
+			var valid = "";
+			for(var i = 0;i<this.types.length;i++){				
+				if(valid != ""){ 
+					if(i == this.types.length -1){
+						valid += " and ";
+					}else{
+						valid += ", ";	
+					};
+				};
+				if(this.labels[this.types[i]]){
+					valid += this.labels[this.types[i]];
+				}else{
+					valid += this.types[i];	
+				};
+			};			
+			var modal = new Modal();			
+			modal.text = "\"" + file.name + "\" is not a valid file type. Please try again.<br /><br />The file you tried to upload was \""+file.type+".\"<br /><br /> Accepted types are "+valid;
+			modal.addButton("Ok");
+			this.onFileOut(null);
+		}else if(file.size > this.maxSize){
+			var modal = new Modal();
+			modal.text = "\"" + file.name + "\" is larger than 10mb, please try again with a smaller file";
+			modal.addButton("Ok");
+			this.onFileOut(null);
+		}else{
+			this.beginUpload(fileList);
+		};
+	};
+	
+	beginUpload (fileList){		
+		var uploader = new FileUploader();
+		uploader.addListener(Event.PROGRESS,this.onProgress,this);
+		uploader.addListener(Event.COMPLETE,this.onComplete,this);
+		uploader.send(fileList,API,{method:this.method});
+	};
+	
+	onProgress (e){
+		this.upload.text = `${Math.round( e.target.dataUploaded / e.target.totalData * 100)}%`;
+	};
+	
+	onComplete (e){
+		this.upload.text = "Image";
+		const src = e.target[0].data.data.file;
+		CKEDITOR.instances[this._id].insertHtml(`<img src="${src}?width=211&height=231" />`);
 	};
 
 	onScroll (e) {
