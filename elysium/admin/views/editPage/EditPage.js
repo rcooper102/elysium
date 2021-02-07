@@ -687,6 +687,9 @@ class RichText extends Div{
 		this.addChild(this.input);
 		this.input.obj.style.display = "none";
 		this.onInputChange(null);		
+
+		this.scrollEvent = this.onScroll.bind(this);
+
 		setTimeout(this.onLaunch.bind(this),200);
 	};
 	
@@ -694,6 +697,9 @@ class RichText extends Div{
 		if(!this.simple){
 			CKEDITOR.replace(this._id,{
 				customConfig: '/elysium/admin/ckeditor/config.js',
+				on: {
+			        instanceReady: this.onReady.bind(this)
+			    },
 				allowedContent:
 			'h1 h2 h3 p blockquote strong em li ul ol;' +
 			'a[!href];' +
@@ -704,19 +710,45 @@ class RichText extends Div{
 			CKEDITOR.replace(this._id,{
 				customConfig: '/elysium/admin/ckeditor/config.js',
 				allowedContent:'p strong em',
-				removeButtons: 'Source,SpecialChar,PasteFromWord,Paste,Format,RemoveFormat'			
+				removeButtons: 'SpecialChar,PasteFromWord,Paste,Format,RemoveFormat',
+				on: {
+			        instanceReady: this.onReady.bind(this)
+			    }			
 			});
 			
 
 		};
-		setTimeout(this.refreshValue.bind(this),200);
 	};
 	
-	refreshValue (e){
+	onReady (e){
+		this.controls = this.obj.querySelector(".cke_top");
+		this.body = this.obj.querySelector(`#cke_${this._id}`);
+		this.view = this.obj.parentNode.parentNode;
+
 		if(CKEDITOR.instances[this._id]){
 			CKEDITOR.instances[this._id].setData(this._value);
 		};
+
+
+		this.view.addEventListener('scroll', this.scrollEvent);
 	};
+
+	onScroll (e) {
+		let y = this.coordinates.y;
+		if(y < 0) {
+			let pos = Math.abs(y);
+			let height = this.body.offsetHeight;
+			let controlsHeight = this.controls.offsetHeight;
+
+			if(pos > height - controlsHeight) {
+				pos = height - controlsHeight;
+			}
+
+			this.controls.style.top = `${pos}px`;		
+		} else {
+			this.controls.style.top = "0px";
+		}
+	}
 	
 	onInputChange (e){		
 		if(e){

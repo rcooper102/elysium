@@ -7,6 +7,22 @@
 	margin-bottom:5px;
 }
 
+.cke_button:after, .cke_toolbar_separator, .cke_combo:after {
+	display: none !important;
+
+}
+
+.EditPage .cke_top{ 
+ 	border: 1px solid #CCC;
+ 	width: 96px;
+ 	left: 610px;
+ 	position: absolute;
+ }
+
+ .EditPage .cke_inner {
+ 	position: relative;
+ }
+
 .EditPage .back{
 	display:block;
 	margin-bottom:40px;	
