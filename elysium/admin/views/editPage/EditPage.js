@@ -809,7 +809,7 @@ class RichText extends Div{
 	onComplete (e){
 		this.upload.text = "Image";
 		const src = e.target[0].data.data.file;
-		CKEDITOR.instances[this._id].insertHtml(`<img src="${src}?width=211&height=231" />`);
+		CKEDITOR.instances[this._id].insertHtml(`<img src="${src}?width=400&height=350" />`);
 	};
 
 	onScroll (e) {
