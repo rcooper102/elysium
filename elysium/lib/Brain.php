@@ -150,6 +150,18 @@ class Brain{
 			$temp['id'] = $data[$i]['id'];
 			$temp['slug'] = $data[$i]['slug'];
 			$temp['data'] = json_decode($data[$i]['data'],true);
+			$temp['title'] = $data[$i]['title'];
+
+			if(isset($_GET['rev'])) {
+				$rev = Database::query("SELECT * FROM pages_history WHERE id = '".Database::encode($_GET['rev'])."' AND pid = '".$data[$i]['id']."' LIMIT 1");
+				$rev = Database::compileArray($rev);
+				if(isset($rev[0])) {
+					$temp['data'] = json_decode($rev[0]['data'],true);
+					$temp['title'] = $rev[0]['title'];
+				}
+
+			}
+			
 					
 			foreach($temp['data'] as $key => $value){
 				if($fields[$key] == "StaticText" || $fields[$key] == "RichText" || $fields[$key] == "SimpleText"){
@@ -169,7 +181,7 @@ class Brain{
 				}
 			}
 			
-			$temp['title'] = $data[$i]['title'];
+			
 			$temp['publish_date'] = $data[$i]['publish_date'];
 			$temp['last_update'] = $data[$i]['last_update'];
 			$temp['published'] = $data[$i]['published'];

@@ -180,7 +180,7 @@ class EditPage extends View{
 	};
 	
 	onRestore (e){
-		new HistoryListing(this._id,this.appId);	
+		new HistoryListing(this._id,this.appId, this.data);	
 	};
 	
 	onFieldChange (e){
@@ -1513,7 +1513,7 @@ class ImageGalleryItem extends Div{
 
 class HistoryListing extends Modal{ 
 
-	constructor(id,app){
+	constructor(id,app, data){
 		super();
 		this.top = true;
 
@@ -1522,6 +1522,7 @@ class HistoryListing extends Modal{
 		this._id = id;
 		this.dropDown;
 		this.app = app;
+		this.data = data;
 		
 		this.text = "Loading History...";	
 				
@@ -1549,17 +1550,27 @@ class HistoryListing extends Modal{
 			this.content.addChild(this.dropDown);
 			this.dropDown.value = "hid:"+e.data.data[0].id;
 			
+			this.addButton("Preview").addListener(MouseEvent.CLICK,this.onPreview,this);
 			this.addButton("Restore").addListener(MouseEvent.CLICK,this.onRestore,this);
 		}else{
 			this.text = "No previous versions found";	
 		};
 		this.addButton("Cancel");	
 	};
+
+	onPreview (e){
+		const url = `${this.data.slug}?rev=${this.value}`;
+		window.open(url);
+	}
+
+	get value() {
+		return this.dropDown.value.replace("hid:","");
+	}
 	
 	onRestore (e){
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onRestoreComplete,this);
-		ac.send({method:"Application.restoreHistory",target:this.dropDown.value.replace("hid:","")});
+		ac.send({method:"Application.restoreHistory",target:this.value});
 		
 		admin.addLoading("Restoring...");
 		this.shutDown();

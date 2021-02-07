@@ -692,7 +692,7 @@ class Application{
 		if($user->isLoggedIn(array())){	
 			$perms = $user->getPermissions(array("username"=>$_SESSION['username']));			
 			if($perms['admin'] == true || $perms['applications'][$params['app']] == "publish" || $perms['applications'][$params['app']] == "edit"){				
-				$data = Database::query("SELECT * FROM pages_history WHERE pid='".$params['target']."' ORDER BY last_update DESC");
+				$data = Database::query("SELECT * FROM pages_history WHERE auto = '0' AND pid='".$params['target']."' ORDER BY last_update DESC");
 				$data = Database::compileArray($data);
 				$return = array();
 				for($i = 0;$i<sizeof($data);$i++){
