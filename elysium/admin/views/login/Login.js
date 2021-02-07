@@ -8,10 +8,6 @@ class Login extends View{
 		this.username;
 		this.password;
 		this.btn;
-	
-		var logo = new Header(1);
-		this.addChild(logo);
-		logo.text = "Elysium";
 		
 		this.username = new StandardInput();
 		this.addChild(this.username);
