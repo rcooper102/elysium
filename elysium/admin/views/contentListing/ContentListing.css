@@ -13,6 +13,13 @@
 }
 
 
+.ContentListing .filters {
+	display: block;
+	width: 100%;
+	height:56px;
+	overflow: hidden;
+}
+
 .ContentListing .filters:after{
 	content:"";
 	display:block;
@@ -25,7 +32,7 @@
 }
 
 .ContentListing .filters .StandardInput input{
-	width:602px;
+	width:500px;
 	height:56px;
 }
 
@@ -34,6 +41,22 @@
 	float:left;	
 	background:#DDD;
 	color:#666;
+}
+
+.ContentListing .filters .createNew {
+	width: auto;
+	float: right;
+	background: #0b97cc;
+	color: #FFF;
+}
+
+.ContentListing .filters .createNew svg {
+	margin-right: 5px;
+}
+
+.ContentListing .filters .createNew:hover {
+	color: #0b97cc;
+	background: #FFF;
 }
 
 .ContentListing .filters .Button-active{

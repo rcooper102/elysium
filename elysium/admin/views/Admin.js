@@ -106,7 +106,7 @@ class Admin extends Div{
 		 if(!this.loggedIn){
        	 	Conductor.launch(["login"]);					
 		 }else{
-			Conductor.launch(["home"]); 
+			Conductor.launch(["content"]); 
 		 };
     };
 	

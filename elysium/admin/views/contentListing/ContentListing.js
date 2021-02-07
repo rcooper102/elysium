@@ -68,7 +68,8 @@ class ContentListing extends View{
 		
 		var add = new Button();
 		add.text = '<i class="fa fa-file" aria-hthis._idden="true"></i> Create New';
-		this.add(add);
+		add.addClass("createNew")
+		filterContainer.addChild(add);
 		add.addListener(MouseEvent.CLICK,this.onAdd,this);
 		
 		
