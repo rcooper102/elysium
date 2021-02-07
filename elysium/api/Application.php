@@ -8,7 +8,7 @@ class Application{
 		if($user->isLoggedIn(array())){	
 			if($user->isAdmin(array())){
 				$data = Database::query("SELECT table_schema ".Database::getName().",
-		        ROUND(SUM(data_length + index_length) / 1024 / 1024, 1) 'size', 
+		        ROUND(SUM(data_length + index_length) / 1024 / 1024, 1) 'size'
 				FROM information_schema.tables 
 				GROUP BY table_schema;");
 				$data = Database::compileArray($data);
