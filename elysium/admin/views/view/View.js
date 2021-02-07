@@ -8,16 +8,11 @@ class View extends Section{
 		this.container;
 		this._showing = false;
 		this.showCount = 0;
-		
-		if(admin && admin.nav){
-			this.y = admin.nav.height;
-		};
-
+	
 		if(!suppressShow){
 			setTimeout(this.show.bind(this));
 		};
 
-		Window.addListener(WindowEvent.RESIZE,this.onResize,this);
 		Window.addListener(WindowEvent.PULSE,this.onPulse,this);
 	};
 
@@ -36,16 +31,8 @@ class View extends Section{
 		};
 		this._showing = true;
 		this.opacity = 1;
-		this.onResize(null);
 	};
 	
-	onResize (e){
-		if(admin.nav){
-			this.height = Window.height - admin.nav.height;
-		}else{
-			this.height = Window.height;
-		};
-	};
 	
 	get scrollY (){
 		return this.obj.scrollTop;

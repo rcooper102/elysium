@@ -74,11 +74,11 @@ label{
 }
 
 h1{
-	font-size:36px;
+	font-size:24px;
 	color:#BBB;
 	font-weight:100;	
-	margin-bottom:40px;
-	margin-top:40px;
+	margin-bottom:20px;
+	margin-top:20px;
 	clear:both;
 	text-transform:capitalize;
 }
@@ -95,7 +95,7 @@ h2{
 a.Button{
 	padding:20px;
 	display:inline-block;
-	background:#e8cc42;
+	background:#0b97cc;
 	color:#FFF;
 	font-weight:400;
 	test-align:center;
@@ -138,8 +138,7 @@ a.Switch-active, a.Switch-active:hover{
 
 .container{
 	display:block;
-	max-width:768px;
-	margin:0 auto;
+	padding: 20px;
 }
 
 .container:after{
@@ -417,7 +416,7 @@ a.Switch-active, a.Switch-active:hover{
 }
 
 .CalendarPickerModal .today, CalendarPickerModal .today:hover{
-	border:3px solid #e8cc42;
+	border:3px solid #0b97cc;
 }
 
 .CalendarPickerModal .current .Dragger{
