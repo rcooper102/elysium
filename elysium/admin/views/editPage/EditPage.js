@@ -1532,7 +1532,7 @@ class HistoryListing extends Modal{
 	};
 	
 	onLoad (e){
-		this.text = 'Restore to previous version:<span><i class="fa fa-history" aria-hidden="true"></i> History: restore to a previously saved version of the page. (Up to 50 stored)</i></span><span><i class="fa fa-magic" aria-hidden="true"></i> Magic Recover: restore to an unsaved version of the page. (Up to 10 stored)</span>';
+		this.text = 'Restore to previous version.';
 		
 		if(e.data.data.length > 0){
 			var d = {};
