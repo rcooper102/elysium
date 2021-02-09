@@ -836,10 +836,11 @@ class RichText extends Div{
 	};
 	
 	set value (target){
-		this._value = target;
-		this.input.value = target;
+		const tar = this.swapImageSize(target, 400, 350);
+		this._value = tar;
+		this.input.value = tar;
 		if(CKEDITOR.instances[this._id]){
-			CKEDITOR.instances[this._id].setData(target);
+			CKEDITOR.instances[this._id].setData(tar);
 		};
 		this.onInputChange(null);
 	};
@@ -847,11 +848,15 @@ class RichText extends Div{
 	get value (){		
 		if(CKEDITOR.instances[this._id]){
 			var d = CKEDITOR.instances[this._id].getData();
-			return d;
+			return this.swapImageSize(d, 2000, 2000);
 		}else{
-			return this.input.value;
+			return this.swapImageSize(this.input.value, 2000, 2000);
 		};
 	};
+
+	swapImageSize(val,w,h) {
+		return val.replace(/\?width=([\w\W]+?) \/>/g, `?width=${w}&height=${h}" />`);
+	}
 	
 	set text (target){
 		this.label.text = target;
