@@ -732,7 +732,7 @@ class Application{
 	public function getRecent($params){
 		$user = new User();
 		if($user->isLoggedIn(array())){				
-				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT 20");
+				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT 60");
 
 				$data = Database::compileArray($data);
 				$return = array();
