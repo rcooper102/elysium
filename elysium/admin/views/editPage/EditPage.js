@@ -1556,7 +1556,9 @@ class HistoryListing extends Modal{
 			this.content.addChild(this.dropDown);
 			this.dropDown.value = "hid:"+e.data.data[0].id;
 			
-			this.addButton("Preview").addListener(MouseEvent.CLICK,this.onPreview,this);
+			if(this.data.slug !== "null") {
+				this.addButton("Preview").addListener(MouseEvent.CLICK,this.onPreview,this);
+			}
 			this.addButton("Restore").addListener(MouseEvent.CLICK,this.onRestore,this);
 		}else{
 			this.text = "No previous versions found";	
