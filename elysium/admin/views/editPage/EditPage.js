@@ -704,6 +704,7 @@ class RichText extends Div{
 				on: {
 			        instanceReady: this.onReady.bind(this)
 			    },
+			    autoGrow_minHeight: 300,
 				allowedContent:
 			'h1 h2 h3 p blockquote strong em li ul ol;' +
 			'a[!href];' +
