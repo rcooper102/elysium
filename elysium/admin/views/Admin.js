@@ -63,9 +63,9 @@ class Admin extends Div{
 	 };
 	 
 	 onCheckLogin(e){
-		if(e.data && e.data.config && e.data.config.loggedIn){
-			this.loggedIn = e.data.config.loggedIn;
-		};
+		if(e.data && e.data.config){
+			this.loggedIn = e.data.config.loggedIn || false;
+		}
 		if(this.currentView && !this.loggedIn && this.currentURL.params[0] != "login"){
 			this.redirectedURL = this.currentURL;
 			Conductor.launch(["login"]);
