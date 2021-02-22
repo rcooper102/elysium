@@ -41,6 +41,10 @@
 	background: #666;
 }
 
+.EditPage .editNav .Button:hover {
+	background: #333;
+}
+
 .EditPage .editNav .Button svg {
 	margin-right: 5px;
 }
