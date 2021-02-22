@@ -44,6 +44,16 @@ class EditPage extends View{
 		return this._app;	
 	};
 	
+	add(target) {
+		if(!this.editContainer) {
+			this.editContainer = new Div();
+			this.editContainer.addClass("editContainer");
+			super.add(this.editContainer);
+		}
+
+		this.editContainer.addChild(target);
+	}
+
 	onAppLoad (e){
 		this._app = e.data.data;
 		
@@ -55,7 +65,9 @@ class EditPage extends View{
 		ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
 		ac.send({method:"Application.makeSubCrumbs",target:this.appId.join("-")});
 		
-		
+		this.navigation = new Div();
+		this.navigation.addClass("editNav");
+		this.container.addChild(this.navigation);
 		
 		if(this.app.publish){
 			this.published = new Switch();
@@ -138,27 +150,28 @@ class EditPage extends View{
 		};		
 		
 		var save = new Button();
-		save.text = "Save";
-		this.add(save);
+		save.text = `<i class="fa fa-save" aria-hthis._idden="true"></i> Save`;
+		this.navigation.addChild(save);
 		save.addListener(MouseEvent.CLICK,this.onSaveAndKeepOpen,this);
 		
 		this.saveAndClose = new Button();
-		this.saveAndClose.text = "Save & Close";
-		this.add(this.saveAndClose);
+		this.saveAndClose.text = `<i class="fa fa-save" aria-hthis._idden="true"></i> Save/Close`;
+		this.navigation.addChild(this.saveAndClose);
 		this.saveAndClose.addListener(MouseEvent.CLICK,this.onSaveAndClose,this);
 		
 		this.saveAndCreate = new Button();
-		this.saveAndCreate.text = "Save & Create";
-		this.add(this.saveAndCreate);
+		this.saveAndCreate.text = `<i class="fa fa-save" aria-hthis._idden="true"></i> Save/Create`;
+		this.navigation.addChild(this.saveAndCreate);
 		this.saveAndCreate.addListener(MouseEvent.CLICK,this.onSaveAndCreate,this);
 		
 		this.restore = new Button();
-		this.restore.text = '<i class="fa fa-history" aria-hthis._idden="true"></i>';
+		this.restore.text = '<i class="fa fa-history" aria-hthis._idden="true"></i> Restore';
 		
 		this.restore.addListener(MouseEvent.CLICK,this.onRestore,this);
 		
 		this.del = new Button();
-		this.del.text = "Delete";
+		this.del.text = '<i class="fa fa-trash" aria-hthis._idden="true"></i> Delete';
+		this.del.addClass("delete");
 		this.del.addListener(MouseEvent.CLICK,this.onDelete,this);
 		
 		if(this._id != ""){
@@ -166,8 +179,8 @@ class EditPage extends View{
 			ac.addListener(AjaxEvent.COMPLETE,this.onPageLoad,this);
 			ac.send({method:"Application.getPage",target:this._id});
 			this.autoSlug = false;
-			this.add(this.del);
-			this.add(this.restore);
+			this.navigation.addChild(this.del);
+			this.navigation.addChild(this.restore);
 		}else{
 			this.show();
 		};
@@ -313,8 +326,8 @@ class EditPage extends View{
 			Conductor.launch(["editPage",this.appId.join("-"),e.data.data]);	
 		}else{
 			this._id = e.data.data;
-			this.add(this.del);
-			this.add(this.restore);
+			this.navigation.addChild(this.del);
+			this.navigation.addChild(this.restore);
 		};
 		
 	};

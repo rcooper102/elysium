@@ -1,3 +1,7 @@
+.EditPage .container {
+	padding: 0px;
+}
+
 .EditPage input{
 	margin-bottom:20px;	
 	width:600px;
@@ -5,6 +9,43 @@
 
 .EditPage h1{
 	margin-bottom:5px;
+}
+
+.EditPage .editContainer {
+	display: block;
+	width: calc(100% - 170px);
+	float: right;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+.EditPage .editNav {
+	display: block;
+	width: 170px;
+	float: left;
+	overflow: hidden;
+	background: rgba(255,255,255, 0.3);
+	height: 100vh;
+	position: fixed;
+	padding: 20px;
+	padding-top: 75px;
+	box-sizing: border-box;
+}
+
+.EditPage .editNav .Button {
+	width: 100%;
+	text-align: left;
+	margin: 0;
+	margin-bottom: 10px;
+	font-size: 12px;
+}
+
+.EditPage .editNav .Button svg {
+	margin-right: 5px;
+}
+
+.EditPage .editNav .delete {
+	margin-top: 80px;
 }
 
 .cke_button:after, .cke_toolbar_separator, .cke_combo:after {
