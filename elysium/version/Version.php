@@ -12,6 +12,7 @@ final class Version{
 		$prev = self::blockVersion("0.2",2,"ALPHA",$prev);
 		$prev = self::blockVersion("1.0",0,"BETA",$prev);
 		$prev = self::blockVersion("1.1",7,"BETA",$prev);
+		$prev = self::blockVersion("1.2",0,"",$prev);
 	}
 	
 	public static function getVersion(){		
@@ -68,8 +69,12 @@ final class Version{
 	
 	private static function blockVersion($version,$revision,$quality,$seed){
 			
+			if($quality !== "") {
+				$quality = " ".$quality;
+			}
+
 			for($i = -1;$i < $revision;$i++){
-				$seed = self::upgradeVersion(self::$version_id,$seed,$version.".".($i+1)." ".$quality,$version);				
+				$seed = self::upgradeVersion(self::$version_id,$seed,$version.".".($i+1).$quality,$version);				
 			}
 		
 		
