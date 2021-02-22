@@ -67,27 +67,33 @@ class System{
 			if (!file_exists('../'.$path.'/uploads/')) {
 				mkdir('../'.$path.'/uploads/', 0777, true);
 			}
-					
+			
+
+			$dir = date("Y")."-".date("m")."-".date("d");
+
+			if (!file_exists('../'.$path.'/uploads/'.$dir)) {
+				mkdir('../'.$path.'/uploads/'.$dir, 0777, true);
+			}
+
 			$filename = explode(".",$_SERVER['HTTP_X_FILENAME']);
 			$filename = str_replace(" ","-",$filename[0]);
 			$filename = preg_replace("/[^A-Za-z0-9\-]/", '', $filename);
-			$filename = explode("-_-",$filename);
+			$filename = explode("-0-",$filename);
 			$filename = $filename[0];
-			if(sizeof($filename) > 20){
-				$filename = substr($filename,0,20);
-				
+			if(sizeof($filename) > 15){
+				$filename = substr($filename,0,15);	
 			}
-			
+
 			$fn = (isset($_SERVER['HTTP_X_FILENAME']) ? $_SERVER['HTTP_X_FILENAME'] : false);
-			file_put_contents("../".$path."/uploads/".$fn,	file_get_contents('php://input'));
-			
 			$type = explode(".",$fn);
-			$name = $filename."-_-".time().rand(1,100000000).$params['fileIndex'].".".strtolower($type[sizeof($type)-1]);
-			rename("../".$path."/uploads/".$fn,"../".$path."/uploads/".$name);
+
+			$name = $filename."-0-".time().rand(1,100).".".strtolower($type[sizeof($type)-1]);
+
+			file_put_contents("../".$path."/uploads/$dir/".$name, file_get_contents('php://input'));
 			
 			$return =  array();
 			$return['type'] = $type[1];
-			$return['file'] = "/".$path."/uploads/".$name;
+			$return['file'] = "/".$path."/uploads/$dir/".$name;
 			$return['name'] = $type[0];
 			
 			return $return;		
