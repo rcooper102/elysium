@@ -164,7 +164,7 @@ class EditApp extends View{
 		if(this.pageSlugs.value){
 			this.pageSlugs.text = '<i class="fa fa-check"></i> Page Slug Enabled';
 		}else{
-			this.pageSlugs.text = '<i class="fa fa-remove"></i> Page Slug Disabled';
+			this.pageSlugs.text = '<i class="fa fa-times-circle"></i> Page Slug Disabled';
 		};
 	};
 	
