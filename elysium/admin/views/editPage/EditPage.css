@@ -1,5 +1,7 @@
 .EditPage .container {
-	padding: 0px;
+	padding: 20px;
+	padding-left: 190px;
+	position: relative;
 }
 
 .EditPage input{
@@ -13,20 +15,19 @@
 
 .EditPage .editContainer {
 	display: block;
-	width: calc(100% - 170px);
-	float: right;
 	padding: 20px;
 	box-sizing: border-box;
 }
 
 .EditPage .editNav {
-	display: block;
 	width: 170px;
 	float: left;
 	overflow: hidden;
 	background: rgba(255,255,255, 0.3);
 	height: 100vh;
 	position: fixed;
+	top: 0px;
+	left: 200px;
 	padding: 20px;
 	padding-top: 75px;
 	box-sizing: border-box;

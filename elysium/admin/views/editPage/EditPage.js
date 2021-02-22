@@ -43,16 +43,6 @@ class EditPage extends View{
 	get app (){
 		return this._app;	
 	};
-	
-	add(target) {
-		if(!this.editContainer) {
-			this.editContainer = new Div();
-			this.editContainer.addClass("editContainer");
-			super.add(this.editContainer);
-		}
-
-		this.editContainer.addChild(target);
-	}
 
 	onAppLoad (e){
 		this._app = e.data.data;
