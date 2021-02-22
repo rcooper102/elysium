@@ -33,8 +33,22 @@ class Settings extends View{
 		this.add(dbSize);
 		
 		this.dbSize = new Paragraph();
-		this.dbSize.text = "Calculating...";
 		this.add(this.dbSize);	
+
+		var imgSize = new Label();
+		imgSize.text = "Image Repository Size";
+		this.add(imgSize);
+		
+		this.imgSize = new Paragraph();
+		this.add(this.imgSize);	
+
+		var cacheSize = new Label();
+		cacheSize.text = "Image Cache Size";
+		this.add(cacheSize);
+		
+		this.cacheSize = new Paragraph();
+		this.cacheSize.text = this.imgSize.text = this.dbSize.text = "Calculating...";
+		this.add(this.cacheSize);	
 
 		this.cloudflareLabel = new Label();
 		this.cloudflareLabel.text = "Cloudflare Identifier";
@@ -59,15 +73,17 @@ class Settings extends View{
 
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onSize,this);
-		ac.send({method:"Application.getDbInfo"});
+		ac.send({method:"Application.getInstallInfo"});
 	};
 
 	onSize (e) {
 		let size = 0;
-		for(let i = 0; i < e.data.data.length; i++) {
-			size += Number(e.data.data[i].size);			
+		for(let i = 0; i < e.data.data.database.length; i++) {
+			size += Number(e.data.data.database[i].size);			
 		}
 		this.dbSize.text = `${size}mb`;
+		this.imgSize.text = e.data.data.images;
+		this.cacheSize.text = e.data.data.cache;
 	}
 	
 	onSave (e){

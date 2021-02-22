@@ -21,6 +21,44 @@ class Application{
 		}
 	}	
 
+
+	public function getUploadInfo($params) {
+		$user = new User();
+		if($user->isLoggedIn(array())){	
+			if($user->isAdmin(array())){
+				$size = 0;
+				$directory = $params['directory'];
+				if (!file_exists($directory)) {
+					return 0;
+				}
+			    $size = 0;
+			    foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory)) as $file){
+			        $size += $file->getSize();
+			    }
+
+			    $mod = 1024;
+			    $units = explode(' ','b kb mb gb tb pb');
+			    for ($i = 0; $size > $mod; $i++) {
+			        $size /= $mod;
+			    }
+			    return round($size, 2) . $units[$i];
+			}else{
+				JAPI::error(E_NOT_ALLOWED);	
+			}
+		}else{
+			JAPI::error(E_NOT_LOGGED_IN);	
+		}
+	}	
+
+
+	public function getInstallInfo($params) {
+		return array(
+			"database" => self::getDbInfo($params),
+			"images" =>  self::getUploadInfo(array("directory" => "../images/uploads")),
+			"cache" =>  self::getUploadInfo(array("directory" => "../images/cache"))
+		);
+	}
+
 	public function makeSubCrumbs($params){
 		$d = explode("-",$params['target']);
 		$return = array();

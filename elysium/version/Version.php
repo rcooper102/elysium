@@ -75,10 +75,7 @@ final class Version{
 
 			for($i = -1;$i < $revision;$i++){
 				$seed = self::upgradeVersion(self::$version_id,$seed,$version.".".($i+1).$quality,$version);				
-			}
-		
-		
-		
+			}		
 		
 		return $seed;
 	}
