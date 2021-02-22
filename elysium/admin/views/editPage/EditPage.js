@@ -64,6 +64,10 @@ class EditPage extends View{
 		return this._saved;
 	}
 
+	determinePublishedText() {
+		this.published.text = this.published.value ? "Published" : "Not Published";
+	}
+
 	onAppLoad (e){
 		this._app = e.data.data;
 		
@@ -86,7 +90,6 @@ class EditPage extends View{
 		
 		if(this.app.publish){
 			this.published = new Switch();
-			this.published.text = "Published";
 			this.navigation.addChild(this.published);
 			this.published.addListener(Event.CHANGE,this.onFieldChange,this);	
 		};
@@ -210,6 +213,7 @@ class EditPage extends View{
 		};	
 
 		this.saved = true;	
+		this.determinePublishedText();
 	};
 	
 	onRestore (e){
@@ -218,6 +222,7 @@ class EditPage extends View{
 	
 	onFieldChange (e){
 		this.saved = false;
+		this.determinePublishedText();
 	};	
 	
 	onCrumbsLoad (e){
@@ -409,6 +414,8 @@ class EditPage extends View{
 		if(this.published){
 			this.published.value = new Boolean(this.data.published);
 		};
+
+		this.determinePublishedText();
 		
 	};
 	
