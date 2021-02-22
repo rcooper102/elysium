@@ -594,7 +594,7 @@ class Button extends Anchor{
 	
 	set enabled (target){
 		this._enabled = target;
-		if(_active){
+		if(!this._enabled){
 			this.addClass("Button-disabled");
 		}else{
 			this.removeClass("Button-disabled");
@@ -638,6 +638,7 @@ class Switch extends Button{
 			}else{
 				this.value = true;
 			};
+			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};
 	
@@ -653,8 +654,7 @@ class Switch extends Button{
 	
 	set value (target){
 		if(target != this._value){
-			this._value = target;
-			this.dispatch(new Event(Event.CHANGE,this));
+			this._value = target;			
 			if(this._value){
 				this.addClass("Switch-active");
 			}else{

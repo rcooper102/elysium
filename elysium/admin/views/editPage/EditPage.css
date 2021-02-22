@@ -33,6 +33,21 @@
 	box-sizing: border-box;
 }
 
+.EditPage .saveStatus {
+	display: block;
+	margin-bottom: 80px;
+	border: 1px solid #999;
+	padding: 15px;
+	text-align: center;
+	color: #999;
+}
+
+.EditPage .unsaved {
+	border-color: #0b97cc;
+	color: #0b97cc;
+	font-weight: bold;
+}
+
 .EditPage .editNav .Button {
 	width: 100%;
 	text-align: left;
@@ -172,16 +187,31 @@
 	margin-bottom:20px;	
 }
 
-.EditPage .Switch, .EditPage .Switch:hover{
-	width:600px;	
+.EditPage  .editNav .Switch {
+	position: relative;
+	padding-left: 39px;
+	margin-bottom: 80px;
+}
+
+.EditPage .Switch:before {
+	display: inline-block;
+	content: "";
+	width: 19px;
+	height: 52px;
+	overflow: hidden;
 	background:#a42f2f;	
-	text-align:center;
+	margin-right: 7px;
+	position: absolute;
+	left: 0px;
+	top: 0px;
+	border-right: 2px solid #Fff;
+}
+
+.EditPage .Switch-active:before {
+    background:#2e8125;    
 }
 
 
-.EditPage .Switch-active, .EditPage .Switch-active:hover{
-	background:#2e8125;	
-}
 
 .EditPage .StandardInput .error{
 	margin-left:33px;

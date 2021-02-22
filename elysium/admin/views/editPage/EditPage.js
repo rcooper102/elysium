@@ -44,6 +44,26 @@ class EditPage extends View{
 		return this._app;	
 	};
 
+	set saved(target) {
+		this._saved = target;
+
+		if(this.saveAndClose) {
+			this.saveButton.enabled = this.saveAndCreate.enabled = this.saveAndClose.enabled = !target;
+		}
+
+		if(target) {
+			this.saveStatus.text = "Saved";
+			this.saveStatus.removeClass("unsaved");
+		} else {
+			this.saveStatus.text= "Unsaved";
+			this.saveStatus.addClass("unsaved");
+		}
+	}
+
+	get saved() {
+		return this._saved;
+	}
+
 	onAppLoad (e){
 		this._app = e.data.data;
 		
@@ -58,11 +78,17 @@ class EditPage extends View{
 		this.navigation = new Div();
 		this.navigation.addClass("editNav");
 		this.container.addChild(this.navigation);
+
+		this.saveStatus = new Div();
+		this.saveStatus.addClass("saveStatus");
+		this.navigation.addChild(this.saveStatus);
+		
 		
 		if(this.app.publish){
 			this.published = new Switch();
 			this.published.text = "Published";
-			this.add(this.published);
+			this.navigation.addChild(this.published);
+			this.published.addListener(Event.CHANGE,this.onFieldChange,this);	
 		};
 		
 		
@@ -137,12 +163,14 @@ class EditPage extends View{
 				this.add(this.fields[i]);	
 				this.fields[i].addListener(Event.CHANGE,this.onFieldChange,this);	
 			};
+
+			
 		};		
 		
-		var save = new Button();
-		save.text = `<i class="fa fa-save" aria-hthis._idden="true"></i> Save`;
-		this.navigation.addChild(save);
-		save.addListener(MouseEvent.CLICK,this.onSaveAndKeepOpen,this);
+		this.saveButton = new Button();
+		this.saveButton.text = `<i class="fa fa-save" aria-hthis._idden="true"></i> Save`;
+		this.navigation.addChild(this.saveButton);
+		this.saveButton.addListener(MouseEvent.CLICK,this.onSaveAndKeepOpen,this);
 		
 		this.saveAndClose = new Button();
 		this.saveAndClose.text = `<i class="fa fa-save" aria-hthis._idden="true"></i> Save/Close`;
@@ -179,7 +207,9 @@ class EditPage extends View{
 			var ac = new Ajax(API);
 			ac.addListener(AjaxEvent.COMPLETE,this.onSlugPresetLoad,this);
 			ac.send({method:"Application.getPage",target:this.appId[this.appId.length-1]});
-		};		
+		};	
+
+		this.saved = true;	
 	};
 	
 	onRestore (e){
@@ -187,28 +217,8 @@ class EditPage extends View{
 	};
 	
 	onFieldChange (e){
-		if(this._id && this.autoSaveEnabled){
-			if(this.changeCount === -1){
-				//Window.addListener(WindowEvent.PULSE,this.onChangeTimer,this);
-			};
-			this.changeCount = 0;
-		};
-	};
-	
-	onChangeTimer (e){
-		this.changeCount ++;
-		if(this.changeCount > 50){
-			this.changeCount = -1;
-			Window.removeListener(WindowEvent.PULSE,this.onChangeTimer);	
-			this.onSave(null,true,true);
-			this.autoSaveEnabled = false;
-			setTimeout(this.onAutoSaveEnable.bind(this),15000);
-		};
-	};
-	
-	onAutoSaveEnable (e){
-		this.autoSaveEnabled = true;	
-	};
+		this.saved = false;
+	};	
 	
 	onCrumbsLoad (e){
 		this.crumbs.text = e.data.data.join("");	
@@ -319,6 +329,8 @@ class EditPage extends View{
 			this.navigation.addChild(this.del);
 			this.navigation.addChild(this.restore);
 		};
+
+		this.saved = true;
 		
 	};
 	
@@ -705,7 +717,8 @@ class RichText extends Div{
 			CKEDITOR.replace(this._id,{
 				customConfig: '/elysium/admin/ckeditor/config.js',
 				on: {
-			        instanceReady: this.onReady.bind(this)
+			        instanceReady: this.onReady.bind(this),
+			        change: this.onInputChange.bind(this)
 			    },
 			    autoGrow_minHeight: 300,
 				allowedContent:
@@ -720,7 +733,8 @@ class RichText extends Div{
 				allowedContent:'p strong em',
 				removeButtons: 'SpecialChar,PasteFromWord,Paste,Format,RemoveFormat',
 				on: {
-			        instanceReady: this.onReady.bind(this)
+			        instanceReady: this.onReady.bind(this),
+			        change: this.onInputChange.bind(this)
 			    }			
 			});
 			
@@ -747,6 +761,10 @@ class RichText extends Div{
 
 
 		this.view.addEventListener('scroll', this.scrollEvent);
+
+		//Wait half a second because stupid CKEDITOR doesn't dispatch change events immediatly when setData is called. 
+		setTimeout(() => {this.ready = true;}, 500)
+		
 	};
 
 	onBrowse (e){
@@ -833,8 +851,8 @@ class RichText extends Div{
 		}
 	}
 	
-	onInputChange (e){		
-		if(e){
+	onInputChange (e){
+		if(this.ready){
 			this.dispatch(new Event(Event.CHANGE,this));
 		};
 	};

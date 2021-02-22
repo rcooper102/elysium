@@ -118,8 +118,9 @@ a.Button:hover, a.Button-active{
 }
 
 a.Button-disabled{
-	opacity:0.5;	
+	opacity:0.3;	
 	background:#808b97;
+	pointer-events: none;
 }
 
 a.Button-active, a.Button-disabled{
