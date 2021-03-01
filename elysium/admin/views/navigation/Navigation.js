@@ -104,7 +104,7 @@ class Navigation extends Div{
 			if(!this.ids[e.data.data[i].pid] && this.count < 8) {
 
 				let btn = new Anchor();
-				btn.href = `#!/editPage/${e.data.data[i].application}/${e.data.data[i].pid}`;
+				btn.href = `#!/editPage/${e.data.data[i].admin}`;
 				if(e.data.data[i].page.slug !== "null") {
 					btn.title = `./${e.data.data[i].page.slug}`;
 				}

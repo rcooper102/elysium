@@ -2,6 +2,33 @@
 
 class Application{
 
+
+	/*
+	Structure:
+
+	No Parent: {application}/{page}
+	Parent: {application}-{parentApplication}-{parentPage}/{page}
+	Parent of Parent: {application}-{parentApplication}-{parentOfPagePage}-{parentPage}/{page}
+
+	*/
+
+	public function getAdminUrl($page) {
+		$page = self::getPage($params);
+		if($page['parent'] !== 0) {
+			$parent = self::getPage(array("target"=>$page['parent']));
+
+			$subParent = "";
+			if($parent['parent'] !== 0) {
+				$subParent = "-". $parent['parent'];
+			}
+
+			return $page['application'] ."-" . $parent['application'] . $subParent . "-" . $page['parent'] . "/" . $page['id'];
+
+		} else {
+			return $page['application'] . "/" . $page['id'];
+		}
+	}
+
 	/* Returns the current db size in mb */
 	public function getDbInfo($params) {
 		$user = new User();
@@ -667,7 +694,13 @@ class Application{
 						}
 						
 						Database::query("INSERT INTO ".$table." (slug,data,title,publish_date,last_update,published,keywords,application,sequence) VALUES ('','','',0,0,0,'',".$params['app'].",".$seq.")");
-						$params['id'] = Database::insertId();	
+						$params['id'] = Database::insertId();
+						
+						if($params['autosave'] != true) {
+							$historyParams = $params;
+							$historyParams['autosave'] = true;
+							self::savePage($historyParams);	
+						}
 					}
 					
 					if(!isset($pid)){
@@ -790,6 +823,7 @@ class Application{
 							"pid"=>$data[$i]['pid'],
 							"page"=>self::getPage(array("target"=>$data[$i]['pid'])),
 							"parent"=> $parent,
+							"admin"=> self::getAdminUrl(array("target" => $data[$i]['pid'])),
 						)							
 					);
 				}
