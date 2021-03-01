@@ -3,6 +3,15 @@
 class Application{
 
 
+	
+
+	// Only returns id, parent, and app ids.
+	private function microGetPage($target) {
+		$page = Database::query("SELECT id,parent,application FROM pages WHERE id='".$target."' LIMIT 1");
+		$page = Database::compileArray($page);	
+		return $page[0];
+	}
+
 	/*
 	Structure:
 
@@ -11,11 +20,11 @@ class Application{
 	Parent of Parent: {application}-{parentApplication}-{parentOfPagePage}-{parentPage}/{page}
 
 	*/
+	private function getAdminUrl($target) {
+		$page = self::microGetPage($target);
 
-	public function getAdminUrl($page) {
-		$page = self::getPage($params);
 		if($page['parent'] !== 0) {
-			$parent = self::getPage(array("target"=>$page['parent']));
+			$parent = self::microGetPage($page['parent']);
 
 			$subParent = "";
 			if($parent['parent'] !== 0) {
@@ -225,6 +234,7 @@ class Application{
 				"keywords"=>json_decode($data[0]['keywords'],true),
 				"sequence"=>intval($data[0]['sequence']),
 				"parent"=>intval($data[0]['parent']),
+				"admin"=>self::getAdminUrl($data[0]['id']),
 			);			
 			return $return;
 		 
@@ -823,7 +833,7 @@ class Application{
 							"pid"=>$data[$i]['pid'],
 							"page"=>self::getPage(array("target"=>$data[$i]['pid'])),
 							"parent"=> $parent,
-							"admin"=> self::getAdminUrl(array("target" => $data[$i]['pid'])),
+							"admin"=> self::getAdminUrl($data[$i]['pid']),
 						)							
 					);
 				}
