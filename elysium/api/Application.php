@@ -810,21 +810,38 @@ class Application{
 		}
 	}
 
+	/** 
+	deleted: If set to true this method will only return deleted pages
+	max: defaults to 60, set the maximum history records to return. Note this is number of records to search through, not necessarily return.
+	**/
 	public function getRecent($params){
 		$user = new User();
-		if($user->isLoggedIn(array())){				
-				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT 60");
+		if($user->isLoggedIn(array())){
+				$max = isset($params['max']) ? intval($params['max']) : 60;
+
+				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ORDER BY last_update DESC LIMIT ".$max);
 
 				$data = Database::compileArray($data);
 				$return = array();
 				for($i = 0;$i<sizeof($data);$i++){
 					$parent = 0;
+					
+					// If the page has a parent, grab it.
 					if($data[$i]['parent'] != 0) {
 						$parent = self::getPage(array("target"=>$data[$i]['parent']));
 					}
 
 					$page = self::getPage(array("target"=>$data[$i]['pid']));
-					if($page['id'] != 0) {
+
+					// Filter accordingly depending on deleted status
+					$match = 0;
+					if(isset($params['deleted']) && $page['id'] === 0) {
+						$match = 1;
+					} else if (!isset($params['deleted']) && $page['id'] !== 0) {
+						$match = 1;
+					}
+
+					if($match) {
 						array_push($return,
 							array(
 								"id"=>$data[$i]['id'],
@@ -841,8 +858,7 @@ class Application{
 						);
 					}
 				}
-				return $return;
-				
+				return $return;				
 		}else{
 			JAPI::error(E_NOT_LOGGED_IN);	
 		}
