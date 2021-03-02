@@ -142,9 +142,7 @@ class Application{
 			};
 			
 			$data = Database::query("SELECT * FROM pages WHERE application = '".$params['target']."' ".$sub." ORDER BY SEQUENCE ASC, ID ".$order);
-			$data = Database::compileArray($data);			
-			
-				
+			$data = Database::compileArray($data);					
 			
 			$user = new User();
 			$perms = $user->getPermissions(array("username"=>$_SESSION['username']));
@@ -168,8 +166,7 @@ class Application{
 						break;	
 					}
 				}
-			}
-			
+			}			
 			
 			$moveDest = array();
 			
@@ -215,8 +212,7 @@ class Application{
 				array_push($return['listing'],$r);	
 				
 			}			
-			return $return;
-		
+			return $return;		
 	}
 	
 	public function getPage($params){
@@ -236,8 +232,7 @@ class Application{
 				"parent"=>intval($data[0]['parent']),
 				"admin"=>self::getAdminUrl($data[0]['id']),
 			);			
-			return $return;
-		 
+			return $return;		 
 	}
 
 	public function getPageSlug($params){
@@ -312,7 +307,6 @@ class Application{
 				Database::query("UPDATE pages SET sequence = ".($i+1)." WHERE application = ".intval($params['app'])." AND id = ".intval($data[$i]));
 				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($data[$i]) ) )));
 			}
-
 			
 			return true;
 		}else{
@@ -332,22 +326,21 @@ class Application{
 	}
 	
 	public function setPublished($params){
-			if(self::canPublishApp(array("target"=>$params['app'])) || self::canPublishApp(array("target"=>$params['parent']))){
-				$data = json_decode($params['pages'],true);		
-				
-				$time = time();
-				if(intval($params['target']) == 0){
-					$time = 0;
-				}
-							
-				Database::query("UPDATE pages SET publish_date = ".$time.", published = ".intval($params['target'])." WHERE application = ".intval($params['app'])." AND id = ".intval($params['page']));			
-				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($params['page']) ) )));
-				self::setPageUpdated(array("target"=>$params['page']));
-				return true;
-			}else{
-				JAPI::error(E_NOT_ALLOWED);	
-			}			
-		
+		if(self::canPublishApp(array("target"=>$params['app'])) || self::canPublishApp(array("target"=>$params['parent']))){
+			$data = json_decode($params['pages'],true);		
+			
+			$time = time();
+			if(intval($params['target']) == 0){
+				$time = 0;
+			}
+						
+			Database::query("UPDATE pages SET publish_date = ".$time.", published = ".intval($params['target'])." WHERE application = ".intval($params['app'])." AND id = ".intval($params['page']));			
+			self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($params['page']) ) )));
+			self::setPageUpdated(array("target"=>$params['page']));
+			return true;
+		}else{
+			JAPI::error(E_NOT_ALLOWED);	
+		}			
 	}
 	
 	public function deletePage($params){
@@ -550,8 +543,7 @@ class Application{
 						sub = ".$params['sub'].",
 						default_sequence = '".$params['defaultSequence']."'
 						
-						WHERE id = ".$id);
-						
+						WHERE id = ".$id);						
 				}
 				
 				return $id;
@@ -648,8 +640,7 @@ class Application{
 				return false;
 		}			
 		return true;	
-	}
-	
+	}	
 	
 	public function savePage($params){
 		$user = new User();
@@ -662,8 +653,6 @@ class Application{
 				$appId = $p['application'];
 			}
 			
-			
-			
 			if($perms['admin'] == true || $perms['applications'][$appId] == "publish" || $perms['applications'][$appId] == "edit"){		
 				
 				$page = self::getPage(array("target"=>$params['id']));
@@ -672,7 +661,6 @@ class Application{
 				}else{
 					$app = self::getApp(array("target"=>$page['application']));	
 				}
-				
 				
 				if($page['published'] != 0){
 					if($perms['admin'] == true || $perms['applications'][$appId] == "publish"){}else{
@@ -751,8 +739,6 @@ class Application{
 					}
 					
 					$keywords = isset($params['fields']['keywords']) ? $params['fields']['keywords'] : "";
-
-
 												
 					Database::query("UPDATE ".$table." SET					
 					slug = '".$slug."',
@@ -776,8 +762,7 @@ class Application{
 						return $pid;
 					}
 					return intval($params['id']);
-				}
-								
+				}								
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	
 				return ;
@@ -799,8 +784,7 @@ class Application{
 					array_push($return,array("id"=>$data[$i]['id'],"time"=>$data[$i]['last_update'],"auto"=>$data[$i]['auto'],"username"=>$data[$i]['username']));
 				}
 				
-				return $return;
-			
+				return $return;			
 			}else{
 				JAPI::error(E_NOT_ALLOWED);	
 				return ;
@@ -963,7 +947,6 @@ class Application{
 	}
 
 	private function getCloudFlareZoneId($auth){
-
 		$ch = curl_init();
 		curl_setopt($ch, CURLOPT_URL,"https://api.cloudflare.com/client/v4/zones");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
