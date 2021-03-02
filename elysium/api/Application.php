@@ -1,9 +1,6 @@
 <?php
 
-class Application{
-
-
-	
+class Application{	
 
 	// Only returns id, parent, and app ids.
 	private function microGetPage($target) {
@@ -57,7 +54,6 @@ class Application{
 		}
 	}	
 
-
 	public function getUploadInfo($params) {
 		$user = new User();
 		if($user->isLoggedIn(array())){	
@@ -85,7 +81,6 @@ class Application{
 			JAPI::error(E_NOT_LOGGED_IN);	
 		}
 	}	
-
 
 	public function getInstallInfo($params) {
 		return array(
@@ -479,9 +474,7 @@ class Application{
 				
 				if(isset($params['fields'])){
 					$fields =  $params['fields'];
-					$bpath = "../templates/applications/";
-					
-								
+					$bpath = "../templates/applications/";							
 						
 					if (!file_exists($bpath.$params['templates'])) {
 						mkdir($bpath.$params['templates'], 0777, true);
@@ -498,8 +491,7 @@ class Application{
 						file_put_contents($bpath.$params['templates']."/listing/listing_item.html", $f);
 						file_put_contents($bpath.$params['templates']."/page/head.html", "");
 						file_put_contents($bpath.$params['templates']."/listing/head.html", "");
-					}			
-				
+					}					
 				
 					foreach($fields as $key => $value){
 						if($value['type'] == "ImageGallery"){
@@ -515,8 +507,7 @@ class Application{
 				}
 					
 				if(isset($params['parentApp'])){
-						Database::query("UPDATE applications SET
-					
+						Database::query("UPDATE applications SET					
 						slug = '".$params['slug']."',
 						config = '".json_encode($config)."',
 						parent_app = '".$params['parentApp']."',
@@ -527,11 +518,9 @@ class Application{
 						sub = ".$params['sub'].",
 						default_sequence = '".$params['defaultSequence']."'
 						
-						WHERE id = ".$id);						
-						
+						WHERE id = ".$id);							
 				}else{
-					Database::query("UPDATE applications SET
-					
+					Database::query("UPDATE applications SET					
 						slug = '".$params['slug']."',
 						config = '".json_encode($config)."',
 						fields = '".json_encode($fields)."',
@@ -623,8 +612,8 @@ class Application{
 		$data = Database::query("SELECT * FROM applications WHERE ".$app." slug = '".$params['slug']."'");
 		$data = Database::compileArray($data);	
 		if(sizeof($data) > 0){
-				JAPI::error(E_SLUG_TAKEN);	
-				return false;
+			JAPI::error(E_SLUG_TAKEN);	
+			return false;
 		}
 		
 		if(isset($params['page'])){
@@ -636,8 +625,8 @@ class Application{
 		$data = Database::query("SELECT * FROM pages WHERE ".$page." slug = '".$params['slug']."'");
 		$data = Database::compileArray($data);	
 		if(sizeof($data) > 0){
-				JAPI::error(E_SLUG_TAKEN);	
-				return false;
+			JAPI::error(E_SLUG_TAKEN);	
+			return false;
 		}			
 		return true;	
 	}	
