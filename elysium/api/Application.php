@@ -822,20 +822,24 @@ class Application{
 					if($data[$i]['parent'] != 0) {
 						$parent = self::getPage(array("target"=>$data[$i]['parent']));
 					}
-					array_push($return,
-						array(
-							"id"=>$data[$i]['id'],
-							"time"=>$data[$i]['last_update'],
-							"title"=>$data[$i]['title'],
-							"auto"=>$data[$i]['auto'],
-							"application"=>$data[$i]['application'],
-							"username"=>$data[$i]['username'],
-							"pid"=>$data[$i]['pid'],
-							"page"=>self::getPage(array("target"=>$data[$i]['pid'])),
-							"parent"=> $parent,
-							"admin"=> self::getAdminUrl($data[$i]['pid']),
-						)							
-					);
+
+					$page = self::getPage(array("target"=>$data[$i]['pid']));
+					if($page['id'] != 0) {
+						array_push($return,
+							array(
+								"id"=>$data[$i]['id'],
+								"time"=>$data[$i]['last_update'],
+								"title"=>$data[$i]['title'],
+								"auto"=>$data[$i]['auto'],
+								"application"=>$data[$i]['application'],
+								"username"=>$data[$i]['username'],
+								"pid"=>$data[$i]['pid'],
+								"page"=>$page,
+								"parent"=> $parent,
+								"admin"=> self::getAdminUrl($data[$i]['pid']),
+							)							
+						);
+					}
 				}
 				return $return;
 				
