@@ -75,13 +75,11 @@ class EditPage extends View{
 		this.crumbs.addClass("crumbs");
 		this.add(this.crumbs);
 		
-		if(this.id) {
-			var ac = new Ajax(API);
-			ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
-			ac.send({method:"Application.makePageCrumbs",target:this.id});
-		} else {
-			this.onCrumbsLoad(null);
-		}
+		this.onCrumbsLoad(null);
+		var ac = new Ajax(API);
+		ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
+		ac.send({method:"Application.makePageCrumbs",target:this.id});
+		
 		
 		this.navigation = new Div();
 		this.navigation.addClass("editNav");
@@ -230,25 +228,30 @@ class EditPage extends View{
 	};	
 	
 	onCrumbsLoad (e){
-		let listing;
+		this.listingPath = [];
 		if(e && e.data.data.length > 0) {
-			listing = `#!/contentListing/${e.data.data[0].application}`;
+			this.listingPath = ["contentListing", e.data.data[0].application];
 		} else {
 			if(this.appId.length > 1) {
-				listing = `#!/editPage/${this.appId[this.appId.length-2]}/${this.appId[this.appId.length-1]}`;
+				this.listingPath = ["editPage",this.appId[this.appId.length-2],this.appId[this.appId.length-1]]
 			} else {
-				listing = `#!/contentListing/${this.appId[0]}`;
+				this.listingPath = ["contentListing", this.appId[0]];
 			}
 		}
 		
 		this.crumbs.text = `
-			<li><a href='${listing}'>Listing</a></li>
+			<li><a href='#!/${this.listingPath.join("/")}'>Listing</a></li>
 			${
 				e ? e.data.data.map((item)=> {
-					return `<li><a title='${item.title}' href='#!/editPage/${item.url}'>${Strings.limit(item.title, 10)}</a></li>`;
+						return `<li><a title='${item.title}' href='#!/editPage/${item.url}'>${Strings.limit(item.title, 10)}</a></li>`;
 				}).join("") : ""
 			}
 		`;	
+
+		if(e && e.data.data.length > 1) {
+			this.listingPath = ['editPage', e.data.data[e.data.data.length-2].url]
+		}
+		
 	};
 	
 	onSlugPresetLoad (e){
@@ -382,10 +385,7 @@ class EditPage extends View{
 	};
 	
 	returnToListing (){
-		var c = Selector.get(".EditPage .crumbs a");
-		c = c[c.length-1].obj.href.split("#!")[1].split("/");
-		c.shift();
-		Conductor.launch(c);
+		Conductor.launch(this.listingPath);
 	};
 	
 	onSlugChange (e){
