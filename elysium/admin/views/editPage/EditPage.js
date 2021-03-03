@@ -75,9 +75,13 @@ class EditPage extends View{
 		this.crumbs.addClass("crumbs");
 		this.add(this.crumbs);
 		
-		var ac = new Ajax(API);
-		ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
-		ac.send({method:"Application.makePageCrumbs",target:this.id});
+		if(this.id) {
+			var ac = new Ajax(API);
+			ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
+			ac.send({method:"Application.makePageCrumbs",target:this.id});
+		} else {
+			this.onCrumbsLoad(null);
+		}
 		
 		this.navigation = new Div();
 		this.navigation.addClass("editNav");
@@ -226,12 +230,23 @@ class EditPage extends View{
 	};	
 	
 	onCrumbsLoad (e){
+		let listing;
+		if(e && e.data.data.length > 0) {
+			listing = `#!/contentListing/${e.data.data[0].application}`;
+		} else {
+			if(this.appId.length > 1) {
+				listing = `#!/editPage/${this.appId[this.appId.length-2]}/${this.appId[this.appId.length-1]}`;
+			} else {
+				listing = `#!/contentListing/${this.appId[0]}`;
+			}
+		}
+		
 		this.crumbs.text = `
-			<li><a href='#!/contentListing/${e.data.data[0].application}'>Listing</a></li>
+			<li><a href='${listing}'>Listing</a></li>
 			${
-				e.data.data.map((item)=> {
+				e ? e.data.data.map((item)=> {
 					return `<li><a title='${item.title}' href='#!/editPage/${item.url}'>${Strings.limit(item.title, 10)}</a></li>`;
-				}).join("")
+				}).join("") : ""
 			}
 		`;	
 	};
