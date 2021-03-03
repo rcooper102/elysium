@@ -92,12 +92,9 @@ class Application{
 
 	public function makePageCrumbs($params) {
 		$crumbs = array();
-
 		$parent = intval($params['target']);
-		$count = 0;
 		
-		while($count < 10) {
-			$count = $count +1;
+		while($parent && count($crumbs) < 10) {
 			$p = self::microGetPage($parent);
 			$parent = intval($p['parent']);
 			array_push($crumbs,array(
@@ -106,11 +103,7 @@ class Application{
 				"title"=> $p['title'],
 				"application"=> intval($p['application']),
 				"parent"=>$parent
-			));
-
-			if($parent == 0) {
-				break;
-			}			
+			));		
 		}
 
 		return array_reverse($crumbs);
