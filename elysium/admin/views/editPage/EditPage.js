@@ -77,7 +77,7 @@ class EditPage extends View{
 		
 		var ac = new Ajax(API);
 		ac.addListener(AjaxEvent.COMPLETE,this.onCrumbsLoad,this);
-		ac.send({method:"Application.makeSubCrumbs",target:this.appId.join("-")});
+		ac.send({method:"Application.makePageCrumbs",target:this.id});
 		
 		this.navigation = new Div();
 		this.navigation.addClass("editNav");
@@ -226,7 +226,14 @@ class EditPage extends View{
 	};	
 	
 	onCrumbsLoad (e){
-		this.crumbs.text = e.data.data.join("");	
+		this.crumbs.text = `
+			<li><a href='#!/contentListing/${e.data.data[0].application}'>Listing</a></li>
+			${
+				e.data.data.map((item)=> {
+					return `<li><a title='${item.title}' href='#!/editPage/${item.url}'>${Strings.limit(item.title, 10)}</a></li>`;
+				}).join("")
+			}
+		`;	
 	};
 	
 	onSlugPresetLoad (e){

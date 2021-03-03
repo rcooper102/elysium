@@ -2,9 +2,9 @@
 
 class Application{	
 
-	// Only returns id, parent, and app ids.
+	// Only returns title, id, parent, and app ids.
 	private function microGetPage($target) {
-		$page = Database::query("SELECT id,parent,application FROM pages WHERE id='".$target."' LIMIT 1");
+		$page = Database::query("SELECT id,parent,application,title FROM pages WHERE id='".$target."' LIMIT 1");
 		$page = Database::compileArray($page);	
 		return $page[0];
 	}
@@ -20,7 +20,7 @@ class Application{
 	private function getAdminUrl($target) {
 		$page = self::microGetPage($target);
 
-		if($page['parent'] !== 0) {
+		if(intval($page['parent']) !== 0) {
 			$parent = self::microGetPage($page['parent']);
 
 			$subParent = "";
@@ -90,34 +90,30 @@ class Application{
 		);
 	}
 
-	public function makeSubCrumbs($params){
-		$d = explode("-",$params['target']);
-		$return = array();
-		if(sizeof($d) == 1){
-			array_push($return,"<li><a href='#!/contentListing/".$d[0]."'>Listing</a></li>");	
-		}else{
-			array_shift($d);
-			for($i = sizeof($d);$i > 0 ;$i --){
-				if($i == 1){
-					array_push($return,"<li><a href='#!/contentListing/".$d[0]."'>Listing</a></li>");	
-				}else{
-					$page = array_pop($d);
-					$p = self::getPage(array("target"=>$page));
-					if(sizeof($d) > 1){
-						
-						if(sizeof($p['title']) > 15){
-							$p['title'] = substr($p['title'],0,13)."...";
-						}
-						
-						array_push($return,"<li><a href='#!/editPage/".$p['application']."-".join($d,"-")."/".$page."'>".$p['title']."</a></li>");
-					}else{
-						array_push($return,"<li><a href='#!/editPage/".$d[0]."/".$page."'>".$p['title']."</a></li>");
-					}
-				}
-			}
+	public function makePageCrumbs($params) {
+		$crumbs = array();
+
+		$parent = intval($params['target']);
+		$count = 0;
+		
+		while($count < 10) {
+			$count = $count +1;
+			$p = self::microGetPage($parent);
+			$parent = intval($p['parent']);
+			array_push($crumbs,array(
+				"url"=>self::getAdminUrl($p['id']),
+				"id"=> intval($p['id']),
+				"title"=> $p['title'],
+				"application"=> intval($p['application']),
+				"parent"=>$parent
+			));
+
+			if($parent == 0) {
+				break;
+			}			
 		}
-				
-		return array_reverse($return);
+
+		return array_reverse($crumbs);
 	}
 	
 	public function getListing($params){
