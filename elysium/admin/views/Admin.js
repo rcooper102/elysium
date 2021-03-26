@@ -69,9 +69,6 @@ class Admin extends Div{
 		if(this.currentView && !this.loggedIn && this.currentURL.params[0] != "login"){
 			this.redirectedURL = this.currentURL;
 			Conductor.launch(["login"]);
-			var modal = new Modal();
-			modal.text = "Oopsies, looks like your session expired, please log back in.";
-			modal.addButton("Ok");
 		};	
 	 };
 	 
