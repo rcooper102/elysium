@@ -198,7 +198,6 @@ class CalendarPickerModal extends Div{
 		for(var i = 0;i<this.days.length;i++){
 			this.days[i].date = "";	
 		};
-		this.container.height = 380;
 		for(i = 0;i<this.monthLength;i++){
 			if(this.days[i+start]){
 				this.days[i+start].date = i + 1;	
