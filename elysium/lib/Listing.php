@@ -33,7 +33,7 @@ class Listing extends BasePage{
 						if(intval($data['return'][0]['config']['blurb_size'])>0){						
 							if(strlen($value) > intval($data['return'][0]['config']['blurb_size'])){
 								$snippet = strip_tags(($value));								
-								
+								$raw = $value;
 								$pos = strpos($snippet, ' ', intval($data['return'][0]['config']['blurb_size']));
 								if ($pos !== false) {
 									$value = substr($snippet, 0, $pos)."...";
@@ -64,6 +64,8 @@ class Listing extends BasePage{
 					}else{				
 						$vars[$key] = $d;
 					}
+
+					$vars[$key."_raw"] = $raw;
 									
 					foreach($data['return'][0]['fields'] as $k => $field){
 						if(!isset($vars[$k])){
