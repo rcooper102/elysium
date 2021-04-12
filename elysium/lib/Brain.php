@@ -125,7 +125,7 @@ class Brain{
 					if(isset($_GET['page'])){
 						$page = Database::encode($_GET['page']);
 					}
-					$limit = ' LIMIT '.$page_size.' OFFSET '. ($page_size-1) * ($page-1);
+					$limit = ' LIMIT '.$page_size.' OFFSET '. (($page_size) * ($page-1));
 				}
 
 				$records = Database::query("SELECT id FROM pages WHERE published = 1 AND (".$apps.") ".$query);
