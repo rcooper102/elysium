@@ -1617,7 +1617,7 @@ class HistoryListing extends Modal{
 	};
 
 	onPreview (e){
-		const url = `${this.data.slug}?rev=${this.value}`;
+		const url = `${this.data.slug || "/"}?rev=${this.value}`;
 		window.open(url);
 	}
 
