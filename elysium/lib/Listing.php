@@ -30,10 +30,10 @@ class Listing extends BasePage{
 				}else{
 				
 					if($data['return'][0]['fields'][$key]['type'] == "StaticText" || $data['return'][0]['fields'][$key]['type'] == "RichText" || $data['return'][0]['fields'][$key]['type'] == "SimpleText"){
-						if(intval($data['return'][0]['config']['blurb_size'])>0){						
+						if(intval($data['return'][0]['config']['blurb_size'])>0){
+							$raw = $value;						
 							if(strlen($value) > intval($data['return'][0]['config']['blurb_size'])){
-								$snippet = strip_tags(($value));								
-								$raw = $value;
+								$snippet = strip_tags(($value));									
 								$pos = strpos($snippet, ' ', intval($data['return'][0]['config']['blurb_size']));
 								if ($pos !== false) {
 									$value = substr($snippet, 0, $pos)."...";
