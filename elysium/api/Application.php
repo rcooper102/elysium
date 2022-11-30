@@ -287,10 +287,27 @@ class Application{
 		$parent = Database::compileArray($data);
 		if(self::canEditApp(array("target"=>$params['app'])) || self::canEditApp(array("target"=>$parent))){				
 			$data = $params['pages'];	
+			$query = "";
 			for($i = 0;$i<sizeof($data);$i ++){
-				Database::query("UPDATE pages SET sequence = ".($i+1)." WHERE application = ".intval($params['app'])." AND id = ".intval($data[$i]));
-				self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($data[$i]) ) )));
+				//Database::query("UPDATE pages SET sequence = ".($i+1)." WHERE application = ".intval($params['app'])." AND id = ".intval($data[$i]));
+				if($i != 0) {
+					$query .= ",";
+				}
+				$query .= "(".intval($data[$i]).",".($i+1).")";
+
 			}
+			$query = "
+			INSERT INTO pages
+			(id, sequence) 
+			VALUES 
+			".$query."
+			ON DUPLICATE KEY UPDATE 
+			sequence = VALUES(sequence);
+			";
+
+			Database::query($query);
+
+			self::clearCloudFlare(array( "slug" => self::getPageSlug( array( "target" => intval($params['pages'][0]) ) )));
 			
 			return true;
 		}else{
