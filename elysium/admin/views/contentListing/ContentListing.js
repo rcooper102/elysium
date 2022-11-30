@@ -147,12 +147,23 @@ class ContentListing extends View{
 	};
 	
 	onSequenceComplete(e){
-		var d = [];
-		for(var i = 0;i<this.items.length;i++){
-			d.push(this.items[i].data.id);
-		};
-		var ac = new Ajax(API);
-		ac.send({method:"Application.setSequence",pages:d,app:this._id});
+		if(!this.sequenceDebounce) {
+			this.sequenceDebounce = 1;
+			this.sequenceDebounceInt = setInterval(() => {
+				this.sequenceDebounce ++;
+				if(this.sequenceDebounce > 3) {
+					this.sequenceDebounce = null;
+					clearInterval(this.sequenceDebounceInt);
+					var d = [];
+					for(var i = 0;i<this.items.length;i++){
+						d.push(this.items[i].data.id);
+					};
+					var ac = new Ajax(API);
+					ac.send({method:"Application.setSequence",pages:d,app:this._id});
+				}
+			}, 1000);
+		}
+		this.sequenceDebounce = 1;
 	};
 	
 	onSequenceChange(e){
