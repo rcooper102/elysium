@@ -317,6 +317,10 @@ class Application{
 	
 	private function solidifySequence($params){
 		$listing = self::getListing(array("target"=>$params['target']));
+
+		if(sizeof($listing['listing']) == 0) {
+			return;	
+		}
 		
 		$sequence = array();
 		for($i = 0;$i<sizeof($listing['listing']);$i++){
