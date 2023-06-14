@@ -582,7 +582,8 @@ class Application{
 			for($i = 0;$i < sizeof($data);$i++){				
 				array_push($return,array(
 					"id" => $data[$i]['id'],
-					"name" => $data[$i]['name']
+					"name" => $data[$i]['name'],
+					"parent" => $data[$i]['parent_app']
 				));
 			}			
 			return $return;
