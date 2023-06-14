@@ -4,6 +4,7 @@ class Page extends BasePage{
 	
 	public function __construct($data){	
 		parent::__construct($data);
+		date_default_timezone_set('UTC');
 		$galleries = array();
 		
 		foreach($data['return'][0]['application']['fields'] as $key => $value){				
@@ -12,7 +13,7 @@ class Page extends BasePage{
 			}
 			
 			if($value['type'] == "CalendarPicker"){
-				$data['return'][0]['data'][$key] = date($value['settings']['format'],intval($data['return'][0]['data'][$key]/1000));;		
+				$data['return'][0]['data'][$key] = date($value['settings']['format'],intval($data['return'][0]['data'][$key])/1000);
 			}
 		}	
 		
