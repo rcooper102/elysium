@@ -46,12 +46,24 @@ class Listing extends BasePage{
 						$value = date($calendars[$key],intval($value/1000));				
 					}
 					
-					$d = $value;	
+					$d = $value;
 					if(isset($galleries[$key])){
 						$d = "";
 						for($i = 0;$i<sizeof($value);$i++){
+							$galleryTemplate = "";
+							
+							//If root page
 							if(isset($data['return'][0]['application'])){
-								$temp = new Template("templates/applications/".$data['return'][0]['application']['templates']."/page/gallery_item.html",array("content"=>$value[$i]));
+								$galleryTemplate = "templates/applications/".$data['return'][0]['application']['templates']."/listing/gallery_item.html";
+							}
+
+							//If subapp
+							if(isset($data['return'][0]['templates'])){
+								$galleryTemplate = "templates/applications/".$data['return'][0]['templates']."/listing/gallery_item.html";
+							}
+
+							if($galleries != "") {
+								$temp = new Template($galleryTemplate,array("content"=>$value[$i]));
 								$d .= $temp ->getString();
 							}
 						}					
