@@ -193,7 +193,9 @@ class EditApp extends View{
 		this._name.value = e.data.data.name;
 		this.appTitle.value = e.data.data.title;
 		this.slug.value = e.data.data.slug;
+
 		this.appTier.value = e.data.data.sub;
+
 		if(this.appTier.value){
 			this.appTier.enabled = false;
 		}else{
@@ -217,6 +219,10 @@ class EditApp extends View{
 			this.template.value = e.data.data.templates;			
 			this.pageSlugs.value = e.data.data.page_slugs;
 		};
+
+		this.onAppTypeChange(null);	
+		this.onAppTierChange(null);	
+		this.onDefaultSequenceChange(null);
 	};
 	
 	onSave(e){
