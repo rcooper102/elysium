@@ -109,9 +109,7 @@ class Navigation extends Div{
 					btn.title = `./${e.data.data[i].page.slug}`;
 				}
 				btn.text = `
-					${
-						e.data.data[i].thumb ? `<icon style='background-image:url(${ e.data.data[i].thumb }?width=100&height=100)'></icon>` : ""
-					}
+					<icon style='background-image:url(${ e.data.data[i].thumb }?width=100&height=100)'></icon>
 					${
 						e.data.data[i].parent !== 0 ? `<span>${e.data.data[i].parent.title}</span>` : ""
 					}
