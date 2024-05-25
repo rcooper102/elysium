@@ -806,7 +806,7 @@ class Application{
 	public function getRecent($params){
 		$user = new User();
 		if($user->isLoggedIn(array())){
-				$max = isset($params['max']) ? intval($params['max']) : 60;
+				$max = isset($params['max']) ? intval($params['max']) : 30;
 				$application = isset($params['application']) ? "AND application='".$params['application']."'" : "";
 
 				$data = Database::query("SELECT * FROM pages_history WHERE username = '".$_SESSION['username']."' ".$application." ORDER BY last_update DESC LIMIT ".$max);
