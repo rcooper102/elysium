@@ -827,6 +827,11 @@ class Application{
 						$match = 1;
 					}
 
+					//If the parent has been deleted, don't show the child
+					if(isset($parent) && $parent['id'] === 0){
+						$match = 0;
+					}
+
 					if($match) {
 						array_push($return,
 							array(
