@@ -136,21 +136,7 @@ class Application{
 				$publish = true;
 			}	
 			$app = self::getApp($params);
-			$thumb = "";
-			$gallery = false;
-			if(isset($app['fields']) && $app['fields'] != ""){
-				foreach($app['fields'] as $key => $value){
-					if($value['type'] == "ImageUploader"){
-						$thumb = $key;
-						break;
-					}
-					if($value['type'] == "ImageGallery"){
-						$thumb = $key;
-						$gallery = true;
-						break;	
-					}
-				}
-			}			
+			$thumb = "";		
 			
 			$moveDest = array();
 			
@@ -171,24 +157,12 @@ class Application{
 						
 			$return = array("app"=>$app,"listing"=>array(),"publish"=>$publish,"move_destinations"=>$moveDest);			
 			for($i = 0;$i < sizeof($data);$i ++){
-				$t = "";	
-				if($thumb != ""){
-					$d = json_decode($data[$i]['data'],true);
-					if($d[$thumb]){
-						$t = $d[$thumb]; 
-					}
-				}
-				
-				if($gallery){					
-					$t = $t[0];
-				}
-				
 				$r = array(
 					"id" => intval($data[$i]['id']),
 					"title" => $data[$i]['title'],
 					"sequence" => intval($data[$i]['sequence']),
 					"publish_date" => intval($data[$i]['publish_date']),
-					"thumb" => $t
+					"thumb" => self::getThumb($app, json_decode($data[$i]['data'],true))
 				);
 				if($app['page_slugs']){
 					$r['slug'] = $data[$i]['slug'];
@@ -197,6 +171,36 @@ class Application{
 				
 			}			
 			return $return;		
+	}
+
+	private function getThumb($app, $pageContent) {
+		$thumb = "";
+		if(isset($app['fields']) && $app['fields'] != ""){
+			foreach($app['fields'] as $key => $value){
+				if($value['type'] == "ImageUploader"){
+					$thumb = $key;
+					break;
+				}
+				if($value['type'] == "ImageGallery"){
+					$thumb = $key;
+					$gallery = true;
+					break;	
+				}
+			}
+		}
+
+		$t = "";	
+		if($thumb != ""){
+			if($pageContent[$thumb]){
+				$t = $pageContent[$thumb]; 
+			}
+		}
+		
+		if($gallery){					
+			$t = $t[0];
+		}	
+
+		return $t;
 	}
 	
 	public function getPage($params){
@@ -832,6 +836,8 @@ class Application{
 						$match = 0;
 					}
 
+					$app = self::getApp(array("target"=>$page['application']));
+
 					if($match) {
 						array_push($return,
 							array(
@@ -844,6 +850,7 @@ class Application{
 								"pid"=>$data[$i]['pid'],
 								"page"=>$page,
 								"parent"=> $parent,
+								"thumb"=> self::getThumb($app, $page['content']),
 								"admin"=> self::getAdminUrl($data[$i]['pid']),
 							)							
 						);
