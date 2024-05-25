@@ -304,12 +304,9 @@ class EditApp extends View{
 	
 	onSaveComplete(e){
 		if(e.data.data == false){						
-			if(e.data.errors[0] == "duplicate_entry"){
-				this._name.error = "This this._name is already taken";
-			};
-			if(e.data.errors[0] == "invalid_this.templates"){
-				this.template.error = "Invalid this.template this._name";
-			};			
+			var modal = new Modal();
+			modal.text = `Error Code(s): ${e.data.errors.join(", ")}`;
+			modal.addButton("Ok");		
 		}else{
 			this.template.error ="";
 			this._name.error = "";
