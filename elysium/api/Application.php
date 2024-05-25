@@ -456,7 +456,7 @@ class Application{
 				}
 				if(!isset($params['parentApp'])){
 					$path = explode("/",$params['templates']);				
-					if(substr($params['templates'],0,1) == "/" || !ctype_alnum(str_replace("-","",str_replace("_","",str_replace("/","",$params['templates']))))){
+					if(substr($params['templates'],0,1) == "/" || !ctype_alnum(str_replace("-","",str_replace("_","",$params['templates'])))){
 						JAPI::error(E_INVALID_TEMPLATES);
 						return false;	
 					}
