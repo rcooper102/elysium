@@ -1,4 +1,7 @@
 <?php
+	Utils::import("elysium.api.User");
+	Utils::import("elysium.api.Application");
+	Utils::import("elysium.api.System");
 
 class Brain{
 
@@ -187,8 +190,17 @@ class Brain{
 			$temp['published'] = $data[$i]['published'];
 			$temp['keywords'] = json_decode($data[$i]['keywords'],true);
 			$temp['application'] = $data[$i]['application'];
+			$temp['permission'] = 1;
 			if(!$applications){
 				$temp['application'] = Brain::loadApplication($slug,$data[$i]['application']);
+			}
+
+			if($temp['published'] !== 1) {
+				$app = new Application();
+
+				if(!$app->canEditApp(array("target"=>$temp['application']['id']))) {
+					$temp['permission'] = 0;
+				}
 			}
 			
 			

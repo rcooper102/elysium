@@ -373,7 +373,7 @@ class Application{
 		return JAPI::error(E_NOT_ALLOWED);	
 	}
 	
-	private function canEditApp($params){
+	public function canEditApp($params){
 		$user = new User();
 		if($user->isLoggedIn(array())){	
 			$perm = $user->getPermission(array("application"=>$params['target']));

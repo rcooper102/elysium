@@ -2,6 +2,7 @@
 	ini_set('display_errors', 0);
 	error_reporting(0);
 	ob_start("ob_gzhandler");	
+	session_start();
 	require_once("lib/Utils.php");
 	Utils::import("elysium.lib.Config");
 	Utils::import("elysium.lib.Database");
