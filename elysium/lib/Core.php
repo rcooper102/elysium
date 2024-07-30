@@ -99,7 +99,13 @@ class Core{
 					$this->page->construct();
 				}
 			}else{
-				if(sizeof($this->data['return']) == 0 || $this->data['return'][0]['permission'] == 0){
+
+				$permission = 1;
+				if($this->data['return'][0]['permission'] == 0 && $this->data['type'] == "Page") {
+					$permission = 0;
+				}
+
+				if(sizeof($this->data['return']) == 0 || $permission == 0){
 					header("Cache-Control: max-age=2592000");
 					$this->page = new NotFound();
 				}else if($this->data['type'] == "Page"){

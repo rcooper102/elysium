@@ -195,7 +195,7 @@ class Brain{
 				$temp['application'] = Brain::loadApplication($slug,$data[$i]['application']);
 			}
 
-			if($temp['published'] !== 1) {
+			if($temp['published'] == 0) {
 				$app = new Application();
 
 				if(!$app->canEditApp(array("target"=>$temp['application']['id']))) {
