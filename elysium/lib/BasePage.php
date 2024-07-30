@@ -13,8 +13,12 @@ class BasePage{
 
 	public function __construct($data=false){
 		if($data){
-			$this->setTitle($data['return'][0]['title']);
+			$this->loadTemplates($data['return'][0]['title']);
 		}
+	}
+
+	public function loadTemplates($title) {
+		$this->setTitle($title);
 		$this->navigation = $this->loadStaticTemplate("templates/html/navigation.html");
 		$this->footer = $this->loadStaticTemplate("templates/html/footer.html");
 		$this->header = $this->loadStaticTemplate("templates/html/header.html");
