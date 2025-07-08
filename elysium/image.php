@@ -31,7 +31,8 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 		header("Cache-Control: max-age=604800");
 		header('Pragma: public');	
 
-		$webp = "../images/cache/".$row['id'].".webp";	
+		$file = "../images/cache/".$row['id'].".webp";
+		$webp = "../images/cache/".$row['id'].".".$row['type'];	
 
 		if(!file_exists($webp)) {
 			if($row['type'] == "jpg"){
