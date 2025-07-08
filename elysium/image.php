@@ -24,25 +24,29 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 	$result = Database::query($query);
 	
 	while($row = $result->fetch_array(MYSQLI_BOTH)) {
-		$found = true;		
-		
-		if($row['type'] == "jpg"){
-			header('Content-Type: image/jpeg');		
-		}	
-		
-		if($row['type'] == "gif"){
-			header('Content-Type: image/gif');				
-		}	
-		
-		if($row['type'] == "png"){
-			header('Content-Type: image/png');				
-		}			
+		$found = true;				
 		
 		header('Content-Transfer-Encoding: binary');
 		header('Expires: A2592000');
 		header("Cache-Control: max-age=604800");
-		header('Pragma: public');		
-		readfile("../images/cache/".$row['id'].".".$row['type']);	
+		header('Pragma: public');	
+
+		$webp = "../images/cache/".$row['id'].".webp";	
+
+		if(!file_exists($webp)) {
+			if($row['type'] == "jpg"){
+				$image = imagecreatefromjpeg($file);
+			}
+			if($row['type'] == "png"){
+				$image = imagecreatefrompng($file);
+			}
+			if($row['type'] == "gif"){
+				$image = imagecreatefromgif($file);
+			}
+			imagewebp($webp);
+		}
+		header('Content-Type: image/webp');
+		readfile($webp);
 	}
 
 	if($found != true){
