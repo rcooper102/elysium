@@ -98,7 +98,7 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 
 		$url = $fileLoc.$fileId.".webp";
 
-		imagewebp($tmp, $url, 70);
+		imagewebp($tmp, $url, 80);
 		readfile($url);		
 	
 		imagedestroy($tmp);
