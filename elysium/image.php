@@ -22,21 +22,27 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 	
 	$query = "SELECT * FROM media_cache WHERE url = '".$file."' AND width = '".$max_width."' AND height = '".$max_height."' LIMIT 1";
 	$result = Database::query($query);
-
-	header('Content-Transfer-Encoding: binary');
-	header('Expires: A2592000');
-	header("Cache-Control: max-age=604800");
-	header('Pragma: public');	
-	header('Content-Type: image/webp');
 	
 	while($row = $result->fetch_array(MYSQLI_BOTH)) {
-		$webp = "../images/cache/".$row['id'].".webp";
-
-		if(!file_exists($webp)) {
-			$found = true;
-			readfile($webp);
-			exit();
-		}
+		$found = true;		
+		
+		if($row['type'] == "jpg"){
+			header('Content-Type: image/jpeg');		
+		}	
+		
+		if($row['type'] == "gif"){
+			header('Content-Type: image/gif');				
+		}	
+		
+		if($row['type'] == "png"){
+			header('Content-Type: image/png');				
+		}			
+		
+		header('Content-Transfer-Encoding: binary');
+		header('Expires: A2592000');
+		header("Cache-Control: max-age=604800");
+		header('Pragma: public');		
+		readfile("../images/cache/".$row['id'].".".$row['type']);	
 	}
 
 	if($found != true){
@@ -76,12 +82,12 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 		
 		imagecopyresampled($tmp,$src,0,0,0,0,$tn_width, $tn_height,$width,$height);
 	
-		// switch ($image_type){
-		// 	case 1: $fileType="gif"; break;
-		// 	case 2: $fileType="jpg";  break;
-		// 	case 3: $fileType="png"; break; 
-		// 	default: break;
-		// }
+		switch ($image_type){
+			case 1: $fileType="gif"; break;
+			case 2: $fileType="jpg";  break;
+			case 3: $fileType="png"; break; 
+			default: break;
+		}
 	
 		$query = "INSERT INTO media_cache (url,width,height,type) VALUES ('".$file."','".$max_width."','".$max_height."','".$fileType."')";
 		Database::query($query);		
@@ -89,18 +95,15 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 		$fileLoc = "../images/cache/";
 		$fileId = Database::insertId();
 		
-		// switch ($image_type){
-		// 	case 1: imagegif($tmp,$fileLoc.$fileId.".gif"); header('Content-Type: image/gif');	 break;
-		// 	case 2: imagejpeg($tmp, $fileLoc.$fileId.".jpg", 60); header('Content-Type: image/jpeg');	  break;
-		// 	case 3: imagepng($tmp, $fileLoc.$fileId.".png", 4); header('Content-Type: image/png');	 break; 
-		// 	default: echo ''; break;
-		// }
-
-		$url = $fileLoc.$fileId.".webp";
-
-		imagewebp($tmp, $url, 80);
-		readfile($url);		
+		switch ($image_type){
+			case 1: imagegif($tmp,$fileLoc.$fileId.".gif"); header('Content-Type: image/gif');	 break;
+			case 2: imagejpeg($tmp, $fileLoc.$fileId.".jpg", 60); header('Content-Type: image/jpeg');	  break;
+			case 3: imagepng($tmp, $fileLoc.$fileId.".png", 4); header('Content-Type: image/png');	 break; 
+			default: echo ''; break;
+		}
+				
 	
+		readfile("../images/cache/".$fileId.".".$fileType);	
 		imagedestroy($tmp);
 	}
 }
