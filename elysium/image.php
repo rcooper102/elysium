@@ -24,26 +24,30 @@ function scaleImageFileToBlob($file,$max_width,$max_height) {
 	$result = Database::query($query);
 	
 	while($row = $result->fetch_array(MYSQLI_BOTH)) {
-		$found = true;		
-		
-		if($row['type'] == "jpg"){
-			header('Content-Type: image/jpeg');		
-		}	
-		
-		if($row['type'] == "gif"){
-			header('Content-Type: image/gif');				
-		}	
-		
-		if($row['type'] == "png"){
-			header('Content-Type: image/png');				
-		}			
-		
-		header('Content-Transfer-Encoding: binary');
-		header('Expires: A2592000');
-		header("Cache-Control: max-age=604800");
-		header('Pragma: public');		
-		readfile("../images/cache/".$row['id'].".".$row['type']);	
+		$cachedPath = "../images/cache/".$row['id'].".".$row['type'];
+
+		if(file_exists($cachedPath) && filesize($cachedPath) > 0) {
+			$found = true;	
+			if($row['type'] == "jpg"){
+				header('Content-Type: image/jpeg');		
+			}	
+			
+			if($row['type'] == "gif"){
+				header('Content-Type: image/gif');				
+			}	
+			
+			if($row['type'] == "png"){
+				header('Content-Type: image/png');				
+			}			
+			
+			header('Content-Transfer-Encoding: binary');
+			header('Expires: A2592000');
+			header("Cache-Control: max-age=604800");
+			header('Pragma: public');		
+			readfile($cachedPath);	
+		}
 	}
+
 
 	if($found != true){
 		$source_pic = $file;
