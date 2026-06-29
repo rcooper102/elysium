@@ -811,7 +811,7 @@ class RichText extends Div{
 	onSelect (fileList){
 
 		this.types = ["image/jpeg","image/jpg"];
-		this.maxSize = 10485760;
+		this.maxSize = 2*10485760;
 		this.method = "System.uploadImage";
 		this.imageMode = true;
 
@@ -838,7 +838,7 @@ class RichText extends Div{
 			this.onFileOut(null);
 		}else if(file.size > this.maxSize){
 			var modal = new Modal();
-			modal.text = "\"" + file.name + "\" is larger than 10mb, please try again with a smaller file";
+			modal.text = "\"" + file.name + "\" is larger than 20mb, please try again with a smaller file";
 			modal.addButton("Ok");
 			this.onFileOut(null);
 		}else{
@@ -974,7 +974,7 @@ class ImageUploader extends Div{
 		this.settings = settings
 		
 		this.types = ["image/jpeg","image/png","image/gif","image/jpg"];
-		this.maxSize = 10485760;
+		this.maxSize = 2*10485760;
 		this.method = "System.uploadImage";
 		this.imageMode = true;
 		
@@ -1064,7 +1064,7 @@ class ImageUploader extends Div{
 			this.onFileOut(null);
 		}else if(file.size > this.maxSize){
 			var modal = new Modal();
-			modal.text = "\"" + file.name + "\" is larger than 10mb, please try again with a smaller file";
+			modal.text = "\"" + file.name + "\" is larger than 20mb, please try again with a smaller file";
 			modal.addButton("Ok");
 			this.onFileOut(null);
 		}else{
@@ -1079,10 +1079,12 @@ class ImageUploader extends Div{
 		this.input.addChild(this.bar);		
 		this.percent =  0;
 		this.uploading = true;	
+		this.errors = false;
 		
 		var uploader = new FileUploader();
 		uploader.addListener(Event.PROGRESS,this.onProgress,this);
 		uploader.addListener(Event.COMPLETE,this.onComplete,this);
+		uploader.addListener(Event.ERROR,this.onError,this);
 		uploader.send(fileList,API,{method:this.method});
 	};
 	
@@ -1091,10 +1093,21 @@ class ImageUploader extends Div{
 	};
 	
 	onComplete (e){
-		this.input.removeClass("input-over");		
-		this.value = e.target[0].data.data.file		
+		this.input.removeClass("input-over");
+		if(e.target) {	
+			this.value = e.target[0].data.data.file;
+		}	
 		this.dispatch(new Event(Event.CHANGE,this));
+		if(this.errors) {
+			var modal = new Modal();			
+			modal.text = "One or more files failed to upload due to network errors.";
+			modal.addButton("Ok");
+		}
 	};
+
+	onError(e) {
+		this.errors = true;
+	}
 	
 	set uploading (target){
 		this._uploading = true;
@@ -1308,9 +1321,9 @@ class ImageGallery extends Div{
 				modal.addButton("Ok");
 				this.onFileOut(null);
 				return;
-			}else if(file.size > 10485760){
+			}else if(file.size > 2*10485760){
 				var modal = new Modal();
-				modal.text = "\"" + file.name + "\" is larger than 10mb, please try again with a smaller file";
+				modal.text = "\"" + file.name + "\" is larger than 20mb, please try again with a smaller file";
 				modal.addButton("Ok");
 				this.onFileOut(null);
 				return;
@@ -1437,8 +1450,8 @@ class ImageGalleryItem extends Div{
 	onComplete (e){	
 		this.bar.opacity = 0;
 		this.bar.addListener(TransitionEvent.COMPLETE,this.onBarGone,this);
-		this.value = e.target[0].data.data.file;
 		if(e.target.length > 1){
+			this.value = e.target[0].data.data.file;
 			var add = [];
 			for(var i = 1;i<e.target.length;i++){
 				add.push(e.target[i].data.data.file);	
