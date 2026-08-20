@@ -1447,10 +1447,11 @@ class ImageGalleryItem extends Div{
 		this.percent = e.target.dataUploaded / e.target.totalData;	
 	};
 	
-	onComplete (e){	
+	onComplete (e){
+		console.log("dong", e);
 		this.bar.opacity = 0;
 		this.bar.addListener(TransitionEvent.COMPLETE,this.onBarGone,this);
-		if(e.target.length > 1){
+		if(e.target.length >= 1){
 			this.value = e.target[0].data.data.file;
 			var add = [];
 			for(var i = 1;i<e.target.length;i++){
