@@ -1448,7 +1448,6 @@ class ImageGalleryItem extends Div{
 	};
 	
 	onComplete (e){
-		console.log("dong", e);
 		this.bar.opacity = 0;
 		this.bar.addListener(TransitionEvent.COMPLETE,this.onBarGone,this);
 		if(e.target.length >= 1){
